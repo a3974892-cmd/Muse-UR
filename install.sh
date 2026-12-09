@@ -50,6 +50,18 @@ if [ -z "$SRC" ] || [ ! -f "$SRC/app/main.py" ]; then
 fi
 
 cd "$SRC"
+
+# 先检测这台 VPS：有硬伤（硬盘不够、连不上 URnetwork/GitHub/Tailscale、系统不支持）就不装。
+# 想跳过检测：SKIP_CHECK=1
+if [ -z "${SKIP_CHECK:-}" ] && [ -f "$SRC/check.sh" ]; then
+    if ! sh "$SRC/check.sh" --gate; then
+        echo "这台 VPS 检测没通过，已停止安装，系统没有任何改动。"
+        exit 1
+    fi
+    echo "检测通过，开始安装…"
+    echo ""
+fi
+
 if [ -f /etc/alpine-release ]; then
     sh scripts/install-alpine.sh "$SRC"
 elif command -v apt-get >/dev/null 2>&1 && command -v systemctl >/dev/null 2>&1; then
