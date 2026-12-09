@@ -18,22 +18,6 @@
 
 中国大陆的 VPS 不推荐：连 URnetwork 不稳定，用域名还要备案。
 
-### 有好几台 VPS？先检测选一台
-
-在每台 VPS 上跑一次（只读，不会安装或修改任何东西）：
-
-```sh
-sh -c "$(curl -fsSL https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/check.sh)"
-```
-
-没有 curl 就把 `curl -fsSL` 换成 `wget -qO-`。最后一行是结论，例如：
-
-```
-评分 95/100（很合适）  位置 HK  UR接口 0.67s  代理节点 165ms  硬盘 593MB
-```
-
-选评分最高的；评分接近时选离你近的，测出的延迟更有参考价值。安装时也会自动先检测一遍，有硬伤（硬盘不够、连不上 URnetwork 等）会直接停下，系统不会有任何改动。
-
 ---
 
 ## 安装（一条命令）
@@ -50,7 +34,18 @@ sh -c "$(curl -fsSL https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/
 sh -c "$(wget -qO- https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/install.sh)"
 ```
 
-安装过程中你只需要做三件事：
+命令会**先检测这台 VPS 并打分**（系统、硬盘、位置、到 URnetwork 的速度等），最后一行类似：
+
+```
+评分 95/100（很合适）  位置 HK  UR接口 0.67s  代理节点 165ms  硬盘 593MB
+```
+
+然后问你是否安装：
+
+- 有硬伤（硬盘不够、连不上 URnetwork 等）会直接停下，系统不会有任何改动；
+- **手上有好几台 VPS**：先按 `n` 退出，在每台上执行同一条命令看评分，选最高的那台再装。评分接近时选离你近的，测出的延迟更有参考价值。
+
+确认安装后，你只需要做三件事：
 
 1. **登录 Tailscale**：屏幕上出现 `https://login.tailscale.com/...` 的链接，用手机或电脑打开，登录确认。
 2. **同意开启 HTTPS 和 Funnel**（只有第一次）：如果又出现链接，打开它，在 Tailscale 后台点同意。

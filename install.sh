@@ -5,7 +5,8 @@
 #   sh -c "$(curl -fsSL https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/install.sh)"
 #   sh -c "$(wget -qO- https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/install.sh)"
 #
-# 它会：识别系统（Alpine / Debian / Ubuntu）→ 下载最新代码 → 运行对应的安装脚本。
+# 它会：下载最新代码 → 检测这台 VPS 并打分（不合适可以按 n 退出，系统不会有改动）
+# → 识别系统（Alpine / Debian / Ubuntu）运行对应的安装脚本。
 # 安装过程中只需要做三件事：打开 Tailscale 登录链接确认、（第一次）在 Tailscale
 # 后台同意开启 HTTPS 证书和 Funnel、设置一个管理网页的登录密码。
 # 更新代码时再执行一次同样的命令即可，账号、密码、令牌都会保留。
@@ -58,7 +59,20 @@ if [ -z "${SKIP_CHECK:-}" ] && [ -f "$SRC/check.sh" ]; then
         echo "这台 VPS 检测没通过，已停止安装，系统没有任何改动。"
         exit 1
     fi
-    echo "检测通过，开始安装…"
+    # 有终端时问一句：手上有几台 VPS 的人，可以先在每台上看评分，再挑一台装。
+    if [ -t 0 ] && [ -z "${YES:-}" ]; then
+        if [ -d /opt/urfilter ]; then
+            printf "检测通过。这台已经装过，继续就是更新。继续吗？[Y/n] "
+        else
+            echo "有好几台 VPS 的话，可以先按 n 退出，在其他 VPS 上执行同一条命令比较评分，再挑一台装。"
+            printf "在这台 VPS 上安装吗？[Y/n] "
+        fi
+        read -r ANSWER || ANSWER=""
+        case "$ANSWER" in
+            n|N|no|NO) echo "已退出，系统没有任何改动。"; exit 0 ;;
+        esac
+    fi
+    echo "开始安装…"
     echo ""
 fi
 
