@@ -498,7 +498,9 @@ def register_agent_routes(app, store, engine):
                            "note": d.get("note") or ""} for d in DETECTORS],
             "formats": [{"id": fid, "label": label} for fid, label in FORMATS.items()],
             "max_accounts": config.MAX_ACCOUNTS,
-            "accounts": [account_view(store, a, engine.slots_for(bool(a.get("plan_pro"))))
+            "daily_attempt_limit": config.DAILY_ATTEMPT_LIMIT or None,
+            "accounts": [{**account_view(store, a, engine.slots_for(bool(a.get("plan_pro")))),
+                          "daily_remaining": engine.daily_remaining(a)}
                          for a in store.list_accounts()],
             "defaults": {key: DEFAULT_CONFIG.get(key) for key in (
                 "country_code", "isps", "detectors", "require_residential",

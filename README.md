@@ -157,6 +157,7 @@ URnetwork 官方表示**可以用工具扫描，但不建议使用太多账号**
 | 配置 | 说明 |
 |---|---|
 | `MAX_ACCOUNTS=3` | 账号上限，最大 10 |
+| `DAILY_ATTEMPT_LIMIT=0` | 每个 URnetwork 账号每天最多尝试几次，北京时间 0 点重置；0 = 不限制。多人共用出口 IP 时（如体验版）建议设 50 |
 | `PUSH_SERVICE=pushplus` + `PUSH_KEY=...` | 筛到 IP 时推送到微信（[PushPlus](https://www.pushplus.plus)；也支持 `serverchan`） |
 
 **卸载**：

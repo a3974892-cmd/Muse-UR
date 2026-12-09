@@ -111,6 +111,12 @@ CREATE TABLE IF NOT EXISTS agent_tokens (
     created_at REAL NOT NULL,
     revoked INTEGER NOT NULL DEFAULT 0
 );
+CREATE TABLE IF NOT EXISTS daily_attempts (
+    account_key TEXT NOT NULL,
+    day TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (account_key, day)
+);
 CREATE INDEX IF NOT EXISTS idx_proxies_status ON proxies(status);
 CREATE INDEX IF NOT EXISTS idx_attempts_run ON attempts(run_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
@@ -147,6 +153,33 @@ class Store:
     @staticmethod
     def _row_to_dict(row):
         return dict(row) if row is not None else None
+
+    # -- 每日尝试次数（体验版限额用，按 URnetwork 账号 + 自然日计数） --
+    def daily_attempt_count(self, account_key: str, day: str) -> int:
+        row = self._fetchone("SELECT count FROM daily_attempts WHERE account_key = ? AND day = ?",
+                             (account_key, day))
+        return int(row["count"]) if row else 0
+
+    def try_consume_daily_attempt(self, account_key: str, day: str, limit: int) -> bool:
+        """额度内就计一次并返回 True；已用完返回 False。查和扣在同一把锁里，
+        多个工作线程并行时不会超额。limit <= 0 表示不限制（仍然计数）。"""
+        with self._lock:
+            row = self._conn.execute(
+                "SELECT count FROM daily_attempts WHERE account_key = ? AND day = ?",
+                (account_key, day)).fetchone()
+            used = int(row["count"]) if row else 0
+            if limit > 0 and used >= limit:
+                return False
+            self._conn.execute(
+                "INSERT INTO daily_attempts (account_key, day, count) VALUES (?, ?, 1)"
+                " ON CONFLICT(account_key, day) DO UPDATE SET count = count + 1",
+                (account_key, day))
+            self._conn.commit()
+            return True
+
+    def delete_daily_attempts_before(self, day: str) -> int:
+        cur = self._execute("DELETE FROM daily_attempts WHERE day < ?", (day,))
+        return cur.rowcount
 
     # -- 账号 --
     def add_account(self, label, user_id, email_masked, network_name, plan_pro):
@@ -489,6 +522,8 @@ class Store:
         now = time.time()
         out = {}
         out["sessions"] = self.delete_expired_sessions()
+        week_ago = time.strftime("%Y-%m-%d", time.gmtime(time.time() + 8 * 3600 - 7 * 86400))
+        out["daily_attempts"] = self.delete_daily_attempts_before(week_ago)
         cur = self._execute(
             "DELETE FROM attempts WHERE created_at < ?", (now - 30 * 86400,)
         )

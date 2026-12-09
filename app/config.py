@@ -81,6 +81,9 @@ AGENT_RATE_LIMIT_PER_MINUTE = _env_int("AGENT_RATE_LIMIT_PER_MINUTE", 60)
 MAX_ACCOUNTS_DEFAULT = 3
 MAX_ACCOUNTS_HARD_LIMIT = 10
 MAX_ACCOUNTS = max(1, min(_env_int("MAX_ACCOUNTS", MAX_ACCOUNTS_DEFAULT), MAX_ACCOUNTS_HARD_LIMIT))
+# 每个 URnetwork 账号每天最多尝试多少次（北京时间 0 点重置）。0 = 不限制。
+# VPS 自用默认不限制；体验版（共享出口 IP）建议设 50，避免大量请求从同一批 IP 发往 URnetwork。
+DAILY_ATTEMPT_LIMIT = max(0, _env_int("DAILY_ATTEMPT_LIMIT", 0))
 MULTI_ACCOUNT_NOTICE = (
     "URnetwork 官方表示可以用工具扫描，但不建议使用太多账号。"
     "多个免费账号叠加使用可能被视为绕过免费额度，请适度使用。"
@@ -89,7 +92,7 @@ MULTI_ACCOUNT_NOTICE = (
 # 环境变量里已设置过的键（urfilter.conf 不覆盖它们）。
 _ENV_SET = {
     name for name in ("AGENT_CORS_ORIGINS", "AGENT_RATE_LIMIT_PER_MINUTE",
-                      "PUSH_SERVICE", "PUSH_KEY", "MAX_ACCOUNTS")
+                      "PUSH_SERVICE", "PUSH_KEY", "MAX_ACCOUNTS", "DAILY_ATTEMPT_LIMIT")
     if os.environ.get(name)
 }
 
@@ -103,6 +106,7 @@ def load_server_config():
     只填环境变量里没有的项；环境变量优先。文件不存在时静默跳过。
     在 main 启动时调用一次。"""
     global AGENT_CORS_ORIGINS, AGENT_RATE_LIMIT_PER_MINUTE, PUSH_SERVICE, PUSH_KEY, MAX_ACCOUNTS
+    global DAILY_ATTEMPT_LIMIT
     conf_path = DATA_DIR / AGENT_CONFIG_FILENAME
     try:
         text = conf_path.read_text(encoding="utf-8")
@@ -131,6 +135,11 @@ def load_server_config():
         elif key == "MAX_ACCOUNTS":
             try:
                 MAX_ACCOUNTS = max(1, min(int(value), MAX_ACCOUNTS_HARD_LIMIT))
+            except ValueError:
+                pass
+        elif key == "DAILY_ATTEMPT_LIMIT":
+            try:
+                DAILY_ATTEMPT_LIMIT = max(0, int(value))
             except ValueError:
                 pass
 

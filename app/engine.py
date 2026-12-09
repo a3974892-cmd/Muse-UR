@@ -213,6 +213,30 @@ class Engine:
                 return False
         return len(clients) > 0
 
+    # -- 每日尝试次数（config.DAILY_ATTEMPT_LIMIT，0 = 不限制） --
+    @staticmethod
+    def beijing_day() -> str:
+        """北京时间的日期（限额每天 0 点重置），不依赖服务器时区设置。"""
+        return time.strftime("%Y-%m-%d", time.gmtime(time.time() + 8 * 3600))
+
+    @staticmethod
+    def daily_key(account) -> str:
+        """按 URnetwork 用户计数：删掉账号再加回来不会重置额度。"""
+        uid = account.get("user_id")
+        return f"ur:{uid}" if uid else f"acc:{account['id']}"
+
+    def daily_remaining(self, account):
+        """今天还剩几次；不限制时返回 None。"""
+        limit = config.DAILY_ATTEMPT_LIMIT
+        if limit <= 0:
+            return None
+        used = self.store.daily_attempt_count(self.daily_key(account), self.beijing_day())
+        return max(0, limit - used)
+
+    def _daily_exhausted_message(self, label):
+        return (f"{label} 今天的 {config.DAILY_ATTEMPT_LIMIT} 次尝试已用完，北京时间 0 点重置"
+                "（每日限额用来避免大量请求从同一出口 IP 发往 URnetwork）")
+
     def _check_slots(self, clients):
         """开始筛选前按 /network/proxies 的实际代理数检查槽位（含其他工具
         建的代理，不只看本工具数据库）。槽位已满的账号直接提示，不参与
@@ -295,6 +319,11 @@ class Engine:
         self.config = {**DEFAULT_CONFIG, **(cfg or {})}
         if not self.config.get("country_location_id"):
             raise ValueError("请先选择国家")
+        if config.DAILY_ATTEMPT_LIMIT > 0:
+            enabled = [a for a in self.store.list_accounts() if a.get("enabled")]
+            if enabled and all(self.daily_remaining(a) == 0 for a in enabled):
+                raise ValueError(f"今天的尝试次数已用完（每个账号每天 {config.DAILY_ATTEMPT_LIMIT} 次），"
+                                 "北京时间 0 点重置")
         self.run_id = uuid.uuid4().hex[:12]
         self.stats = _fresh_stats()
         self.results = []
@@ -358,6 +387,20 @@ class Engine:
                 self.running = False
                 self.emit({"type": "state", "running": False})
                 return
+            if config.DAILY_ATTEMPT_LIMIT > 0:
+                usable = []
+                for item in clients:
+                    if self.daily_remaining(item["account"]) == 0:
+                        self.log("warn", self._daily_exhausted_message(item["account"]["label"]))
+                    else:
+                        usable.append(item)
+                clients = usable
+                if not clients:
+                    self.log("error", f"今天的尝试次数已用完（每个账号每天 {config.DAILY_ATTEMPT_LIMIT} 次），"
+                                      "北京时间 0 点重置")
+                    self.running = False
+                    self.emit({"type": "state", "running": False})
+                    return
             clients = self._check_slots(clients)
             if not clients:
                 self.log("error", "所有参与账号的槽位都已被占用")
@@ -522,6 +565,19 @@ class Engine:
                         self.stop()
                         return
                     continue
+            # 每日限额：查和扣在同一把锁里。用完了就把候选还回队列（其他账号还能用），
+            # 只结束这个账号的工作线程。
+            try:
+                allowed = self.store.try_consume_daily_attempt(
+                    self.daily_key(account), self.beijing_day(), config.DAILY_ATTEMPT_LIMIT)
+            except Exception as exc:  # 数据库不可用：安全退出这个账号，不让线程崩掉
+                self.log("error", f"{label} 读取每日次数失败（{type(exc).__name__}），停止这个账号")
+                return
+            if not allowed:
+                if provider.get("client_id"):
+                    self._queue.put(provider)
+                self.log("warn", self._daily_exhausted_message(label))
+                return
             try:
                 self._run_candidate(item, provider)
             except Exception as exc:
