@@ -26,6 +26,9 @@ DEFAULTS_FILE=/etc/default/urfilter
 
 echo "== URFilter 安装（Debian / Ubuntu） =="
 echo "源码目录：$SRC_DIR"
+# 数据库已存在 = 这是更新（账号、密码、令牌都保留），结束时的提示不一样
+IS_UPDATE=0
+[ -f "$DATA_DIR/urfilter.db" ] && IS_UPDATE=1
 
 # -- 1. 基本检查 --
 if [ "$(id -u)" -ne 0 ]; then
@@ -250,16 +253,23 @@ if ! systemctl is-active --quiet urfilter; then
 fi
 
 echo ""
-echo "================ 安装完成 ================"
-echo ""
-if [ -n "$PUBLIC_URL" ]; then
-    echo "手机页面（日常使用，不用开 Tailscale）：$PUBLIC_URL:8443/app/"
-    echo "管理网页（添加账号用，要开 Tailscale）：$PUBLIC_URL"
+if [ "$IS_UPDATE" = 1 ]; then
+    echo "================ 更新完成 ================"
     echo ""
+    if [ -n "$PUBLIC_URL" ]; then echo "手机页面：$PUBLIC_URL:8443/app/（刷新一下就是新版）"; echo ""; fi
+    su "$APP_USER" -s /bin/sh -c "cd '$INSTALL_DIR' && URFILTER_DATA_DIR='$DATA_DIR' venv/bin/python -m app.main --ensure-agent-token"
+else
+    echo "================ 安装完成 ================"
+    echo ""
+    if [ -n "$PUBLIC_URL" ]; then echo "手机页面：$PUBLIC_URL:8443/app/"; echo ""; fi
+    su "$APP_USER" -s /bin/sh -c "cd '$INSTALL_DIR' && URFILTER_DATA_DIR='$DATA_DIR' venv/bin/python -m app.main --ensure-agent-token"
+    echo "接下来（手机不用装 Tailscale）："
+    echo "  1. 手机浏览器打开上面的手机页面，右上角「设置」里填令牌；"
+    echo "  2. 点「添加账号」，填 URnetwork 授权码（https://ur.io/app/account/settings 生成）；"
+    echo "  3. 选好国家和条件，点「开始筛选」。"
+    echo ""
+    if [ -n "$PUBLIC_URL" ]; then echo "管理网页（删除账号等，需要设备装 Tailscale 并登录同一账号）：$PUBLIC_URL"; fi
 fi
-su "$APP_USER" -s /bin/sh -c "cd '$INSTALL_DIR' && URFILTER_DATA_DIR='$DATA_DIR' venv/bin/python -m app.main --ensure-agent-token"
-echo "第一步：手机开 Tailscale，打开管理网页，用上面设的密码登录，添加 URnetwork 账号。"
-echo "第二步：手机打开手机页面，在设置里填上面的令牌，就可以开始筛选了。"
 echo ""
-echo "以后管理用 urfilter 命令：urfilter status（状态）、urfilter token（重新生成令牌）、"
-echo "urfilter update（更新）。直接输入 urfilter 查看全部命令。"
+echo "管理命令：urfilter status 状态 | urfilter token 重新生成令牌 | urfilter update 更新"
+echo "直接输入 urfilter 查看全部命令。"

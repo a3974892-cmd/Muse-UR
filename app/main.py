@@ -101,7 +101,7 @@ def _set_password_interactive(store: Store, force: bool = False) -> int:
     from . import security
 
     if store.has_password() and not force:
-        print("登录密码已设置。如需修改，请登录后在界面里改密码。")
+        print("管理密码保持不变。忘记了可以执行 urfilter password 重设。")
         return 0
     if store.has_password():
         print("注意：将覆盖已有的登录密码（旧会话全部失效）。")
@@ -202,8 +202,7 @@ def main(argv=None) -> int:
         from .agent import hash_agent_token, new_agent_token_value
 
         if store.get_active_agent_token_hashes():
-            print("已有可用的令牌，保持不变。忘记了令牌可以用 --create-agent-token 重新生成"
-                  "（旧令牌会失效）。")
+            print("令牌保持不变。忘记了可以执行 urfilter token 重新生成（旧令牌会失效）。")
             return 0
         token = new_agent_token_value()
         store.create_agent_token(hash_agent_token(token))
