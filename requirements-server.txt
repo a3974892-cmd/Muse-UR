@@ -1,0 +1,12 @@
+# 服务器部署（Alpine Linux / musl）依赖：只留运行必需的包，全部用预编译轮子。
+# 版本已核对（2026-12-08，PyPI 元数据）：
+# - fastapi 0.165.2、uvicorn 0.56.0、httpx 0.29.0：纯 Python 轮子（py3-none-any）
+# - cryptography 51.0.1：cp311-abi3 musllinux_1_2 轮子（x86_64 + aarch64，abi3 可用于 cp312）
+# - 间接依赖 pydantic-core 2.50.5、cffi 2.1.1：cp312 musllinux 轮子（x86_64 + aarch64）
+# - 其余间接依赖（starlette、pydantic、anyio、h11、httpcore、idna、certifi、
+#   sniffio、annotated-types、typing-extensions、pycparser、click）：纯 Python 轮子
+# 安装必须用 pip install --only-binary=:all:，没有轮子就直接报错，绝不在机器上编译。
+fastapi==0.165.2
+uvicorn==0.56.0
+httpx==0.29.0
+cryptography==51.0.1

@@ -1,0 +1,40 @@
+# URFilter 服务（Debian / Ubuntu / 其他 systemd 系统）。
+# 安装位置：/etc/systemd/system/urfilter.service（install-debian.sh 自动复制）
+#   systemctl enable --now urfilter
+#   systemctl status urfilter
+#   journalctl -u urfilter -f        # 服务日志（含首次启动的一次性设置链接）
+# 应用自己的轮转日志：/var/lib/urfilter/urfilter.log
+#
+# 一个进程同时监听两个本机端口：
+#   127.0.0.1:18789  完整网页 + /api/，只给 tailscale serve（443，仅内网）用
+#   127.0.0.1:18790  只有 /agent/*、/s/*、/app/，给 tailscale funnel（8443，公网）用
+
+[Unit]
+Description=URFilter 住宅 IP 自动筛选工具
+Wants=network-online.target tailscaled.service
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+User=urfilter
+Group=urfilter
+WorkingDirectory=/opt/urfilter
+# 安装脚本写入 URFILTER_PUBLIC_URL（https://<机器名>.<tailnet>.ts.net）
+EnvironmentFile=-/etc/default/urfilter
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/urfilter/venv/bin/python -m app.main --server --data-dir /var/lib/urfilter
+# 收到 SIGTERM 时程序会先删除“测试中”的代理再退出，给它留足时间。
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Restart=always
+RestartSec=5
+
+# 基本加固：只允许写数据目录。
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/urfilter
+
+[Install]
+WantedBy=multi-user.target

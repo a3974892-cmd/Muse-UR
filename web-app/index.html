@@ -1,0 +1,2481 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>UR家宽优选</title>
+<style>
+/* 思源柔黑子集（SIL OFL，许可证见 assets/FONT-LICENSE-OFL.txt）：子集外的字回退系统字体 */
+@font-face { font-family: "URRound"; src: url(assets/n.woff2) format("woff2"); font-weight: 100 450; font-display: swap; }
+@font-face { font-family: "URRound"; src: url(assets/m.woff2) format("woff2"); font-weight: 451 900; font-display: swap; }
+
+:root {
+  --bg: #f3f5f8;
+  --bg-subtle: #eef1f6;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-hover: #f1f5f9;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --tx: #0f172a;
+  --tx2: #475569;
+  --tx3: #64748b;
+  --tx-inv: #ffffff;
+  --ac: #4f46e5;
+  --ac-hover: #4338ca;
+  --ac-soft: rgba(79, 70, 229, 0.08);
+  --ac-border: rgba(79, 70, 229, 0.28);
+  --ac-ring: rgba(79, 70, 229, 0.16);
+  --pro-bg: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  --ok: #059669;
+  --ok-bg: #ecfdf5;
+  --ok-border: #a7f3d0;
+  --warn: #d97706;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+  --err: #e11d48;
+  --err-bg: #fff1f2;
+  --err-border: #fecdd3;
+  --run: #0284c7;
+  --run-bg: #e0f2fe;
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.18);
+  --code-bg: #f8fafc;
+  --code-border: #e2e8f0;
+  --code-tx: #1e293b;
+  --log-bg: #fafbfd;
+  --log-head: #f1f5f9;
+  --log-border: #e2e8f0;
+  --log-tm: #94a3b8;
+  --log-info: #334155;
+  --log-dim: #94a3b8;
+  --log-ok: #059669;
+  --log-warn: #b45309;
+  --log-err: #dc2626;
+  --scroll: #cbd5e1;
+  --scroll-hover: #94a3b8;
+  --mask: rgba(15, 23, 42, 0.38);
+  --toast-bg: #0f172a;
+  --toast-tx: #f8fafc;
+  --r: 12px;
+  --r-sm: 8px;
+  --r-lg: 16px;
+  --mono: "Cascadia Mono", "Cascadia Code", "JetBrains Mono", Consolas, "Microsoft YaHei UI", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c0f15;
+    --bg-subtle: #111520;
+    --surface: #151a26;
+    --surface-2: #1b2232;
+    --surface-hover: #222b3e;
+    --border: #232c3f;
+    --border-strong: #313d56;
+    --tx: #f1f5f9;
+    --tx2: #9aa7bd;
+    --tx3: #6e7b94;
+    --ac: #6366f1;
+    --ac-hover: #818cf8;
+    --ac-soft: rgba(99, 102, 241, 0.14);
+    --ac-border: rgba(129, 140, 248, 0.36);
+    --ac-ring: rgba(99, 102, 241, 0.24);
+    --pro-bg: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+    --ok: #34d399;
+    --ok-bg: rgba(16, 185, 129, 0.13);
+    --ok-border: rgba(52, 211, 153, 0.28);
+    --warn: #fbbf24;
+    --warn-bg: rgba(245, 158, 11, 0.13);
+    --warn-border: rgba(251, 191, 36, 0.28);
+    --err: #fb7185;
+    --err-bg: rgba(244, 63, 94, 0.14);
+    --err-border: rgba(251, 113, 133, 0.30);
+    --run: #38bdf8;
+    --run-bg: rgba(56, 189, 248, 0.13);
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.32);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+    --code-bg: #0f131d;
+    --code-border: #232c3f;
+    --code-tx: #cbd5e1;
+    --log-bg: #0a0d13;
+    --log-head: #111622;
+    --log-border: #1e2637;
+    --log-tm: #52607a;
+    --log-info: #cbd5e1;
+    --log-dim: #64748b;
+    --log-ok: #34d399;
+    --log-warn: #fbbf24;
+    --log-err: #fb7185;
+    --scroll: #2c374f;
+    --scroll-hover: #3e4d6d;
+    --mask: rgba(4, 6, 12, 0.68);
+    --toast-bg: #f1f5f9;
+    --toast-tx: #0f172a;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+html { scrollbar-gutter: stable; }
+body {
+  position: fixed; inset: 0; width: 100%;
+  background: var(--bg);
+  color: var(--tx);
+  font: 13.5px/1.55 "URRound", "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: var(--scroll); border-radius: 99px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: var(--scroll-hover); border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.app { position: fixed; inset: 0; display: grid; grid-template-rows: 50px minmax(0, 1fr) auto; overflow: hidden; max-width: 100vw; }
+
+/* ---------------- 顶栏 ---------------- */
+.top {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  z-index: 5; flex: none; min-height: 50px; overflow: hidden;
+}
+.logo { width: 26px; height: 26px; flex: none; display: block; }
+.brand b { font-size: 15px; font-weight: 500; letter-spacing: 0.02em; color: var(--tx); white-space: nowrap; }
+.top .sp { flex: 1; }
+.chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  min-height: 32px; padding: 0 11px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface-2); color: var(--tx2); font-size: 12px;
+  font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.chip .dotc { width: 7px; height: 7px; border-radius: 50%; background: var(--tx3); flex: none; }
+.chip.ok .dotc { background: var(--ok); }
+.chip.bad .dotc { background: var(--err); }
+.plan { font-weight: 700; font-size: 10px; padding: 2px 7px; border-radius: 999px; letter-spacing: 0.05em; line-height: 1.2; }
+.plan.free { background: var(--bg-subtle); color: var(--tx2); border: 1px solid var(--border-strong); }
+.plan.pro { background: var(--pro-bg); color: #fff; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 32px; padding: 0 12px; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--tx); cursor: pointer; transition: background .15s, border-color .15s, color .15s, box-shadow .15s;
+  white-space: nowrap; font-size: 12.5px; font-weight: 500;
+  box-shadow: var(--shadow-xs);
+}
+.btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+.btn:active { transform: none; }
+.btn.primary { border-color: transparent; background: var(--ac); color: var(--tx-inv); font-weight: 600; box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25); }
+.btn.primary:hover { background: var(--ac-hover); }
+.btn.danger { background: var(--err-bg); border-color: var(--err-border); color: var(--err); box-shadow: none; }
+.btn.danger:hover { filter: brightness(0.97); border-color: var(--err); }
+.btn.ghost { background: transparent; border-color: transparent; box-shadow: none; color: var(--tx2); }
+.btn.ghost:hover { background: var(--surface-hover); color: var(--tx); }
+.btn.sm { min-height: 26px; padding: 0 9px; font-size: 12px; border-radius: 7px; }
+.btn.copied { color: var(--ok); border-color: var(--ok-border); background: var(--ok-bg); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.cfg-scroll, .main-scroll, .lb2, .db, .modal, .imp-menu, .outbox pre, .layout { scrollbar-gutter: stable; }
+.ico { width: 15px; height: 15px; flex: none; }
+
+/* ---------------- 主体布局 ---------------- */
+.layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); min-height: 0; min-width: 0; overflow: hidden; }
+
+/* ---------------- 左侧配置 ---------------- */
+.cfg { border-right: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; background: var(--bg-subtle); }
+.cfg-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px 4px; color: var(--tx3); font-size: 11.5px; }
+.cfg-bar b { font-size: 12px; color: var(--tx2); font-weight: 600; }
+.cfg-scroll { overflow-y: auto; overflow-x: hidden; padding: 8px 14px 14px; flex: 1; min-height: 0; overscroll-behavior: contain; }
+
+.sec { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); margin-bottom: 10px; box-shadow: var(--shadow-xs); overflow: hidden; transition: border-color .15s; }
+.sec:hover { border-color: var(--border-strong); }
+.sec-hd { display: flex; align-items: center; gap: 9px; padding: 11px 13px; cursor: pointer; user-select: none; background: transparent; transition: background .15s; min-height: 44px; }
+.sec-hd:hover { background: var(--surface-2); }
+.sec-hd .num { width: 20px; height: 20px; border-radius: 6px; background: var(--ac-soft); color: var(--ac); font-size: 11px; font-weight: 700; display: grid; place-items: center; flex: none; }
+.sec-hd .stitle { font-size: 13px; font-weight: 650; color: var(--tx); }
+.sec-hd .sum { margin-left: auto; font-size: 11.5px; color: var(--tx3); max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2px 7px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); }
+.sec-hd .sum:empty { display: none; }
+.sec-hd .chev { width: 14px; height: 14px; color: var(--tx3); flex: none; transition: transform .18s ease; }
+.sec.collapsed .sec-hd .chev { transform: rotate(-90deg); }
+.sec-bd { padding: 2px 13px 13px; border-top: 1px solid var(--border); }
+.sec.collapsed .sec-bd { display: none; }
+
+.hint { color: var(--tx3); font-size: 11.5px; margin: 7px 0 0; line-height: 1.5; }
+.hint b { color: var(--tx2); font-weight: 600; }
+label.f { display: block; color: var(--tx2); font-size: 12px; font-weight: 500; margin: 10px 0 5px; }
+.inp, select.inp {
+  width: 100%; min-height: 34px; border-radius: var(--r-sm);
+  border: 1px solid var(--border); background: var(--surface-2);
+  padding: 0 10px; outline: none; font-size: 13px; color: var(--tx);
+  transition: border-color .15s, box-shadow .15s, background .15s;
+}
+.inp:hover, select.inp:hover { border-color: var(--border-strong); }
+.inp:focus, select.inp:focus { border-color: var(--ac); background: var(--surface); box-shadow: 0 0 0 3px var(--ac-ring); }
+select.inp {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--tx3) 50%), linear-gradient(135deg, var(--tx3) 50%, transparent 50%);
+  background-position: calc(100% - 15px) 15px, calc(100% - 10px) 15px;
+  background-size: 5px 5px; background-repeat: no-repeat; padding-right: 28px;
+}
+select.inp option { background: var(--surface); color: var(--tx); }
+.row { display: flex; gap: 8px; align-items: center; }
+.row > * { min-width: 0; }
+.grow { flex: 1; }
+.link { color: var(--ac); cursor: pointer; font-size: 12px; font-weight: 500; }
+.link:hover { text-decoration: underline; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.isp {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 5px 10px; border-radius: 8px; min-height: 32px;
+  border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--tx2); cursor: pointer; font-size: 12px; font-weight: 500;
+  transition: all .15s; user-select: none;
+}
+.isp:hover { border-color: var(--border-strong); color: var(--tx); background: var(--surface); }
+.isp.on { border-color: var(--ac-border); background: var(--ac-soft); color: var(--ac); font-weight: 600; }
+.isp .rec { font-size: 10px; padding: 1px 5px; border-radius: 999px; background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-border); font-weight: 600; }
+.isp.none { color: var(--tx3); }
+.isp.none.on { color: var(--ac); }
+
+.site { display: flex; gap: 10px; padding: 9px 10px; border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; cursor: pointer; transition: all .15s; background: var(--surface-2); min-height: 44px; }
+.site:hover { border-color: var(--border-strong); background: var(--surface); }
+.site.on { border-color: var(--ac-border); background: var(--ac-soft); }
+.site.locked { cursor: default; opacity: 0.88; }
+.cb { width: 17px; height: 17px; border-radius: 5px; border: 1.5px solid var(--border-strong); background: var(--surface); flex: none; margin-top: 2px; display: grid; place-items: center; transition: .15s; }
+.site.on .cb { background: var(--ac); border-color: var(--ac); }
+.site.on .cb:after { content: ""; width: 8px; height: 4.5px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
+.site .nm { font-weight: 600; font-size: 12.5px; color: var(--tx); }
+.site .tag { font-size: 10px; padding: 1px 6px; border-radius: 999px; margin-left: 6px; vertical-align: 1px; font-weight: 600; }
+.tag.rec { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-border); }
+.tag.base { background: var(--bg-subtle); color: var(--tx2); border: 1px solid var(--border); }
+.site .ds { color: var(--tx3); font-size: 11.5px; margin-top: 2px; line-height: 1.45; }
+.caps { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.cap { font-size: 10.5px; padding: 1px 6px; border-radius: 5px; background: var(--surface); color: var(--tx2); border: 1px solid var(--border); }
+
+.tg { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.tg:last-of-type { border-bottom: 0; }
+.tg .tx { flex: 1; }
+.tg .tx div { font-size: 12.5px; font-weight: 500; color: var(--tx); }
+.tg .tx small { color: var(--tx3); font-size: 11.5px; display: block; line-height: 1.4; margin-top: 1px; }
+.sw { position: relative; width: 40px; height: 24px; border-radius: 999px; background: var(--border-strong); cursor: pointer; transition: .2s; flex: none; }
+.sw:after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2); transition: .2s; }
+.sw.on { background: var(--ac); }
+.sw.on:after { left: 19px; }
+.tg.dis { opacity: 0.45; }
+.tg.dis .sw { cursor: not-allowed; }
+
+.seg { display: flex; background: var(--bg-subtle); border: 1px solid var(--border); border-radius: 9px; padding: 3px; gap: 3px; }
+.seg button { flex: 1; border: 0; background: transparent; min-height: 32px; padding: 3px 4px; border-radius: 6px; cursor: pointer; color: var(--tx2); font-size: 12px; font-weight: 500; white-space: nowrap; transition: all .15s; }
+.seg button:hover { color: var(--tx); }
+.seg button.on { background: var(--surface); color: var(--tx); font-weight: 600; box-shadow: var(--shadow-xs); }
+.seg button small { display: block; font-size: 10px; color: var(--tx3); font-weight: 400; margin-top: -1px; }
+
+.acct { margin-top: 8px; padding: 10px 11px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); }
+.acct-top { display: flex; align-items: center; gap: 8px; }
+.acct-name { font-size: 12.5px; font-weight: 600; color: var(--tx); }
+.acct-mask { color: var(--tx3); font-family: var(--mono); font-size: 11.5px; margin-left: 6px; }
+.acct-meta { font-size: 12px; color: var(--tx2); margin-top: 6px; display: flex; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.slot-bar { height: 5px; border-radius: 99px; background: var(--border); margin-top: 6px; overflow: hidden; }
+.slot-fill { height: 100%; border-radius: 99px; background: var(--ac); transition: width .25s ease; }
+.slot-fill.full { background: var(--warn); }
+
+.cfg-foot { padding: 12px 14px 14px; border-top: 1px solid var(--border); background: var(--surface); }
+.go { width: 100%; min-height: 42px; font-size: 14px; border-radius: 10px; font-weight: 600; letter-spacing: 0.02em; }
+.go.stop { background: var(--err); border-color: transparent; color: #fff; box-shadow: 0 2px 8px rgba(225, 29, 72, 0.25); }
+.go.stop:hover { filter: brightness(1.06); background: var(--err); }
+
+/* ---------------- 右侧工作区 ---------------- */
+.main { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--bg); overflow: hidden; }
+.main-scroll { flex: 1; overflow-y: auto; overflow-x: hidden; min-height: 0; display: flex; flex-direction: column; overscroll-behavior: contain; }
+.status-wrap { padding: 9px 16px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; flex: none; min-height: 77px; }
+.status-top { display: flex; align-items: center; gap: 10px; min-height: 26px; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 999px; font-weight: 600; font-size: 12px; background: var(--bg-subtle); color: var(--tx2); border: 1px solid var(--border); white-space: nowrap; }
+.pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--tx3); }
+.pill.run { background: var(--run-bg); color: var(--run); border-color: transparent; }
+.pill.run i { background: var(--run); animation: pulse 1.5s infinite; }
+.pill.pause { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); }
+.pill.pause i { background: var(--warn); }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .pill.run i { animation: none; } }
+.phase { color: var(--tx2); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+.time-meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--tx3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.time-meta b { color: var(--tx); font-weight: 600; margin-left: 4px; }
+.metrics { display: flex; flex-wrap: wrap; gap: 5px; min-height: 26px; align-content: flex-start; }
+.m { display: inline-flex; align-items: baseline; gap: 5px; padding: 2px 8px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); }
+.m span { font-size: 11.5px; color: var(--tx3); white-space: nowrap; }
+.m b { font-size: 12.5px; font-weight: 700; color: var(--tx); font-variant-numeric: tabular-nums; }
+.m.g { background: var(--ok-bg); border-color: var(--ok-border); }
+.m.g span { color: var(--ok); font-weight: 600; }
+.m.g b { color: var(--ok); }
+
+.banner { display: none; margin: 12px 16px 0; padding: 11px 14px; border-radius: var(--r); font-size: 12.5px; line-height: 1.55; }
+.banner.show { display: block; }
+.banner.err { background: var(--err-bg); border: 1px solid var(--err-border); color: var(--err); }
+.banner.warn { background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); }
+.banner .link { color: inherit; text-decoration: underline; }
+
+.prompt { margin: 14px 16px 0; padding: 14px 16px; border-radius: var(--r); background: var(--surface); border: 1.5px solid var(--ac); box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 14px; animation: pop .2s ease; }
+@keyframes pop { from { opacity: 0; } to { opacity: 1; } }
+.prompt .star { width: 36px; height: 36px; border-radius: 10px; background: var(--ac-soft); color: var(--ac); display: grid; place-items: center; font-size: 18px; flex: none; }
+.prompt .pt { flex: 1; min-width: 0; }
+.prompt .pt b { font-size: 14.5px; color: var(--tx); }
+.prompt .pt div { color: var(--tx2); font-size: 12.5px; margin-top: 2px; }
+.prompt-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* 扫描输出（自然语言订单的成品） */
+.outbox { display: none; margin: 14px 16px 0; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); box-shadow: var(--shadow-xs); overflow: hidden; }
+.outbox.show { display: block; }
+.outbox .oh { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 12.5px; font-weight: 650; color: var(--tx2); flex-wrap: wrap; }
+.outbox .oh .tagf { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--ac-soft); color: var(--ac); font-weight: 600; }
+.outbox pre { margin: 0; padding: 12px 14px; font: 12px/1.6 var(--mono); color: var(--code-tx); background: var(--code-bg); white-space: pre-wrap; word-break: break-all; max-height: 260px; overflow: auto; }
+
+/* 结果卡 */
+.results { padding: 12px 16px; }
+.results:empty { display: none; }
+.empty-note { padding: 26px 16px; text-align: center; color: var(--tx3); font-size: 12.5px; }
+.rp { margin-bottom: 22px; }
+.rp.discarded { opacity: 0.5; }
+.rp-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-xs); }
+.rp-head { padding: 16px 20px 12px; }
+.rp-top { display: flex; align-items: flex-start; gap: 18px; flex-wrap: wrap; min-width: 0; }
+.rp-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; padding-top: 11px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--tx3); }
+.rp-ipcol { min-width: 0; flex: 1 1 250px; display: flex; flex-direction: column; gap: 6px; }
+.rp-ipline { display: flex; align-items: center; gap: 12px; flex-wrap: nowrap; min-width: 0; }
+.rp-ipline .rp-ip, .rp-ipline .cpy, .rp-ipline .rp-sep, .rp-ipline .rp-cc { flex: none; }
+.rp-ip { font: 700 24px/1.1 var(--mono); letter-spacing: -0.02em; color: var(--tx); user-select: all; white-space: nowrap; }
+.rp-sep { width: 1px; height: 22px; background: var(--border); }
+.rp-cc { font: 700 10.5px/1 var(--mono); padding: 3px 5px; border-radius: 4px; background: var(--tx); color: var(--surface); letter-spacing: .04em; }
+.rp-where { display: block; font-size: 14px; line-height: 1.45; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; max-width: 100%; }
+.target-line { font-size: 12.5px; color: var(--tx2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 20px; line-height: 20px; flex: none; }
+.rp-acts { display: flex; gap: 6px; margin-left: auto; align-items: center; flex-wrap: wrap; }
+.rp-score { display: flex; align-items: center; gap: 14px; flex: 0 1 auto; min-width: 0; max-width: 100%; }
+.gauge { width: 260px; max-width: 100%; flex: 0 1 260px; min-width: 0; }
+.gauge-bar { position: relative; height: 9px; border-radius: 99px; background: linear-gradient(90deg, #dc2626 0%, #f59e0b 45%, #facc15 60%, #84cc16 78%, #16a34a 100%); }
+.gauge-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: rgba(255,255,255,.35); }
+.gauge-mk { position: absolute; top: -5px; width: 4px; height: 19px; margin-left: -2px; border-radius: 2px; background: var(--tx); box-shadow: 0 0 0 2px var(--surface); }
+.gauge-tk { display: flex; justify-content: space-between; margin-top: 5px; font-size: 10.5px; color: var(--tx3); font-variant-numeric: tabular-nums; }
+.score-bd { min-width: 92px; padding: 6px 12px; border-radius: 10px; text-align: center; display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+.score-bd b { font-size: 26px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.score-bd span { font-size: 13px; font-weight: 700; }
+.score-bd.s1 { background: var(--ok-bg); color: var(--ok); }
+.score-bd.s2 { background: rgba(37, 99, 235, .10); color: #2563eb; }
+.score-bd.s3 { background: var(--warn-bg); color: var(--warn); }
+.score-bd.s4 { background: var(--err-bg); color: var(--err); }
+.score-bd.s0 { background: var(--bg-subtle); color: var(--tx3); }
+@media (prefers-color-scheme: dark) { .score-bd.s2 { color: #60a5fa; background: rgba(96, 165, 250, .14); } }
+.rp-more { display: flex; align-items: center; margin-top: 10px; }
+.rp-toggle { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 4px 8px 4px 2px; border: 0; background: transparent; color: var(--ac); font-size: 12.5px; font-weight: 600; cursor: pointer; border-radius: 7px; }
+.rp-toggle:hover { background: var(--ac-soft); }
+.rp-toggle:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
+.rp-toggle .rp-chev { display: inline-block; font-size: 11px; line-height: 1; transition: transform .15s ease; }
+.rp-toggle[aria-expanded="true"] .rp-chev { transform: rotate(90deg); }
+.rp-details[hidden] { display: none !important; }
+.rp-grid { display: grid; gap: 14px; margin-top: 14px; }
+.rp-grid.g2 { grid-template-columns: 1fr 1fr; }
+.rp-grid.g3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.rp-panel { padding: 14px 18px 8px; }
+.rp-pt { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 650; color: var(--tx2); margin-bottom: 4px; }
+.rp-pt .st { margin-left: auto; }
+.kvr { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--border); font-size: 13px; min-height: 40px; }
+.kvr:last-child { border-bottom: 0; }
+.kvr .k { color: var(--tx3); white-space: nowrap; flex: none; }
+.kvr .v { color: var(--tx); font-weight: 600; text-align: right; min-width: 0; word-break: break-word; display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
+.kvr .v.mono { font: 600 12px var(--mono); }
+.pl { display: inline-flex; align-items: center; font-size: 11.5px; font-weight: 600; line-height: 1.5; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.pl.ok { background: var(--ok-bg); color: var(--ok); }
+.pl.warn { background: var(--warn-bg); color: var(--warn); }
+.pl.bad { background: var(--err-bg); color: var(--err); }
+.pl.mid { background: var(--bg-subtle); color: var(--tx2); }
+.cpy { width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--tx3); cursor: pointer; display: inline-grid; place-items: center; padding: 0; }
+.cpy:hover { color: var(--ac); border-color: var(--ac-border); }
+.cpy svg { width: 13px; height: 13px; }
+.imp { position: relative; }
+.imp-menu { display: none; position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 240px; max-height: 320px; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-md); padding: 6px; }
+.imp.open .imp-menu { display: block; }
+.imp-it { display: flex; align-items: center; gap: 10px; width: 100%; padding: 7px 10px; border: 0; background: transparent; border-radius: 8px; cursor: pointer; text-align: left; color: var(--tx); font-size: 12.5px; min-height: 36px; }
+.imp-it:hover { background: var(--surface-hover); }
+.imp-it small { margin-left: auto; color: var(--tx3); font-size: 11px; }
+
+/* ---------------- 日志区 ---------------- */
+.logs { border-top: 1px solid var(--border); display: flex; flex-direction: column; height: 380px; flex: none; background: var(--log-bg); }
+.logs.expanded { height: 68vh; max-height: calc(100dvh - 160px); }
+@media (max-height: 760px) { .logs { height: 300px; } .logs.expanded { height: 62vh; } }
+.logs.collapsed { height: 40px !important; }
+.logs.collapsed .lb2 { display: none; }
+.lh { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 4px 14px 4px 18px; background: var(--log-head); border-bottom: 1px solid var(--log-border); color: var(--tx2); font-size: 12px; user-select: none; flex: none; flex-wrap: wrap; }
+.logs.collapsed .lh { border-bottom: 0; }
+.lh b { color: var(--tx); font-size: 12.5px; font-weight: 600; }
+.log-cnt { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); color: var(--tx3); font-variant-numeric: tabular-nums; }
+.log-cnt:empty { display: none; }
+.log-filters { display: inline-flex; gap: 3px; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 2px; }
+.lf { border: 0; background: transparent; color: var(--tx3); font-size: 11px; padding: 2px 7px; border-radius: 5px; cursor: pointer; font-weight: 500; min-height: 28px; }
+.lf:hover { color: var(--tx); }
+.lf.on { background: var(--ac-soft); color: var(--ac); font-weight: 600; }
+.lb2 { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 6px 0 10px; font-size: 12.5px; line-height: 1.5; min-height: 0; overscroll-behavior: contain; }
+.ln { display: grid; grid-template-columns: 62px 8px minmax(0, 1fr); column-gap: 8px; align-items: start; padding: 3px 14px 3px 12px; }
+.ln:hover { background: var(--surface-hover); }
+.ln .tm { font: 11px/1.5 var(--mono); color: var(--log-tm); user-select: none; font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 1px; }
+.ln .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--border-strong); align-self: start; justify-self: center; margin-top: 7px; flex: none; }
+.ln .msg { color: var(--log-info); word-break: break-word; overflow-wrap: anywhere; min-width: 0; line-height: 1.5; }
+.log-main { display: block; word-break: break-word; overflow-wrap: anywhere; }
+.log-reasons { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; }
+.log-reason { display: block; position: relative; padding-left: 13px; font-size: 12px; line-height: 1.45; color: var(--tx2); word-break: break-word; overflow-wrap: anywhere; }
+.log-reason::before { content: "–"; position: absolute; left: 1px; top: 0; color: var(--tx3); }
+.uuid { display: inline-block; font: 11px/1.5 var(--mono); letter-spacing: -0.01em; padding: 0 5px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--tx); white-space: nowrap; cursor: pointer; vertical-align: 0; max-width: 100%; }
+.uuid:hover { border-color: var(--border-strong); background: var(--surface-hover); }
+.uuid:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
+.uuid.expanded { white-space: normal; word-break: break-all; overflow-wrap: anywhere; }
+.lv-ok .dot { background: var(--log-ok); }
+.lv-warn .dot { background: var(--log-warn); }
+.lv-err .dot { background: var(--log-err); }
+.lv-step .dot { background: var(--ac); }
+.lv-ok .msg { color: var(--log-ok); }
+.lv-warn .msg { color: var(--log-warn); }
+.lv-err .msg { color: var(--log-err); }
+.lv-dim .msg { color: var(--log-dim); }
+.lv-step { margin-top: 6px; padding-top: 7px; border-top: 1px solid var(--log-border); }
+.lb2 > .lv-step:first-child { margin-top: 0; padding-top: 3px; border-top: 0; }
+.lv-step .msg { color: var(--tx); font-weight: 650; }
+.ln.sub { padding-top: 1px; padding-bottom: 1px; }
+.ln.sub .dot { visibility: hidden; }
+.ln.sub .msg { padding-left: 10px; border-left: 2px solid var(--border); color: var(--tx2); font-size: 12px; }
+.ltag { display: inline-block; font: 600 10.5px/1.6 var(--mono); padding: 0 6px; border-radius: 5px; background: var(--ac-soft); color: var(--ac); margin-right: 7px; vertical-align: 1px; }
+.lstar { color: var(--warn); margin-right: 5px; }
+.lip { font: 11.5px var(--mono); padding: 0 4px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--border); color: var(--tx); }
+.lmk { display: inline-block; font-size: 10.5px; font-weight: 600; line-height: 1.6; padding: 0 6px; border-radius: 999px; margin-left: 8px; vertical-align: 1px; }
+.lmk.ok { background: var(--ok-bg); color: var(--ok); }
+.lmk.bad { background: var(--err-bg); color: var(--err); }
+.logs[data-filter="ok"] .ln:not(.lv-ok) { display: none; }
+.logs[data-filter="issue"] .ln:not(.lv-warn):not(.lv-err) { display: none; }
+.logs[data-filter="step"] .ln:not(.lv-step):not(.lv-ok) { display: none; }
+
+/* ---------------- 底部自然语言订单栏 ---------------- */
+.orderbar { background: var(--surface); border-top: 1px solid var(--border); padding: 10px 16px calc(10px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); z-index: 6; flex: none; }
+.parse-view { display: none; margin-bottom: 9px; }
+.parse-view.show { display: block; }
+.parse-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pchip { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 3px 9px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--tx2); min-height: 28px; }
+.pchip b { color: var(--tx); font-weight: 600; }
+.pchip .pk { color: var(--tx3); font-size: 11px; }
+.pchip.fmt { background: var(--ac-soft); border-color: var(--ac-border); color: var(--ac); }
+.pchip.fmt b { color: var(--ac); }
+.parse-ask { display: none; margin-top: 8px; padding: 9px 12px; border-radius: 10px; background: var(--warn-bg); border: 1px solid var(--warn-border); color: var(--warn); font-size: 12.5px; line-height: 1.55; }
+.parse-ask.show { display: block; }
+.parse-ask .opts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 7px; }
+.parse-ask .opts button { border: 1px solid var(--warn-border); background: var(--surface); color: var(--tx); border-radius: 8px; padding: 4px 12px; cursor: pointer; font-size: 12px; min-height: 32px; }
+.order-row { display: flex; gap: 8px; align-items: center; }
+.order-row .inp { flex: 1; min-height: 42px; font-size: 13.5px; border-radius: 10px; }
+.order-row .btn { min-height: 42px; border-radius: 10px; padding: 0 18px; font-size: 13.5px; }
+
+/* ---------------- 抽屉 / 弹窗 ---------------- */
+.mask { position: fixed; inset: 0; background: var(--mask); backdrop-filter: blur(3px); display: none; z-index: 20; }
+.mask.show { display: block; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: 520px; max-width: 94vw; background: var(--surface); border-left: 1px solid var(--border); box-shadow: var(--shadow-lg); z-index: 21; display: none; flex-direction: column; }
+.drawer.show { display: flex; animation: pop .18s ease; }
+.dh { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.dh b { font-size: 15px; font-weight: 650; }
+.db { overflow-y: auto; overflow-x: hidden; padding: 16px 18px; flex: 1; min-height: 0; background: var(--bg); overscroll-behavior: contain; }
+.modal { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 520px; max-width: 94vw; max-height: 88vh; overflow-y: auto; overflow-x: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); z-index: 22; display: none; box-shadow: var(--shadow-lg); }
+.modal.show { display: block; }
+.mh { display: flex; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--border); }
+.mh b { font-size: 15px; font-weight: 650; flex: 1; }
+.mb { padding: 16px 18px; }
+.mf { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--border); background: var(--surface-2); flex-wrap: wrap; }
+.x { width: 36px; height: 36px; border-radius: 7px; border: 0; background: transparent; color: var(--tx3); cursor: pointer; font-size: 18px; display: grid; place-items: center; }
+.x:hover { background: var(--surface-hover); color: var(--tx); }
+.note { padding: 10px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); color: var(--tx2); font-size: 12px; margin-bottom: 10px; line-height: 1.55; }
+.note.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+.note code { font-family: var(--mono); font-size: 11.5px; word-break: break-all; }
+.px { border: 1px solid var(--border); border-radius: var(--r); padding: 13px 14px; margin-bottom: 10px; background: var(--surface); box-shadow: var(--shadow-xs); }
+.px .a { font: 600 13px var(--mono); color: var(--tx); word-break: break-all; }
+.px .b { color: var(--tx3); font-size: 11.5px; margin-top: 3px; }
+.px .r { margin-top: 7px; font-size: 12.5px; color: var(--tx2); }
+.px .acts { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+.sub-item { display: flex; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px dashed var(--border); }
+.sub-item:last-child { border-bottom: 0; }
+.sub-item .u { flex: 1; min-width: 0; font: 11.5px var(--mono); color: var(--tx2); word-break: break-all; }
+.toast { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); background: var(--toast-bg); color: var(--toast-tx); padding: 8px 16px; border-radius: 10px; font-size: 12.5px; font-weight: 500; opacity: 0; transition: opacity .2s; z-index: 50; pointer-events: none; box-shadow: var(--shadow-md); max-width: 92vw; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%); }
+.spin { width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: sp .65s linear infinite; display: inline-block; }
+@keyframes sp { to { transform: rotate(360deg); } }
+.origin-row { display: flex; gap: 8px; align-items: stretch; }
+.origin-row .inp { flex: 1; font-family: var(--mono); font-size: 12px; }
+
+/* ---------------- 移动端 ---------------- */
+@media (max-width: 900px) {
+  .app { grid-template-rows: 50px minmax(0, 1fr) auto; }
+  .layout { display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; min-height: 0; overscroll-behavior: contain; scroll-snap-type: y proximity; }
+  .cfg { border-right: 0; border-bottom: 1px solid var(--border); flex: none; overflow: visible; }
+  .cfg-scroll { overflow: visible; flex: none; }
+  .cfg-foot { position: sticky; bottom: 0; z-index: 2; }
+  /* 配置区与结果区的分界吸附：滑到结果区附近停下时，主区顶部对齐滚动口，
+     「开始筛选」按钮要么完整显示、要么完整滑出，不再只剩一条被切断的蓝色带子卡在顶栏下面 */
+  .main { scroll-snap-align: start; }
+  .main { overflow: visible; flex: none; }
+  .main-scroll { overflow: visible; flex: none; }
+  .chip.hide-m { display: none; }
+  .top { padding: 0 12px; gap: 6px; }
+  .rp-grid.g2 { grid-template-columns: 1fr; }
+  /* 结果卡头部上下排列：IP 一行、地点一行、评分条一行，任何一行都不许和别的行重叠 */
+  .rp-top { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 10px; }
+  .rp-ipcol { flex: none; width: 100%; }
+  .rp-score { flex: none; width: 100%; }
+  .gauge { flex: 1 1 auto; width: auto; max-width: none; }
+  .score-bd { flex: none; }
+  .rp-head { padding: 14px 14px 10px; }
+  .fmt-grid { grid-template-columns: 1fr; }
+  .logs { height: 340px; }
+  .logs.expanded { height: 75vh; max-height: calc(100dvh - 140px); }
+  .ln { grid-template-columns: 58px 8px minmax(0, 1fr); column-gap: 7px; padding-left: 10px; padding-right: 10px; }
+  .lh { padding-left: 12px; padding-right: 10px; }
+  .order-row .btn { padding: 0 14px; }
+  .prompt { flex-direction: column; align-items: stretch; }
+  .prompt .star { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lgLogo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#4338ca"/></linearGradient></defs>
+      <rect width="32" height="32" rx="8.5" fill="url(#lgLogo)"/>
+      <path d="M8.3 15.2 L16 8.6 L23.7 15.2 L23.7 24.2 L8.3 24.2 Z" fill="none" stroke="#fff" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M12.4 18.3 L15 20.8 L19.7 16" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="brand"><b>UR家宽优选</b></div>
+    <div class="sp"></div>
+    <span class="chip hide-m" id="connChip"><span class="dotc"></span><span id="connTx">未连接</span></span>
+    <span class="chip" id="acctChip" style="display:none"></span>
+    <button class="btn" id="btnMine">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r=".8" fill="currentColor"/><circle cx="7" cy="17" r=".8" fill="currentColor"/></svg>
+      我的代理
+    </button>
+    <button class="btn" id="btnSettings">
+      <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      设置
+    </button>
+  </header>
+
+  <div class="layout">
+    <!-- 左：配置 -->
+    <aside class="cfg">
+      <div class="cfg-bar">
+        <b>筛选配置</b>
+        <span class="link" id="btnToggleAll">全部展开</span>
+      </div>
+      <div class="cfg-scroll">
+        <div class="sec" id="secAcct" data-sec="acct">
+          <div class="sec-hd">
+            <span class="num">1</span>
+            <span class="stitle">账号</span>
+            <span class="sum" id="sumAcct"></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="sec-bd"><div id="acctBody"></div></div>
+        </div>
+
+        <div class="sec" id="secRegion" data-sec="region">
+          <div class="sec-hd">
+            <span class="num">2</span>
+            <span class="stitle">目标地区</span>
+            <span class="sum" id="sumRegion"></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="sec-bd">
+            <label class="f" id="countryLabel">国家 / 地区</label>
+            <select class="inp" id="selCountry"></select>
+            <label class="f">州 / 省（可选）</label>
+            <select class="inp" id="selRegion"><option value="">全部（优先运营商覆盖区）</option></select>
+            <p class="hint" id="regionHint"></p>
+          </div>
+        </div>
+
+        <div class="sec" id="secIsp" data-sec="isp">
+          <div class="sec-hd">
+            <span class="num">3</span>
+            <span class="stitle">运营商</span>
+            <span class="sum" id="sumIsp"></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="sec-bd">
+            <div class="chips" id="ispChips"></div>
+            <label class="f">其他运营商关键词（可选，用 | 分隔）</label>
+            <input class="inp" id="ispCustom" placeholder="例：Comcast|Charter">
+            <p class="hint" id="ispHint"></p>
+          </div>
+        </div>
+
+        <div class="sec collapsed" id="secSites" data-sec="sites">
+          <div class="sec-hd">
+            <span class="num">4</span>
+            <span class="stitle">IP 检测网站</span>
+            <span class="sum" id="sumSites"></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="sec-bd">
+            <div id="siteList"></div>
+            <p class="hint">推荐 <b>IPPure + Scamalytics</b>。仅对运营商符合的候选检测，查询失败的网站自动跳过。</p>
+          </div>
+        </div>
+
+        <div class="sec" id="secCrit" data-sec="crit">
+          <div class="sec-hd">
+            <span class="num">5</span>
+            <span class="stitle">IP 质量要求</span>
+            <span class="sum" id="sumCrit"></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="sec-bd">
+            <div id="critList"></div>
+            <label class="f">纯净度（各网站风险分上限）</label>
+            <div class="seg" id="segRisk"></div>
+            <label class="f">延迟上限（经代理访问 HTTPS 的耗时）</label>
+            <div class="seg" id="segLat"></div>
+          </div>
+        </div>
+
+        <div class="sec collapsed" id="secMode" data-sec="mode">
+          <div class="sec-hd">
+            <span class="num">6</span>
+            <span class="stitle">运行方式</span>
+            <span class="sum" id="sumMode"></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+          <div class="sec-bd">
+            <div class="seg" id="segMode" style="margin-top:8px"></div>
+            <div class="tg" style="margin-top:6px"><div class="tx"><div>跳过已用</div><small>跳过以前测过的提供商（不合格的和已抽到过的），更快找到新 IP；不勾选则全部重新测试，删除过的 IP 也能再次抽到</small></div><div class="sw on" id="swSkipUsed"></div></div>
+            <div class="row" style="margin-top:2px">
+              <div class="grow"><label class="f">最多尝试次数（1–200）</label><input class="inp" id="maxDraws" type="number" min="1" max="200" value="100"></div>
+              <div class="grow"><label class="f">合格后确认等待（秒）</label><input class="inp" id="confirmSec" type="number" min="0" value="20"></div>
+            </div>
+            <p class="hint" id="modeHint"></p>
+          </div>
+        </div>
+      </div>
+      <div class="cfg-foot">
+        <button class="btn primary go" id="btnGo">开始筛选</button>
+      </div>
+    </aside>
+
+    <!-- 右：状态 / 结果 / 日志 -->
+    <section class="main">
+      <div class="main-scroll" id="mainScroll">
+        <div class="status-wrap">
+          <div class="status-top">
+            <span class="pill" id="pill"><i></i><span>待机</span></span>
+            <span class="phase" id="phase"></span>
+            <div class="time-meta" id="timeMeta"></div>
+          </div>
+          <div class="target-line" id="targetLine"></div>
+          <div class="metrics" id="metrics"></div>
+        </div>
+        <div class="banner" id="banner"></div>
+        <div id="promptBox"></div>
+        <div class="outbox" id="outBox">
+          <div class="oh"><span>扫描结果</span><span class="tagf" id="outFmt"></span><span class="grow"></span>
+            <button class="btn sm" id="btnCopyOut">复制</button>
+            <button class="btn sm ghost" id="btnCloseOut">关闭</button>
+          </div>
+          <pre id="outText"></pre>
+        </div>
+        <div class="results" id="results"></div>
+        <div class="empty-note" id="emptyNote">还没有结果。在左侧配置条件点「开始筛选」，或在下方用一句话下单。</div>
+      </div>
+      <div class="logs" id="logs" data-filter="all">
+        <div class="lh">
+          <b>运行日志</b>
+          <span class="log-cnt" id="logCount"></span>
+          <div class="log-filters" id="logFilters">
+            <button class="lf on" data-f="all">全部</button>
+            <button class="lf" data-f="ok">成功</button>
+            <button class="lf" data-f="issue">警告/错误</button>
+            <button class="lf" data-f="step">关键步骤</button>
+          </div>
+          <span class="grow"></span>
+          <span style="display:flex;align-items:center;gap:6px;font-size:11.5px">自动滚动<span class="sw on" id="swAutoScroll"></span></span>
+          <button class="btn sm ghost" id="btnClearLog">清空</button>
+          <button class="btn sm ghost" id="btnExpandLog">展开</button>
+          <button class="btn sm ghost" id="btnFoldLog">收起</button>
+        </div>
+        <div class="lb2" id="logBody"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 底部：一句话下单 -->
+  <div class="orderbar">
+    <div class="parse-view" id="parseView">
+      <div class="parse-chips" id="parseChips"></div>
+      <div class="parse-ask" id="parseAsk"></div>
+    </div>
+    <div class="order-row">
+      <input class="inp" id="nlInput" placeholder="一句话下单，例：美国 AT&T，原生，纯净度 25 以内，延迟 2 秒内，给我 Clash 格式" autocomplete="off">
+      <button class="btn primary" id="btnScan">开始扫描</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="mask"></div>
+<div class="drawer" id="drawer">
+  <div class="dh"><b>我的代理</b><span class="grow"></span><button class="btn sm" id="btnRefreshMine">刷新</button><button class="x" data-close aria-label="关闭">×</button></div>
+  <div class="db" id="mineBody"></div>
+</div>
+
+<div class="modal" id="mdSettings">
+  <div class="mh"><b>设置</b><button class="x" data-close aria-label="关闭">×</button></div>
+  <div class="mb">
+    <label class="f" style="margin-top:0">VPS 地址（Agent 接口）</label>
+    <input class="inp" id="stBase" placeholder="留空 = 本页所在的 VPS；其他情况填 https://<主机名>.ts.net:8443" autocomplete="off" spellcheck="false">
+    <label class="f">Agent 令牌</label>
+    <div class="row">
+      <input class="inp grow" id="stToken" type="password" autocomplete="new-password" placeholder="粘贴 VPS 上生成的 Agent 令牌">
+      <button class="btn" id="btnClearToken">清除令牌</button>
+    </div>
+    <p class="hint">令牌只保存在本页面的 localStorage 里，只会以 Authorization 请求头发往上面填写的 VPS 地址，不会出现在网址或日志中。</p>
+    <label class="f">本页 origin</label>
+    <div class="origin-row">
+      <input class="inp" id="stOrigin" readonly autocomplete="off" spellcheck="false">
+      <button class="btn" id="btnCopyOrigin">复制</button>
+    </div>
+    <p class="hint">页面由 VPS 的 /app/ 提供时不需要这一项。只有把页面放在别的域名时，才需要把这个地址填进 VPS 的 <b>AGENT_CORS_ORIGINS</b> 并重启服务。</p>
+    <div class="note" id="stTestResult" style="display:none;margin-top:12px"></div>
+  </div>
+  <div class="mf"><button class="btn" id="btnTestConn">测试连接</button><span class="grow"></span><button class="btn" data-close>取消</button><button class="btn primary" id="btnSaveSt">保存</button></div>
+</div>
+
+<div class="modal" id="mdAddAcct">
+  <div class="mh"><b>添加账号</b><button class="x" data-close aria-label="关闭">×</button></div>
+  <div class="mb">
+    <label class="f" style="margin-top:0">URnetwork 授权码</label>
+    <input class="inp" id="aaCode" autocomplete="off" spellcheck="false" placeholder="粘贴授权码">
+    <p class="hint">在 <a class="link" href="https://ur.io/app/account/settings" target="_blank" rel="noopener noreferrer">ur.io 账号设置页</a> 生成授权码，5 分钟内有效、只能用一次。授权码在 VPS 上换成 API Key 并加密保存，API Key 不会回到浏览器。</p>
+    <p class="hint">URnetwork 官方表示可以用工具扫描，但不建议使用太多账号。</p>
+    <div class="note" id="aaResult" style="display:none;margin-top:12px"></div>
+  </div>
+  <div class="mf"><span class="grow"></span><button class="btn" data-close>取消</button><button class="btn primary" id="btnAaOk">添加</button></div>
+</div>
+
+<div class="modal" id="mdConfirm">
+  <div class="mh"><b id="cfTitle">确认</b><button class="x" data-close aria-label="关闭">×</button></div>
+  <div class="mb" id="cfBody"></div>
+  <div class="mf"><button class="btn" data-close>取消</button><button class="btn danger" id="cfOk">确定</button></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* 默认接口地址：页面由 VPS 在 /app/ 下提供时，接口和页面同源，直接用本页 origin，
+   用户只需要填令牌。页面托管在别处时，在设置里填 VPS 地址（https://<主机名>.ts.net:8443）。 */
+const DEFAULT_BASE = (/^https?:$/.test(location.protocol) && location.pathname.startsWith("/app")) ? location.origin : "";
+
+/* ---------------------------------------------------------------- 静态数据（VPS /agent/options 不可用时的兜底，与桌面版一致） */
+const US_REG = {
+  att: "Alabama|Arkansas|California|Florida|Georgia|Illinois|Indiana|Kansas|Kentucky|Louisiana|Michigan|Mississippi|Missouri|Nevada|North Carolina|Ohio|Oklahoma|South Carolina|Tennessee|Texas|Wisconsin",
+  comcast: "Pennsylvania|New Jersey|Delaware|Maryland|Virginia|District of Columbia|Massachusetts|Connecticut|New Hampshire|Vermont|Illinois|Indiana|Michigan|Minnesota|Colorado|Utah|Washington|Oregon|California|Florida|Georgia|Tennessee|Texas|New Mexico|Arizona",
+  spectrum: "New York|Ohio|Kentucky|North Carolina|South Carolina|Wisconsin|Missouri|Texas|California|Florida|Hawaii|Maine|Nebraska|Alabama|Louisiana|Tennessee|Michigan|Minnesota|Massachusetts",
+  verizon: "New York|New Jersey|Pennsylvania|Massachusetts|Maryland|Virginia|District of Columbia|Rhode Island|Delaware",
+  cox: "Arizona|California|Nevada|Louisiana|Oklahoma|Kansas|Virginia|Georgia|Florida|Rhode Island|Ohio|Arkansas|Idaho|Connecticut|Nebraska|Iowa",
+};
+const ISP_DB = {
+  US: [
+    { n: "AT&T", m: "AT&T", rec: 1, r: US_REG.att, d: "光纤家宽，欺诈分普遍较低" },
+    { n: "Comcast (Xfinity)", m: "Comcast", r: US_REG.comcast },
+    { n: "Spectrum (Charter)", m: "Charter|Spectrum", r: US_REG.spectrum },
+    { n: "Verizon (Fios)", m: "Verizon", r: US_REG.verizon },
+    { n: "Cox", m: "Cox Communications", r: US_REG.cox },
+    { n: "Frontier", m: "Frontier" },
+    { n: "CenturyLink / Lumen", m: "CenturyLink|Lumen|Qwest" },
+    { n: "Optimum (Altice)", m: "Optimum|Altice|Cablevision" },
+    { n: "T-Mobile", m: "T-Mobile", d: "多为 5G 家宽或移动网络" },
+  ],
+  JP: [{ n: "NTT (OCN/Docomo)", m: "NTT|OCN|DOCOMO", rec: 1 }, { n: "SoftBank", m: "SoftBank|BBTEC" }, { n: "KDDI (au)", m: "KDDI" }, { n: "ASAHI Net", m: "ASAHI" }, { n: "So-net", m: "So-net|Sony Network" }, { n: "BIGLOBE", m: "BIGLOBE" }, { n: "IIJ", m: "IIJ|Internet Initiative" }],
+  HK: [{ n: "HKBN 香港宽频", m: "HKBN|Hong Kong Broadband", rec: 1 }, { n: "HGC 环电", m: "HGC|Hutchison Global" }, { n: "PCCW / 网上行", m: "PCCW|Netvigator|HKT" }, { n: "中国移动香港", m: "China Mobile Hong Kong|CMHK" }, { n: "3HK 和记", m: "Hutchison|3HK" }, { n: "有线宽频", m: "i-Cable|Hong Kong Cable" }],
+  TW: [{ n: "中华电信 HiNet", m: "Chunghwa|HiNet", rec: 1 }, { n: "台湾大哥大", m: "Taiwan Mobile|TWM" }, { n: "远传 Far EasTone", m: "Far EasTone|FETnet" }, { n: "凯擘 Kbro", m: "Kbro" }, { n: "亚太电信", m: "Asia Pacific Telecom|APTG" }, { n: "台湾宽频 TBC", m: "TBC|Taiwan Broadband" }],
+  SG: [{ n: "Singtel", m: "Singtel|SingNet", rec: 1 }, { n: "StarHub", m: "StarHub" }, { n: "M1", m: "M1 Limited|M1 Net" }, { n: "MyRepublic", m: "MyRepublic" }, { n: "ViewQwest", m: "ViewQwest" }],
+  KR: [{ n: "KT", m: "Korea Telecom|\\bKT\\b", rec: 1 }, { n: "SK Broadband", m: "SK Broadband|SK Telecom" }, { n: "LG U+", m: "LG Uplus|LG DACOM|LG Powercomm" }],
+  GB: [{ n: "BT", m: "British Telecom|\\bBT\\b", rec: 1 }, { n: "Virgin Media", m: "Virgin Media" }, { n: "Sky", m: "Sky UK|Sky Broadband" }, { n: "TalkTalk", m: "TalkTalk" }, { n: "Vodafone", m: "Vodafone" }, { n: "EE", m: "\\bEE\\b|Everything Everywhere" }, { n: "Hyperoptic", m: "Hyperoptic" }],
+  DE: [{ n: "Deutsche Telekom", m: "Deutsche Telekom|Telekom Deutschland", rec: 1 }, { n: "Vodafone", m: "Vodafone" }, { n: "O2 (Telefonica)", m: "Telefonica|O2 Deutschland" }, { n: "1&1", m: "1&1|Versatel" }, { n: "NetCologne", m: "NetCologne" }],
+  FR: [{ n: "Orange", m: "Orange", rec: 1 }, { n: "Free", m: "Free SAS|Free Mobile|Proxad" }, { n: "SFR", m: "SFR|Societe Francaise du Radiotelephone" }, { n: "Bouygues", m: "Bouygues" }],
+  CA: [{ n: "Bell", m: "Bell Canada|\\bBell\\b", rec: 1 }, { n: "Rogers", m: "Rogers" }, { n: "TELUS", m: "TELUS" }, { n: "Shaw", m: "Shaw" }, { n: "Videotron", m: "Videotron" }, { n: "Cogeco", m: "Cogeco" }],
+  AU: [{ n: "Telstra", m: "Telstra", rec: 1 }, { n: "Optus", m: "Optus" }, { n: "TPG / iiNet", m: "TPG|iiNet" }, { n: "Aussie Broadband", m: "Aussie Broadband" }, { n: "Vocus", m: "Vocus" }],
+  NL: [{ n: "KPN", m: "KPN", rec: 1 }, { n: "Ziggo", m: "Ziggo" }, { n: "Odido", m: "Odido|T-Mobile Netherlands|T-Mobile Thuis" }, { n: "DELTA", m: "DELTA" }],
+  SE: [{ n: "Telia", m: "Telia", rec: 1 }, { n: "Tele2 / Com Hem", m: "Tele2|Com Hem" }, { n: "Bahnhof", m: "Bahnhof" }, { n: "Telenor", m: "Telenor" }],
+  PH: [{ n: "PLDT", m: "PLDT|Philippine Long Distance", rec: 1 }, { n: "Globe", m: "Globe" }, { n: "Converge", m: "Converge" }],
+  VN: [{ n: "Viettel", m: "Viettel", rec: 1 }, { n: "VNPT", m: "VNPT|Vietnam Posts" }, { n: "FPT", m: "FPT" }],
+  ES: [{ n: "Movistar", m: "Telefonica|Movistar", rec: 1 }, { n: "Vodafone", m: "Vodafone" }, { n: "Orange", m: "Orange" }, { n: "Digi", m: "Digi" }],
+  IT: [{ n: "TIM", m: "Telecom Italia|\\bTIM\\b", rec: 1 }, { n: "Vodafone", m: "Vodafone" }, { n: "Fastweb", m: "Fastweb" }, { n: "WINDTRE", m: "Wind Tre|WINDTRE" }, { n: "Iliad", m: "Iliad" }],
+  BR: [{ n: "Claro / NET", m: "Claro|NET Servicos", rec: 1 }, { n: "Vivo", m: "Vivo|Telefonica Brasil" }, { n: "Oi", m: "\\bOi\\b|Telemar" }, { n: "TIM", m: "TIM Celular|TIM Brasil" }],
+  IN: [{ n: "Jio", m: "Reliance Jio|\\bJio\\b", rec: 1 }, { n: "Airtel", m: "Airtel|Bharti" }, { n: "BSNL", m: "BSNL" }, { n: "ACT", m: "Atria Convergence|\\bACT\\b" }],
+  MY: [{ n: "TM (Unifi)", m: "TM Net|Telekom Malaysia", rec: 1 }, { n: "Maxis", m: "Maxis" }, { n: "TIME", m: "TIME dotCom" }, { n: "CelcomDigi", m: "CelcomDigi|Celcom" }],
+  TH: [{ n: "True", m: "True Internet|\\bTRUE\\b", rec: 1 }, { n: "AIS / 3BB", m: "3BB|AIS|Advanced Info" }, { n: "NT", m: "National Telecom|TOT|CAT Telecom" }],
+  ID: [{ n: "Telkom", m: "Telkom|PT Telekomunikasi", rec: 1 }, { n: "Biznet", m: "Biznet" }, { n: "First Media", m: "Link Net|First Media" }, { n: "Indosat", m: "Indosat" }],
+  MX: [{ n: "Telmex", m: "Telmex|Uninet", rec: 1 }, { n: "Totalplay", m: "Totalplay" }, { n: "izzi", m: "izzi|Cablevision" }, { n: "Megacable", m: "Megacable" }],
+};
+const CN_NAME = { US:"美国",JP:"日本",HK:"香港",TW:"台湾",SG:"新加坡",KR:"韩国",GB:"英国",DE:"德国",FR:"法国",CA:"加拿大",AU:"澳大利亚",NL:"荷兰",SE:"瑞典",PH:"菲律宾",VN:"越南",ES:"西班牙",IT:"意大利",BR:"巴西",IN:"印度",MY:"马来西亚",TH:"泰国",ID:"印度尼西亚",MX:"墨西哥",RU:"俄罗斯",TR:"土耳其",PL:"波兰",UA:"乌克兰",AR:"阿根廷",CH:"瑞士",AT:"奥地利",BE:"比利时",NO:"挪威",FI:"芬兰",DK:"丹麦",IE:"爱尔兰",PT:"葡萄牙",NZ:"新西兰",ZA:"南非",AE:"阿联酋",IL:"以色列",MO:"澳门",KH:"柬埔寨",CZ:"捷克",RO:"罗马尼亚",GR:"希腊",HU:"匈牙利",CL:"智利",CO:"哥伦比亚",PE:"秘鲁",EG:"埃及",NG:"尼日利亚",PK:"巴基斯坦",BD:"孟加拉",SA:"沙特",LT:"立陶宛",LV:"拉脱维亚",EE:"爱沙尼亚",BG:"保加利亚",RS:"塞尔维亚",HR:"克罗地亚",SK:"斯洛伐克",SI:"斯洛文尼亚",KZ:"哈萨克斯坦",MA:"摩洛哥",KE:"肯尼亚",VE:"委内瑞拉",EC:"厄瓜多尔",DO:"多米尼加",PR:"波多黎各",CY:"塞浦路斯",LU:"卢森堡",IS:"冰岛",MN:"蒙古",NP:"尼泊尔",LK:"斯里兰卡",MM:"缅甸",LA:"老挝" };
+const SITES_FALLBACK = [
+  { id: "ipapi", n: "ip-api.com", base: 1, d: "运营商、ASN、机房识别，首先检测", caps: ["运营商", "机房判断"] },
+  { id: "ippure", n: "IPPure", rec: 1, d: "欺诈分、住宅、原生，经代理检测出口", caps: ["家宽", "原生", "纯净度"] },
+  { id: "scamalytics", n: "Scamalytics", rec: 1, d: "欺诈分、5 个黑名单、代理标记", caps: ["纯净度", "黑名单", "代理标记", "机房标记"] },
+  { id: "ping0", n: "ping0.cc", d: "IP 类型、风控值、原生、共享人数；遇人机验证时跳过", caps: ["家宽", "原生", "纯净度"] },
+  { id: "proxycheck", n: "proxycheck.io", d: "代理识别、IP 类型、风险分；免费每日约 100 次", caps: ["家宽", "纯净度", "代理标记"] },
+];
+const CRITS = [
+  { id: "reqResidential", key: "req_residential", n: "家宽", d: "排除机房，并由所选网站确认住宅属性", sites: ["ipapi", "ping0", "ippure", "scamalytics", "proxycheck"] },
+  { id: "reqNative", key: "req_native", n: "原生 IP", d: "排除广播 IP", sites: ["ping0", "ippure"] },
+  { id: "reqNoBlacklist", key: "req_no_blacklist", n: "黑名单干净", d: "5 个主流黑名单均未收录", sites: ["scamalytics"] },
+  { id: "reqNotProxy", key: "req_not_proxy", n: "不被识别为代理", d: "要求最严，符合条件的 IP 较少", sites: ["scamalytics", "proxycheck"] },
+];
+const RISKS = [[15, "极度纯净", "≤15"], [25, "纯净", "≤25"], [40, "一般", "≤40"], [60, "宽松", "≤60"], [0, "不限", ""]];
+const LATS = [[0, "不限"], [1500, "≤1.5 秒"], [2500, "≤2.5 秒"], [4000, "≤4 秒"]];
+const MODES = [["fixed", "固定运营商", "推荐 · 出口固定"], ["random", "随机分配", "出口会轮换"]];
+const FORMATS_FALLBACK = [
+  { id: "hostport", label: "地址:端口:用户名:密码" },
+  { id: "http", label: "http 链接" },
+  { id: "v2rayn", label: "v2rayN 链接" },
+  { id: "clash", label: "Clash/Mihomo 节点行" },
+  { id: "clashparty", label: "Clash Party 覆写（整段）" },
+  { id: "singbox", label: "sing-box" },
+  { id: "surge", label: "Surge" },
+  { id: "loon", label: "Loon" },
+  { id: "qx", label: "QX" },
+  { id: "xray", label: "Xray" },
+  { id: "curl", label: "curl" },
+];
+
+/* ---------------------------------------------------------------- 状态 */
+const S = {
+  base: DEFAULT_BASE, token: "",
+  connected: false, options: null, runSchema: null,
+  accounts: [], locations: [], sitesDef: SITES_FALLBACK, formats: FORMATS_FALLBACK,
+  regionsByCountry: {},
+  country: "US", region: "",
+  sites: new Set(["ippure", "scamalytics"]),
+  crit: { reqResidential: true, reqNative: false, reqNoBlacklist: true, reqNotProxy: false },
+  risk: 25, lat: 0, mode: "fixed", skipUsed: true, isps: new Set(),
+  seq: 0, running: false, wasRunning: false, paused: false,
+  results: [], cardHash: {}, detailOpen: {},
+  slotAgg: null, _slotsLive: false,
+  nl: null, nlFormat: null, pendingOut: false,
+  autoScroll: true,
+};
+try {
+  S.base = localStorage.getItem("urfilter_base") || DEFAULT_BASE;
+  S.token = localStorage.getItem("urfilter_token") || "";
+} catch (e) {}
+
+/* ---------------------------------------------------------------- 通用 UI */
+function toast(t, ms) { const e = $("#toast"); e.textContent = t; e.classList.add("show"); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove("show"), ms || 2200); }
+async function copyText(t, what, btn) {
+  /* 复制内容必须是字符串：对象/数组一律序列化，绝不让剪贴板里出现 [object Object] 或 undefined */
+  if (typeof t !== "string") t = t == null ? "" : (JSON.stringify(t, null, 2) || String(t));
+  try { await navigator.clipboard.writeText(t); }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (x) {} ta.remove();
+  }
+  if (btn) { const old = btn.textContent; btn.classList.add("copied"); btn.textContent = "已复制"; setTimeout(() => { btn.classList.remove("copied"); btn.textContent = old; }, 1400); }
+  else toast("已复制" + (what ? "：" + what : ""));
+}
+function showBanner(kind, html) { const b = $("#banner"); b.className = "banner show " + kind; b.innerHTML = html; }
+function hideBanner() { $("#banner").className = "banner"; $("#banner").innerHTML = ""; }
+function setConn(state, text) {
+  const c = $("#connChip"); c.classList.remove("ok", "bad");
+  if (state) c.classList.add(state);
+  $("#connTx").textContent = text;
+}
+
+/* ---------------------------------------------------------------- API 层
+   令牌只放在 Authorization 头里发往配置的 VPS 地址；credentials 一律 omit；
+   令牌从不进 URL、从不写日志。 */
+class ApiError extends Error { constructor(kind, msg, status) { super(msg); this.kind = kind; this.status = status; } }
+/* 400 / 422 校验错误 → 中文提示：VPS 用 pydantic 校验（extra="forbid"），detail 是英文结构化数组；
+   这里逐条翻成中文短句，翻不出的给通用提示，绝不把英文 JSON 原样贴给用户。 */
+const FIELD_RANGES = { max_attempts: [1, 200], latency_max_ms: [300, 10000] };
+function translateOneError(e) {
+  const loc = Array.isArray(e.loc) ? e.loc.filter(x => x !== "body") : [];
+  const field = loc.length ? String(loc[loc.length - 1]) : "";
+  const msg = String(e.msg || e.message || "");
+  const type = String(e.type || "");
+  if (/[一-鿿]/.test(msg)) return msg.replace(/^Value error,\s*/, "");
+  if (type === "extra_forbidden" || /Extra inputs are not permitted/i.test(msg)) return "未知字段 " + field;
+  if (loc.indexOf("detectors") >= 0) {
+    let val = "";
+    const idx = loc[loc.indexOf("detectors") + 1];
+    if (Array.isArray(e.input) && idx != null && e.input[idx] != null) val = String(e.input[idx]);
+    else if (typeof e.input === "string") val = e.input;
+    if (!val) { const m = msg.match(/'([^']+)'/); if (m) val = m[1]; }
+    return "检测网站 " + val + " 不存在";
+  }
+  if (/greater_than|less_than/.test(type) || /than or equal to/.test(msg)) {
+    let lo = null, hi = null;
+    if (e.ctx) {
+      if (e.ctx.ge != null) lo = e.ctx.ge; else if (e.ctx.gt != null) lo = +e.ctx.gt + 1;
+      if (e.ctx.le != null) hi = e.ctx.le; else if (e.ctx.lt != null) hi = +e.ctx.lt - 1;
+    }
+    if ((lo == null || hi == null) && FIELD_RANGES[field]) { lo = FIELD_RANGES[field][0]; hi = FIELD_RANGES[field][1]; }
+    if (lo != null && hi != null) return field + " 必须在 " + lo + "–" + hi + " 之间";
+    if (hi != null) return field + " 不能超过 " + hi;
+    if (lo != null) return field + " 不能小于 " + lo;
+    return field + " 超出允许范围";
+  }
+  if (type === "missing") return "缺少必填参数 " + field;
+  const tm = type + " " + msg;
+  if (/should be a valid integer|int_parsing|int_type/.test(tm)) return field + " 必须是整数";
+  if (/should be a valid number|float_parsing|float_type/.test(tm)) return field + " 必须是数字";
+  if (/should be a valid boolean|bool_parsing|bool_type/.test(tm)) return field + " 必须是布尔值（true / false）";
+  if (/should be a valid string|string_type/.test(tm)) return field + " 必须是字符串";
+  if (/should be a valid list|list_type/.test(tm)) return field + " 必须是数组";
+  if (/Input should be/.test(msg) || type === "enum" || type === "literal_error") return field + " 取值不正确";
+  return field ? field + " 不正确" : "";
+}
+function translateApiError(data, text) {
+  const detail = data && data.detail !== undefined ? data.detail : (data ? (data.error || data.message) : undefined);
+  const parts = [];
+  const push = s => { if (s && parts.indexOf(s) < 0) parts.push(s); };
+  if (Array.isArray(detail)) detail.forEach(e => { if (e && typeof e === "object") push(translateOneError(e)); });
+  else if (detail && typeof detail === "object") push(translateOneError(detail));
+  else {
+    const s = typeof detail === "string" && detail ? detail : (typeof text === "string" ? text : "");
+    if (s) {
+      if (/[一-鿿]/.test(s)) return s;
+      let m = s.match(/([A-Za-z_][A-Za-z0-9_]*)\s+must be (?:between|in)\s+(\d+)\s*(?:and|-|–|~)\s*(\d+)/i);
+      if (m) push(m[1] + " 必须在 " + m[2] + "–" + m[3] + " 之间");
+      m = s.match(/(?:unknown|extra|unexpected)\s+(?:field|input|parameter)\s*[:：]?\s*['"]?([A-Za-z_][A-Za-z0-9_]*)/i);
+      if (m) push("未知字段 " + m[1]);
+      m = s.match(/detector\s*['"]?([A-Za-z0-9_]+)['"]?\s*(?:not|does not|is not|invalid|unknown)/i);
+      if (m) push("检测网站 " + m[1] + " 不存在");
+    }
+  }
+  return parts.length ? "参数不正确：" + parts.join("；") : "参数不正确，请检查配置";
+}
+async function api(path, opts) {
+  opts = opts || {};
+  const method = opts.method || (opts.body !== undefined ? "POST" : "GET");
+  const headers = {};
+  if (S.token) headers["Authorization"] = "Bearer " + S.token;
+  if (opts.body !== undefined) headers["Content-Type"] = "application/json";
+  let r;
+  try {
+    r = await fetch(S.base.replace(/\/+$/, "") + path, {
+      method, headers, credentials: "omit",
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+    });
+  } catch (e) {
+    throw new ApiError("cors", S.base ? "连不上 VPS：请检查设置里的 VPS 地址；如果页面不在 VPS 的 /app/ 下，还要把本页地址（origin）填进 VPS 的 AGENT_CORS_ORIGINS 并重启服务" : "还没设置 VPS 地址：请在设置里填写 https://<主机名>.ts.net:8443");
+  }
+  if (r.status === 401) throw new ApiError("auth", "令牌无效，请检查设置里的 Agent 令牌", 401);
+  const ct = r.headers.get("content-type") || "";
+  let data = null, text = "";
+  if (ct.includes("application/json")) { try { data = await r.json(); } catch (e) {} }
+  else { try { text = await r.text(); } catch (e) {} }
+  if (!r.ok) {
+    if (r.status === 400 || r.status === 422) throw new ApiError("http", translateApiError(data, text), r.status);
+    const msg = (data && (data.detail || data.error || data.message)) || text || ("请求失败（HTTP " + r.status + "）");
+    throw new ApiError("http", typeof msg === "string" ? msg : "请求失败（HTTP " + r.status + "）", r.status);
+  }
+  return data !== null ? data : text;
+}
+function reportApiError(e, silent) {
+  if (e instanceof ApiError && (e.kind === "auth" || e.kind === "cors")) {
+    setConn("bad", e.kind === "auth" ? "令牌无效" : "连接失败");
+    showBanner("err", esc(e.message) + (e.kind === "auth" ? ' <span class="link" id="bnSettings">去设置</span>' : ''));
+    const s1 = $("#bnSettings"); if (s1) s1.onclick = openSettings;
+  }
+  if (!silent) toast(e.message || String(e), 4200);
+}
+
+/* ---------------------------------------------------------------- /agent/options */
+/* 把任意形状的值提取成纯字符串：字符串原样；数组取第一个能提取出文本的元素
+   （VPS 的格式 label 可能是 [格式名, 格式对象] 元组，直接 String() 会拼出
+   「格式名,[object Object]」）；对象取 label/name/title/text 字段；其余返回 ""。 */
+function strOf(v) {
+  if (v == null) return "";
+  if (typeof v === "string") return v;
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  if (Array.isArray(v)) { for (const x of v) { const s = strOf(x); if (s) return s; } return ""; }
+  if (typeof v === "object") return strOf(v.label || v.name || v.title || v.text || v.zh || "");
+  return "";
+}
+/* 格式条目规范化：无论 VPS 返回字符串、{id,label} 对象、[id,label,规格] 元组，
+   还是 label 本身是 [格式名, 规格对象]，都只保留纯字符串的 id 与 label，
+   格式对象本身绝不进入显示文本；生成文本在点击时才按 id 向 VPS 取。 */
+const FORMAT_KNOWN_IDS = ["hostport", "userpass", "http", "v2rayn", "clash", "clashparty", "singbox", "sing-box", "surge", "loon", "qx", "xray", "curl", "subscription"];
+function normFormatEntry(f) {
+  if (f == null) return null;
+  if (typeof f === "string") return { id: f, label: f };
+  if (Array.isArray(f)) {
+    const strs = f.filter(x => typeof x === "string" && x.trim());
+    if (!strs.length) return null;
+    const idStr = strs.find(s => FORMAT_KNOWN_IDS.indexOf(s.toLowerCase()) >= 0);
+    const labelStr = strs.filter(s => s !== idStr).sort((a, b) => b.length - a.length)[0] || idStr;
+    return { id: idStr || labelStr, label: labelStr || idStr };
+  }
+  if (typeof f === "object") {
+    const id = strOf(f.id || f.key || f.format || f.value);
+    const label = strOf(f.label || f.name || f.title || f.text) || id;
+    if (!id && !label) return null;
+    return { id: id || label, label: label || id };
+  }
+  return null;
+}
+function fmtName(f) { return strOf(f && f.label) || strOf(f && f.id) || "格式"; }
+function normOptions(j) {
+  if (!j || typeof j !== "object") return;
+  const pick = (...keys) => { for (const k of keys) if (j[k] !== undefined) return j[k]; return undefined; };
+  const rs = pick("run_schema", "runSchema");
+  if (rs && typeof rs === "object") S.runSchema = rs;
+  const ma = pick("max_accounts", "maxAccounts");
+  if (typeof ma === "number" && ma > 0) S.maxAccounts = ma;
+  const countries = pick("countries", "locations");
+  if (Array.isArray(countries) && countries.length) {
+    /* VPS 的 /agent/options 返回 {country_code, location_id, name, name_zh, provider_count}。
+       以前这里只认 code 字段，VPS 的国家全被过滤掉，页面退回内置列表（没有 location_id），
+       导致州 / 省读不出来、提供商数也不显示。 */
+    S.locations = countries.map(c => {
+      if (typeof c === "string") return { code: c.toUpperCase(), name: CN_NAME[c.toUpperCase()] || c, count: null, id: "" };
+      const code = String(c.country_code || c.code || c.country || "").toUpperCase();
+      const count = c.provider_count != null ? c.provider_count : (c.count != null ? c.count : (c.providers != null ? c.providers : null));
+      return { code, name: c.name_zh || c.name_cn || c.nameCn || CN_NAME[code] || c.name || code, count, id: c.location_id || c.id || "" };
+    });
+    S.locations = S.locations.filter(l => l.code);
+  }
+  const regions = pick("regions", "states", "provinces");
+  if (regions && typeof regions === "object" && !Array.isArray(regions)) {
+    for (const k of Object.keys(regions)) {
+      const v = regions[k];
+      if (Array.isArray(v)) S.regionsByCountry[k] = v.map(x => typeof x === "string" ? { region: x, count: null } : { region: x.region || x.name, count: x.count != null ? x.count : null });
+    }
+  }
+  const isps = pick("isps", "isp_lists", "ispLists");
+  if (isps && typeof isps === "object") {
+    for (const k of Object.keys(isps)) {
+      const v = isps[k];
+      if (Array.isArray(v)) ISP_DB[k] = v.map(x => typeof x === "string" ? { n: x, m: x } : { n: x.name || x.n, m: x.match || x.m || x.name || x.n, rec: x.rec || x.recommended ? 1 : 0, d: x.desc || x.d || "" });
+    }
+  }
+  const dets = pick("detectors", "sites", "detector_sites");
+  if (Array.isArray(dets) && dets.length) {
+    S.sitesDef = dets.map(s => typeof s === "string" ? { id: s === "scam" ? "scamalytics" : s, n: s, caps: [] }
+      : { id: s.id === "scam" ? "scamalytics" : s.id, n: s.name || s.n || s.id, d: s.desc || s.d || "", caps: s.capabilities || s.caps || [], base: !!(s.base || s.required), rec: !!(s.rec || s.recommended) });
+    if (S.sites.has("scam")) { S.sites.delete("scam"); S.sites.add("scamalytics"); }
+  }
+  const fmtsRaw = pick("formats", "copy_formats", "copyFormats");
+  let fmts = null;
+  if (Array.isArray(fmtsRaw)) fmts = fmtsRaw;
+  else if (fmtsRaw && typeof fmtsRaw === "object") {
+    /* 也兼容字典形状 { id: 格式名 } / { id: [格式名, 规格] } / { id: {label} } */
+    fmts = Object.keys(fmtsRaw).map(k => {
+      const v = fmtsRaw[k];
+      if (v && typeof v === "object" && !Array.isArray(v)) return Object.assign({}, v, { id: strOf(v.id || v.key) || k });
+      return { id: k, label: v };
+    });
+  }
+  if (fmts && fmts.length) {
+    const seen = {}, norm = [];
+    fmts.map(normFormatEntry).forEach(f => { if (f && f.id && !seen[f.id]) { seen[f.id] = 1; norm.push(f); } });
+    if (norm.length) S.formats = norm;
+  }
+  const accs = pick("accounts");
+  if (Array.isArray(accs)) {
+    S.accounts = accs.map((a, i) => {
+      const s = parseAcctSlots(a);
+      const prev = S.accounts[i];
+      /* 已从轮询拿到实时槽位时，options 的全 0 槽位不覆盖真实值 */
+      if (prev && S._slotsLive && !s.total && prev.total) { s.used = prev.used; s.total = prev.total; }
+      return {
+        no: a.no || a.label || ("账号" + (i + 1)),
+        masked: a.masked_name || a.maskedName || a.name_masked || a.masked || a.name || "",
+        plan: a.plan || (a.pro ? "PRO" : "FREE"), pro: !!(a.pro || /pro/i.test(a.plan || "")),
+        used: s.used, total: s.total,
+      };
+    });
+  }
+  /* options 顶层若另带 slots 汇总/明细，也应用一次（不标 live，不压轮询的实时值） */
+  const oslots = pick("slots", "slot_info", "slotInfo");
+  if (oslots && !S._slotsLive) applySlots(oslots, false);
+}
+async function loadOptions(silent) {
+  try {
+    const j = await api("/agent/options");
+    S.options = j;
+    normOptions(j);
+    S.connected = true;
+    setConn("ok", "已连接 VPS");
+    hideBanner();
+    renderAccounts(); renderCountries(); renderIsps(); renderSites(); renderCrit(); updateSummaries();
+    loadResults(); pollOnce();
+    return true;
+  } catch (e) {
+    S.connected = false;
+    if (!S.token) { setConn("", "未填令牌"); showBanner("warn", '还没填 Agent 令牌。先在 VPS 上生成令牌，再到 <span class="link" id="bnSettings2">设置</span> 里填入。'); const s = $("#bnSettings2"); if (s) s.onclick = openSettings; }
+    else reportApiError(e, true);
+    renderAccounts(); renderCountries(); renderIsps(); renderSites(); renderCrit(); updateSummaries();
+    return false;
+  }
+}
+
+/* ---------------------------------------------------------------- 槽位（顶部 chip 与账号区共用）
+   槽位以 GET /agent/runs/current 的实时数据为准：每 3 秒轮询刷新，建/删代理、
+   回答槽位确认后 pollOnce 也会立即带回新值。/agent/options 的账号槽位只作初始值，
+   若它全是 0（VPS 未在 options 里算槽位）不得覆盖已拿到的实时值。
+   字段名按多来源宽容解析：used/total、slots_used/slots_total、used_slots/total_slots、
+   proxies_used/proxy_limit、嵌套 slots{used,total} 等，字符串数字也可。 */
+function numOr(v) { if (v == null || v === "") return null; const n = +v; return isFinite(n) ? n : null; }
+function parseAcctSlots(a) {
+  if (!a || typeof a !== "object") return { used: 0, total: 0 };
+  const nested = (a.slots && typeof a.slots === "object") ? a.slots : ((a.slot && typeof a.slot === "object") ? a.slot : {});
+  const pickN = (...vals) => { for (const v of vals) { const n = numOr(v); if (n != null) return n; } return 0; };
+  return {
+    used: pickN(a.used, a.slots_used, a.slot_used, a.used_slots, a.proxies_used, a.proxy_used, a.proxy_count, nested.used, nested.slots_used, nested.used_slots),
+    total: pickN(a.total, a.slots_total, a.slot_total, a.total_slots, a.slotLimit, a.slot_limit, a.proxies_total, a.proxy_limit, a.limit, nested.total, nested.slots_total, nested.total_slots, nested.limit),
+  };
+}
+function slotTotals() {
+  let used = S.accounts.reduce((a, x) => a + (+x.used || 0), 0);
+  let total = S.accounts.reduce((a, x) => a + (+x.total || 0), 0);
+  /* 逐账号加总为 0 而轮询给过汇总值时，用汇总值（options 的逐账号槽位可能全是默认 0） */
+  if (!total && S.slotAgg) { used = S.slotAgg.used; total = S.slotAgg.total; }
+  return { used, total };
+}
+function applySlots(slots, live) {
+  if (!slots || typeof slots !== "object") return;
+  if (live) S._slotsLive = true;
+  const accs = slots.accounts || slots.list || slots.items || slots.per_account || null;
+  if (Array.isArray(accs) && accs.length) {
+    S.accounts = accs.map((a, i) => {
+      const s = parseAcctSlots(a);
+      const prev = S.accounts[i] || {};
+      return {
+        no: a.no || a.label || prev.no || ("账号" + (i + 1)),
+        masked: a.masked_name || a.maskedName || a.name_masked || a.masked || prev.masked || a.name || "",
+        plan: a.plan || prev.plan || (a.pro ? "PRO" : "FREE"), pro: a.pro != null ? !!a.pro : (prev.pro != null ? prev.pro : /pro/i.test(a.plan || "")),
+        used: s.used, total: s.total,
+      };
+    });
+    S.slotAgg = null;
+    renderAccounts();
+    return;
+  }
+  /* 只有汇总 {used,total}、没有逐账号明细时：单账号直接落到账号上，多账号存汇总供顶部/合计显示 */
+  const au = numOr(slots.used != null ? slots.used : (slots.slots_used != null ? slots.slots_used : slots.used_slots));
+  const at = numOr(slots.total != null ? slots.total : (slots.slots_total != null ? slots.slots_total : slots.total_slots));
+  if (au == null && at == null) return;
+  if (S.accounts.length === 1) {
+    S.accounts[0].used = au || 0; S.accounts[0].total = at || 0; S.slotAgg = null;
+  } else {
+    S.slotAgg = { used: au || 0, total: at || 0 };
+  }
+  renderAccounts();
+}
+
+/* ---------------------------------------------------------------- 左侧：账号（只读） */
+/* 添加账号入口：只支持授权码。授权码在 VPS 上换成 API Key 并加密保存，
+   API Key 不会回到浏览器；本页也没有删除账号的功能（删除在管理网页里做）。 */
+function addAcctBar() {
+  if (!S.connected) return "";
+  const max = S.maxAccounts || 3, n = S.accounts.length, full = n >= max;
+  return `<div class="row" style="margin-top:${n ? 10 : 0}px;align-items:center">
+    <span class="hint" style="margin:0">账号 ${n} / ${max}${full ? "（已达上限）" : ""}</span><span class="grow"></span>
+    <button class="btn sm" id="btnAddAcct"${full ? " disabled" : ""}>添加账号</button></div>`;
+}
+function bindAddAcct() { const b = $("#btnAddAcct"); if (b) b.onclick = openAddAcct; }
+function renderAccounts() {
+  const _h = JSON.stringify(S.accounts) + "|" + S.connected + "|" + JSON.stringify(S.slotAgg || null) + "|" + S.maxAccounts;
+  if (renderAccounts._h === _h) return;
+  renderAccounts._h = _h;
+  const b = $("#acctBody");
+  if (!S.accounts.length) {
+    $("#sumAcct").textContent = S.connected ? "无账号" : "未连接";
+    b.innerHTML = (S.connected
+      ? '<p class="hint" style="margin-top:0">还没有账号。点「添加账号」，填入 URnetwork 授权码即可。</p>'
+      : '<p class="hint">连接 VPS 后这里显示账号、套餐和代理槽位。</p>') + addAcctBar();
+    bindAddAcct();
+    renderChip();
+    return;
+  }
+  const { used, total } = slotTotals();
+  $("#sumAcct").textContent = S.accounts.length + " 个账号 · " + used + "/" + total;
+  b.innerHTML = S.accounts.map(a => {
+    const pct = a.total ? Math.min(100, Math.round(a.used / a.total * 100)) : 0;
+    return `<div class="acct"><div class="acct-top"><span class="acct-name">${esc(a.no)}</span><span class="acct-mask">${esc(a.masked)}</span><span class="grow"></span><span class="plan ${a.pro ? "pro" : "free"}">${esc(a.plan)}</span></div>
+      <div class="acct-meta"><span>代理槽位</span><span>${a.used} / ${a.total}</span></div>
+      <div class="slot-bar"><div class="slot-fill ${a.total && a.used >= a.total ? "full" : ""}" style="width:${pct}%"></div></div></div>`;
+  }).join("") + (total && used >= total ? '<div class="note warn" style="margin-top:8px;margin-bottom:0">代理槽位已满，请在「我的代理」中放弃不再使用的代理，或添加账号。</div>' : "") + addAcctBar();
+  bindAddAcct();
+  renderChip();
+}
+function openAddAcct() {
+  $("#aaCode").value = "";
+  $("#aaResult").style.display = "none";
+  $("#btnAaOk").disabled = false;
+  openModal("#mdAddAcct");
+}
+async function submitAddAcct() {
+  const code = $("#aaCode").value.trim();
+  const box = $("#aaResult");
+  if (!code) { toast("请先填写授权码"); return; }
+  $("#btnAaOk").disabled = true;
+  box.style.display = ""; box.className = "note"; box.innerHTML = '<span class="spin" style="vertical-align:-2px;margin-right:5px"></span>正在添加…';
+  try {
+    const j = await api("/agent/accounts", { body: { auth_code: code } });
+    $("#aaCode").value = "";
+    closeAll();
+    toast("已添加 " + ((j && j.account && j.account.label) || "账号"));
+    renderAccounts._h = null;
+    await loadOptions(true);
+    /* loadOptions 成功时会清掉横幅，所以提示放在它之后显示 */
+    if (j && j.notice) showBanner("warn", esc(j.notice));
+  } catch (e) {
+    box.className = "note warn"; box.textContent = e.message;
+    $("#btnAaOk").disabled = false;
+  }
+}
+function renderChip() {
+  const c = $("#acctChip");
+  if (!S.accounts.length) { c.style.display = "none"; return; }
+  const { used, total } = slotTotals();
+  c.style.display = "";
+  c.innerHTML = (S.accounts.length > 1 ? `<span class="plan free">${S.accounts.length} 个账号</span>` : `<span class="plan ${S.accounts[0].pro ? "pro" : "free"}">${esc(S.accounts[0].plan)}</span>`) +
+    `代理槽 <b style="color:var(--tx)">${used}/${total}</b>`;
+}
+
+/* ---------------------------------------------------------------- 左侧：地区 / 运营商 / 网站 / 条件 */
+function fallbackLocations() {
+  return Object.keys(CN_NAME).filter(c => ISP_DB[c]).concat(Object.keys(CN_NAME).filter(c => !ISP_DB[c]))
+    .map(c => ({ code: c, name: CN_NAME[c], count: null, id: "" }));
+}
+function currentLocations() { return S.locations.length ? S.locations : fallbackLocations(); }
+function renderCountries() {
+  const sel = $("#selCountry");
+  const locs = currentLocations();
+  const hasCounts = locs.some(l => l.count != null);
+  $("#countryLabel").textContent = hasCounts ? "国家 / 地区（括号内为提供商数）" : "国家 / 地区（★ = 有内置运营商列表；连上 VPS 后显示提供商数）";
+  sel.innerHTML = locs.map(l => `<option value="${esc(l.code)}">${esc(l.name || CN_NAME[l.code] || l.code)}${ISP_DB[l.code] ? " ★" : ""}${l.count != null ? " (" + l.count + ")" : ""}</option>`).join("");
+  if (!locs.some(l => l.code === S.country) && locs.length) S.country = locs[0].code;
+  sel.value = S.country;
+  sel.onchange = () => { S.country = sel.value; S.region = ""; S.isps = new Set(); const ci = $("#ispCustom"); if (ci) ci.value = ""; renderRegions(); renderIsps(); updateSummaries(); };
+  renderRegions();
+}
+function renderRegions() {
+  const sel = $("#selRegion"), hint = $("#regionHint");
+  const list = S.regionsByCountry[S.country];
+  sel.innerHTML = '<option value="">全部（优先运营商覆盖区）</option>' +
+    (list ? list.map(x => `<option value="${esc(x.region)}">${esc(x.label || x.region)}${x.count != null ? "（" + x.count + "）" : ""}</option>`).join("") : "");
+  sel.value = S.region || "";
+  hint.textContent = list ? "已载入 " + list.length + " 个州 / 省" : (S.regionError || "");
+  sel.onchange = () => { S.region = sel.value; updateSummaries(); };
+  if (!list && S.connected) loadRegionsFor(S.country);
+}
+/* 州 / 省列表：VPS 的 /agent/regions 要求 location_id（按该国提供商的 location.region 汇总），
+   只传国家代码会返回空列表。location_id 从国家对象里取，和开始筛选用的是同一个来源。
+   option 的 value 必须是英文原名（引擎按它过滤提供商），显示用 label（美国的州带中文名）。 */
+const _regionsLoading = {};
+async function loadRegionsFor(code) {
+  if (_regionsLoading[code]) return;
+  const obj = countryObjectFor(code, "");
+  const locId = obj && (obj.id || obj.location_id);
+  if (!locId) return;
+  _regionsLoading[code] = true;
+  S.regionError = "正在读取州 / 省列表…";
+  if (S.country === code) $("#regionHint").textContent = S.regionError;
+  try {
+    const j = await api("/agent/regions?location_id=" + encodeURIComponent(locId) + "&country_code=" + encodeURIComponent(code));
+    const arr = Array.isArray(j) ? j : (j.regions || j.states || j[code]);
+    if (Array.isArray(arr) && arr.length) {
+      S.regionsByCountry[code] = arr.map(x => typeof x === "string"
+        ? { region: x, label: x, count: null }
+        : { region: x.name || x.region, label: x.label || x.name || x.region, count: x.count != null ? x.count : null });
+      S.regionError = "";
+    } else {
+      S.regionError = (j && j.error) ? "州 / 省列表读取失败：" + j.error : "该国家没有州 / 省信息";
+    }
+  } catch (e) {
+    S.regionError = "州 / 省列表读取失败：" + (e && e.message ? e.message : e);
+  } finally {
+    _regionsLoading[code] = false;
+    if (S.country === code) renderRegionsNoFetch();
+  }
+}
+/* 加载结束后重画下拉框，但不再触发加载（失败时避免反复请求）。 */
+function renderRegionsNoFetch() {
+  const connected = S.connected;
+  S.connected = false;
+  try { renderRegions(); } finally { S.connected = connected; }
+}
+function defaultIsps() { const l = ISP_DB[S.country] || []; S.isps = new Set(); const i = l.findIndex(x => x.rec); if (i >= 0) S.isps.add(i); }
+function renderIsps() {
+  const list = ISP_DB[S.country] || [];
+  const box = $("#ispChips");
+  if (!list.length) {
+    box.innerHTML = '<span class="isp none on">不限运营商</span>';
+    $("#ispHint").textContent = "该国家暂无内置运营商列表，可填写关键词，或不限运营商。";
+    updateSummaries();
+    return;
+  }
+  box.innerHTML = list.map((x, i) => `<span class="isp ${S.isps.has(i) ? "on" : ""}" data-i="${i}">${esc(x.n)}${x.rec ? '<span class="rec">推荐</span>' : ""}</span>`).join("") +
+    `<span class="isp none ${S.isps.size ? "" : "on"}" data-i="-1">不限运营商</span>`;
+  box.querySelectorAll(".isp").forEach(el => el.onclick = () => {
+    const i = +el.dataset.i;
+    if (i < 0) S.isps.clear(); else if (S.isps.has(i)) S.isps.delete(i); else S.isps.add(i);
+    renderIsps();
+  });
+  const rec = list.find(x => x.rec);
+  const chosen = [...S.isps].map(i => list[i].n);
+  $("#ispHint").innerHTML = (rec ? `推荐 <b>${esc(rec.n)}</b>${rec.d ? "：" + esc(rec.d) : ""}。` : "") +
+    (chosen.length ? `已选 ${esc(chosen.join(" + "))}${S.country === "US" ? "，优先检测其覆盖州。" : "，其他运营商不予采用。"}` : "不限运营商，仅要求家宽。");
+  updateSummaries();
+}
+function renderSites() {
+  $("#siteList").innerHTML = S.sitesDef.map(s => {
+    const on = s.base || S.sites.has(s.id);
+    return `<div class="site ${on ? "on" : ""} ${s.base ? "locked" : ""}" data-id="${esc(s.id)}"><div class="cb"></div><div class="grow">
+      <div><span class="nm">${esc(s.n)}</span>${s.rec ? '<span class="tag rec">推荐</span>' : ""}${s.base ? '<span class="tag base">基础 · 必选</span>' : ""}</div>
+      ${s.d ? `<div class="ds">${esc(s.d)}</div>` : ""}${(s.caps && s.caps.length) ? `<div class="caps">${s.caps.map(c => `<span class="cap">${esc(c)}</span>`).join("")}</div>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".site:not(.locked)").forEach(el => el.onclick = () => {
+    const id = el.dataset.id; if (S.sites.has(id)) S.sites.delete(id); else S.sites.add(id); renderSites(); renderCrit();
+  });
+  updateSummaries();
+}
+function critSupported(c) { return c.sites.some(s => s === "ipapi" || S.sites.has(s) || (S.sitesDef.find(x => x.id === s) || {}).base); }
+function renderCrit() {
+  $("#critList").innerHTML = CRITS.map(c => {
+    const sup = critSupported(c);
+    const on = sup && S.crit[c.id];
+    const need = sup ? "" : `<small style="color:var(--warn)">需启用 ${c.sites.filter(s => s !== "ipapi").map(s => (S.sitesDef.find(x => x.id === s) || {}).n || s).join(" 或 ")}</small>`;
+    return `<div class="tg ${sup ? "" : "dis"}"><div class="tx"><div>${esc(c.n)}</div><small>${esc(c.d)}</small>${need}</div><div class="sw ${on ? "on" : ""}" data-id="${c.id}"></div></div>`;
+  }).join("");
+  document.querySelectorAll("#critList .sw").forEach(el => el.onclick = () => {
+    const c = CRITS.find(x => x.id === el.dataset.id); if (!critSupported(c)) return;
+    S.crit[c.id] = !S.crit[c.id]; renderCrit();
+  });
+  const anyScore = ["ping0", "ippure", "scamalytics", "proxycheck"].some(s => S.sites.has(s));
+  $("#segRisk").style.opacity = anyScore ? 1 : .45;
+  updateSummaries();
+}
+function renderSegs() {
+  const seg = (id, arr, cur, fn, sub) => {
+    $(id).innerHTML = arr.map(a => `<button class="${a[0] === cur ? "on" : ""}" data-v="${a[0]}">${esc(a[1])}${sub && a[2] ? `<small>${esc(a[2])}</small>` : ""}</button>`).join("");
+    $(id).querySelectorAll("button").forEach(b => b.onclick = () => fn(b.dataset.v));
+  };
+  seg("#segRisk", RISKS, S.risk, v => { S.risk = +v; renderSegs(); }, true);
+  seg("#segLat", LATS, S.lat, v => { S.lat = +v; renderSegs(); });
+  seg("#segMode", MODES, S.mode, v => { S.mode = v; if (S.mode === "random" && +$("#confirmSec").value < 300) $("#confirmSec").value = 300; if (S.mode === "fixed" && +$("#confirmSec").value > 600) $("#confirmSec").value = 20; renderSegs(); }, true);
+  const sk = $("#swSkipUsed"); sk.classList.toggle("on", S.skipUsed); sk.onclick = () => { S.skipUsed = !S.skipUsed; renderSegs(); };
+  $("#modeHint").textContent = S.mode === "fixed"
+    ? "逐个绑定提供商，出口固定不变；自动跳过信誉差及批量部署的提供商。确认等待 10–600 秒。"
+    : "由系统随机分配出口，可能在 30 分钟内轮换；合格后至少等待 5 分钟复核（确认等待 300–1800 秒）。";
+  updateSummaries();
+}
+function updateTargetLine() {
+  const el = $("#targetLine"); if (!el) return;
+  const loc = currentLocations().find(l => l.code === S.country);
+  const name = (loc && loc.name) || CN_NAME[S.country] || S.country;
+  const txt = "目标：" + name + "（" + S.country + "）";
+  if (el.textContent !== txt) el.textContent = txt;
+}
+function updateSummaries() {
+  updateTargetLine();
+  const loc = currentLocations().find(l => l.code === S.country);
+  const cName = (loc && loc.name) || CN_NAME[S.country] || S.country;
+  $("#sumRegion").textContent = S.region ? cName + " · " + S.region : cName;
+  const list = ISP_DB[S.country] || [];
+  const chosen = [...S.isps].filter(i => list[i]).map(i => list[i].n.split(" ")[0]);
+  const custom = ($("#ispCustom").value || "").trim();
+  if (chosen.length) $("#sumIsp").textContent = chosen.join(" + ") + (custom ? " + 自定义" : "");
+  else if (custom) $("#sumIsp").textContent = custom;
+  else $("#sumIsp").textContent = "不限";
+  const siteNames = S.sitesDef.filter(s => !s.base && S.sites.has(s.id)).map(s => s.n);
+  $("#sumSites").textContent = siteNames.length ? siteNames.join(" + ") : "仅基础";
+  const critParts = [];
+  if (S.crit.reqResidential) critParts.push("家宽");
+  if (S.crit.reqNative && critSupported(CRITS[1])) critParts.push("原生");
+  const rk = RISKS.find(x => x[0] === S.risk);
+  if (rk && rk[0] > 0) critParts.push(rk[2]);
+  $("#sumCrit").textContent = critParts.join(" · ") || "不限";
+  const md = S.mode === "fixed" ? "固定" : "随机";
+  $("#sumMode").textContent = `${md} · ${$("#maxDraws").value || 100}次${S.skipUsed ? " · 跳过已用" : ""}`;
+}
+$("#ispCustom").addEventListener("input", updateSummaries);
+$("#maxDraws").addEventListener("input", updateSummaries);
+
+/* 折叠面板 */
+document.querySelectorAll(".sec-hd").forEach(hd => { hd.onclick = () => { hd.parentElement.classList.toggle("collapsed"); syncToggleAll(); }; });
+function syncToggleAll() {
+  const secs = [...document.querySelectorAll(".cfg .sec")];
+  $("#btnToggleAll").textContent = secs.some(s => s.classList.contains("collapsed")) ? "全部展开" : "精简视图";
+}
+$("#btnToggleAll").onclick = () => {
+  const secs = [...document.querySelectorAll(".cfg .sec")];
+  const anyCollapsed = secs.some(s => s.classList.contains("collapsed"));
+  secs.forEach(s => {
+    if (anyCollapsed) s.classList.remove("collapsed");
+    else s.classList.toggle("collapsed", !["acct", "region", "isp", "crit"].includes(s.dataset.sec));
+  });
+  syncToggleAll();
+};
+syncToggleAll();
+</script>
+<script>
+"use strict";
+/* ---------------------------------------------------------------- 运行：开始 / 停止 / 槽位确认 */
+/* ---------------------------------------------------------------- 请求体构造（纯函数，不依赖 DOM）
+   POST /agent/runs 的字段契约以 VPS 的 AgentRunConfig 为准（extra="forbid"，多一个字段就 400）：
+   只发白名单字段，数字发 number。优先按 /agent/options 返回的 run_schema 生成请求体；
+   options 没有 run_schema（老版本 VPS）时用下面的内置契约。
+   latency_max_ms：run_schema 声明可为 null 时才发 null 表示不限，否则发上限 10000。
+   表单配置和一句话下单解析出的参数都必须走 collectConfig → buildRunRequestBody，不许另写一套。 */
+const RUN_FIELDS = ["country_location_id", "country_code", "region", "isps", "detectors",
+  "require_residential", "require_native", "require_clean_blacklist", "require_not_proxy",
+  "fraud_max", "latency_max_ms", "mode", "max_attempts", "confirm_wait_sec", "skip_used"];
+const RUN_DETECTORS = ["ipapi", "ippure", "scamalytics", "proxycheck", "ping0"];
+const RUN_FRAUD_VALUES = [15, 25, 40, 60];
+const DETECTOR_ALIAS = { scam: "scamalytics" };
+function runSchemaFields(schema) {
+  if (!schema || typeof schema !== "object") return null;
+  const f = schema.fields || schema.properties || null;
+  if (Array.isArray(f)) { const m = {}; f.forEach(x => { if (x && typeof x === "object" && x.name) m[x.name] = x; }); return Object.keys(m).length ? m : null; }
+  if (f && typeof f === "object") return f;
+  if (RUN_FIELDS.some(k => Object.prototype.hasOwnProperty.call(schema, k))) return schema;
+  return null;
+}
+function schemaAllowsNull(desc) {
+  if (!desc || typeof desc !== "object") return false;
+  if (desc.nullable === true || desc.allow_null === true || desc.allowNull === true) return true;
+  const t = desc.type;
+  if (Array.isArray(t) && t.indexOf("null") >= 0) return true;
+  if (typeof t === "string" && /(^|[^a-z])null([^a-z]|$)/i.test(t)) return true;
+  const anys = desc.anyOf || desc.oneOf;
+  if (Array.isArray(anys) && anys.some(x => x && x.type === "null")) return true;
+  return false;
+}
+function schemaEnum(desc) {
+  if (!desc || typeof desc !== "object") return null;
+  const e = desc.enum || desc.allowed || desc.allowed_values || desc.allowedValues || desc.values || desc.options;
+  return Array.isArray(e) ? e : null;
+}
+/* 国家对象单一来源：按 code 或 location_id 从国家列表里查出同一个对象，
+   country_location_id 与 country_code 永远从这一个对象里取，不拼凑两个来源。 */
+function countryObjectFor(code, locationId) {
+  let locs = [];
+  try { locs = typeof currentLocations === "function" ? currentLocations() : (S.locations || []); } catch (e) { locs = S.locations || []; }
+  if (code) { const byCode = locs.find(l => l && l.code === String(code)); if (byCode) return byCode; }
+  if (locationId) { const byId = locs.find(l => l && l.id != null && String(l.id) !== "" && String(l.id) === String(locationId)); if (byId) return byId; }
+  return null;
+}
+function selectedCountryObject() {
+  let locs = [];
+  try { locs = typeof currentLocations === "function" ? currentLocations() : (S.locations || []); } catch (e) { locs = S.locations || []; }
+  const found = locs.find(l => l && l.code === S.country);
+  if (found) return found;
+  return { code: S.country, name: (typeof CN_NAME !== "undefined" && CN_NAME[S.country]) || S.country, id: "" };
+}
+window.selectedCountryObject = selectedCountryObject;
+window.countryObjectFor = countryObjectFor;
+function buildRunRequestBody(opts, schema) {
+  opts = opts || {};
+  if (schema === undefined) schema = opts.runSchema || opts.run_schema || null;
+  const get = (...names) => { for (const n of names) if (opts[n] !== undefined) return opts[n]; return undefined; };
+  const num = v => { if (v === null || v === undefined || v === "") return null; const n = Number(v); return isFinite(n) ? n : null; };
+  const fields = runSchemaFields(schema);
+  const allowed = f => !fields || Object.prototype.hasOwnProperty.call(fields, f);
+  const desc = f => (fields && fields[f]) || null;
+  const range = (f, dflt) => {
+    const d = desc(f); let lo = dflt[0], hi = dflt[1];
+    if (d) {
+      const mn = num(d.minimum != null ? d.minimum : d.min), mx = num(d.maximum != null ? d.maximum : d.max);
+      if (mn != null) lo = mn;
+      if (mx != null) hi = mx;
+    }
+    return [lo, hi];
+  };
+  const body = {};
+  /* 国家：country_location_id 与 country_code 必须从同一个国家对象里取。
+     优先用 opts.country / countryObject / selectedCountry 这个对象；没有对象时，
+     用传入的 code 或 location_id 反查国家列表得到同一个对象，再从它取两个字段。
+     绝不把一个国家的 id 和另一个国家的 code 拼在同一个请求里。 */
+  let countryObj = null;
+  const rawObj = get("countryObject", "countryObj", "selectedCountry");
+  if (rawObj && typeof rawObj === "object") countryObj = rawObj;
+  if (!countryObj && opts.country && typeof opts.country === "object") countryObj = opts.country;
+  let locIdRaw = get("countryLocationId", "country_location_id", "locationId", "location_id");
+  let ccodeRaw = get("countryCode", "country_code");
+  if (ccodeRaw == null && opts.country && typeof opts.country === "string") ccodeRaw = opts.country;
+  if (!countryObj) { try { countryObj = countryObjectFor(ccodeRaw != null ? String(ccodeRaw) : "", locIdRaw != null ? String(locIdRaw) : ""); } catch (e) {} }
+  let finalLocId = "", finalCode = "";
+  if (countryObj) {
+    finalCode = countryObj.code || countryObj.country_code || countryObj.countryCode || "";
+    finalLocId = countryObj.id || countryObj.location_id || countryObj.locationId || countryObj.country_location_id || "";
+    if (!finalCode || !finalLocId) {
+      try { const resolved = countryObjectFor(finalCode ? String(finalCode) : "", finalLocId ? String(finalLocId) : ""); if (resolved) { finalCode = finalCode || resolved.code || ""; finalLocId = finalLocId || resolved.id || ""; } } catch (e) {}
+    }
+  } else {
+    finalLocId = locIdRaw != null ? String(locIdRaw) : "";
+    finalCode = ccodeRaw != null ? String(ccodeRaw) : "";
+  }
+  if (finalLocId && String(finalLocId).trim() !== "" && allowed("country_location_id")) body.country_location_id = String(finalLocId);
+  if (finalCode && String(finalCode).trim() !== "" && allowed("country_code")) body.country_code = String(finalCode);
+  if (!body.country_location_id && !body.country_code) {
+    if (finalLocId && String(finalLocId).trim() !== "") body.country_location_id = String(finalLocId);
+    else if (finalCode && String(finalCode).trim() !== "") body.country_code = String(finalCode);
+  }
+  if (allowed("region")) body.region = String(get("region") || "");
+  if (allowed("isps")) {
+    const raw = get("isps");
+    const arr = Array.isArray(raw) ? raw : (raw == null || raw === "" ? [] : [raw]);
+    body.isps = [...new Set(arr.map(x => String(x == null ? "" : (typeof x === "object" ? (x.name || "") : x)).trim()).filter(Boolean))];
+  }
+  if (allowed("detectors")) {
+    const detEnum = schemaEnum(desc("detectors"));
+    const okList = detEnum ? detEnum.map(String) : RUN_DETECTORS;
+    const raw = get("detectors");
+    const arr = Array.isArray(raw) ? raw : [];
+    body.detectors = [...new Set(arr.map(x => DETECTOR_ALIAS[String(x)] || String(x)).filter(x => okList.indexOf(x) >= 0))];
+  }
+  [["require_residential", "requireResidential", "req_residential"],
+   ["require_native", "requireNative", "req_native"],
+   ["require_clean_blacklist", "requireCleanBlacklist", "req_no_blacklist"],
+   ["require_not_proxy", "requireNotProxy", "req_not_proxy"]].forEach(([f, a, b]) => {
+    if (allowed(f)) body[f] = !!get(a, f, b);
+  });
+  if (allowed("fraud_max")) {
+    const fv = get("fraudMax", "fraud_max");
+    const fEnum = schemaEnum(desc("fraud_max"));
+    const vals = fEnum ? fEnum.filter(x => typeof x === "number") : RUN_FRAUD_VALUES;
+    const fraudNullable = fEnum ? (fEnum.indexOf(null) >= 0 || schemaAllowsNull(desc("fraud_max"))) : true;
+    const n = num(fv);
+    if (fv === null || fv === undefined || n == null) { if (fraudNullable) body.fraud_max = null; }
+    else if (vals.indexOf(n) >= 0) body.fraud_max = n;
+    else { const le = vals.filter(v => v <= n); body.fraud_max = le.length ? le[le.length - 1] : vals[0]; }
+  }
+  if (allowed("latency_max_ms")) {
+    const n = num(get("latencyMaxMs", "latency_max_ms"));
+    const [lo, hi] = range("latency_max_ms", [300, 10000]);
+    if (n == null) body.latency_max_ms = schemaAllowsNull(desc("latency_max_ms")) ? null : hi;
+    else body.latency_max_ms = Math.round(Math.min(hi, Math.max(lo, n)));
+  }
+  const mode = get("mode") === "random" ? "random" : "fixed";
+  if (allowed("mode")) body.mode = mode;
+  if (allowed("max_attempts")) {
+    const [lo, hi] = range("max_attempts", [1, 200]);
+    const n = num(get("maxAttempts", "max_attempts"));
+    body.max_attempts = Math.round(Math.min(hi, Math.max(lo, n == null ? 100 : n)));
+  }
+  if (allowed("confirm_wait_sec")) {
+    const n = num(get("confirmWaitSec", "confirm_wait_sec"));
+    if (n == null) body.confirm_wait_sec = null;
+    else {
+      const [lo, hi] = mode === "random" ? [300, 1800] : [10, 600];
+      body.confirm_wait_sec = Math.round(Math.min(hi, Math.max(lo, n)));
+    }
+  }
+  if (allowed("skip_used")) body.skip_used = !!get("skipUsed", "skip_used");
+  return body;
+}
+window.buildRunRequestBody = buildRunRequestBody;
+
+/* 表单 / 一句话下单共用：把当前 UI 状态（或 NL 解析结果的覆盖值）收成 opts，再走 buildRunRequestBody */
+function ispDisplayName(x) { return String(x.n || "").replace(/\s*[（(][^（）()]*[）)]\s*$/, "").trim(); }
+function collectConfig(overrides) {
+  /* 下拉选择与一句话下单共用这一个入口：国家只取 selectedCountryObject() 这一个对象，
+     country 与 countryCode / countryLocationId 都从它派生，再走 buildRunRequestBody。 */
+  const countryObj = selectedCountryObject();
+  const list = ISP_DB[S.country] || [];
+  const isps = [...S.isps].filter(i => list[i]).map(i => ispDisplayName(list[i])).filter(Boolean);
+  ($("#ispCustom").value || "").split("|").map(s => s.trim()).filter(Boolean).forEach(k => { if (isps.indexOf(k) < 0) isps.push(k); });
+  const detectors = [...new Set([...S.sitesDef.filter(s => s.base).map(s => s.id), ...S.sites])];
+  const confirmRaw = $("#confirmSec").value.trim();
+  const opts = {
+    country: countryObj,
+    countryCode: countryObj.code || "",
+    countryLocationId: countryObj.id || countryObj.location_id || "",
+    region: S.region || "",
+    isps,
+    detectors,
+    requireResidential: !!S.crit.reqResidential,
+    requireNative: !!S.crit.reqNative && critSupported(CRITS[1]),
+    requireCleanBlacklist: !!S.crit.reqNoBlacklist && critSupported(CRITS[2]),
+    requireNotProxy: !!S.crit.reqNotProxy && critSupported(CRITS[3]),
+    fraudMax: S.risk > 0 ? S.risk : null,
+    latencyMaxMs: S.lat > 0 ? S.lat : null,
+    mode: S.mode,
+    maxAttempts: $("#maxDraws").value.trim() === "" ? null : +$("#maxDraws").value,
+    confirmWaitSec: confirmRaw === "" ? null : +confirmRaw,
+    skipUsed: !!S.skipUsed,
+    runSchema: S.runSchema || null,
+  };
+  if (overrides) Object.assign(opts, overrides);
+  /* overrides 若单独改了 countryCode / countryLocationId 而没给同一个国家对象，
+     按它指定的 code/id 反查出同一个对象，再把两个字段都改成该对象的，防不一致残留。 */
+  if (overrides && (overrides.countryCode !== undefined || overrides.country_code !== undefined || overrides.countryLocationId !== undefined || overrides.country_location_id !== undefined) && !(overrides.country && typeof overrides.country === "object") && !overrides.countryObject && !overrides.countryObj) {
+    const selCode = overrides.countryCode || overrides.country_code || countryObj.code || "";
+    const selId = overrides.countryLocationId || overrides.country_location_id || "";
+    const resolved = countryObjectFor(selCode ? String(selCode) : "", selId ? String(selId) : "") || countryObj;
+    opts.country = resolved; opts.countryCode = resolved.code || ""; opts.countryLocationId = resolved.id || resolved.location_id || "";
+  } else if (overrides && overrides.country && typeof overrides.country === "object") {
+    opts.countryCode = overrides.country.code || overrides.country.country_code || "";
+    opts.countryLocationId = overrides.country.id || overrides.country.location_id || "";
+  }
+  return buildRunRequestBody(opts);
+}
+async function startRun(cfg) {
+  if (!S.token) { toast("先在设置里填 Agent 令牌", 3500); openSettings(); return false; }
+  try {
+    const j = await api("/agent/runs", { body: cfg });
+    S.running = true;
+    S._seenMatched = null; S._seenPrompt = "";
+    toast("已开始筛选" + (j && j.run_id ? "（" + j.run_id + "）" : ""));
+    loadResults();
+    pollOnce();
+    return true;
+  } catch (e) {
+    if (e.status === 409) { toast("已有筛选正在运行", 3500); S.running = true; pollOnce(); }
+    else reportApiError(e);
+    return false;
+  }
+}
+async function stopRun() {
+  try { await api("/agent/runs/current/stop", { body: {} }); toast("已停止，保留已有结果"); }
+  catch (e) { reportApiError(e); }
+  pollOnce();
+}
+$("#btnGo").onclick = () => { if (S.running) stopRun(); else startRun(collectConfig()); };
+
+/* ---------------------------------------------------------------- 状态 / 统计 / 提示 */
+const STAT_DEF = [["matched", "合格", "g"], ["tried", "已试"], ["dead", "死节点"], ["bad", "机房/高风险"], ["isp", "运营商不符"], ["unstable", "不稳定"], ["site", "网站未过"], ["country_mismatch", "国家不符"]];
+/* 统计细分：优先用 VPS stats.by_verdict（键固定 dead/datacenter/high_risk/blacklist/
+   isp_mismatch/unstable/detector_failed/country_mismatch）；没有 by_verdict 的旧版 VPS
+   保持以前的扁平字段显示（缺失即 0，不报错）。 */
+function deriveStats(stats) {
+  const s = stats || {};
+  const bv = (s.by_verdict && typeof s.by_verdict === "object") ? s.by_verdict : null;
+  const num = v => { if (v == null || v === "") return 0; const n = +v; return isFinite(n) ? n : 0; };
+  const out = Object.assign({}, s);
+  out.matched = s.matched != null ? num(s.matched) : num(s.qualified);
+  out.tried = s.tried != null ? num(s.tried) : num(s.attempts);
+  if (bv) {
+    out.dead = num(bv.dead);
+    out.bad = num(bv.datacenter) + num(bv.high_risk) + num(bv.blacklist);
+    out.isp = num(bv.isp_mismatch);
+    out.unstable = num(bv.unstable);
+    out.site = num(bv.detector_failed);
+    out.country_mismatch = num(bv.country_mismatch);
+  } else {
+    out.dead = num(s.dead); out.bad = num(s.bad); out.isp = num(s.isp);
+    out.unstable = num(s.unstable); out.site = num(s.site); out.country_mismatch = num(s.country_mismatch);
+  }
+  return out;
+}
+function fmtT(s) {
+  const n = Number(s);
+  if (!isFinite(n) || n <= 0) return "0:00";
+  /* 先四舍五入到 0.1 秒，消掉 2:21.800000000000001 这类浮点尾巴；整数秒不带小数 */
+  const total = Math.round(n * 10) / 10;
+  const h = Math.floor(total / 3600);
+  const m = Math.floor((total - h * 3600) / 60);
+  const sec = total - h * 3600 - m * 60;
+  const secInt = Math.floor(sec);
+  const frac = Math.round((sec - secInt) * 10);
+  const secStr = frac ? String(secInt).padStart(2, "0") + "." + frac : String(secInt).padStart(2, "0");
+  if (h > 0) return h + ":" + String(m).padStart(2, "0") + ":" + secStr;
+  return m + ":" + secStr;
+}
+function normStatus(j) {
+  if (!j || typeof j !== "object") return null;
+  const st = j.status && typeof j.status === "object" ? Object.assign({}, j, j.status) : j;
+  const running = st.running != null ? !!st.running : (st.state === "running" || st.status === "running");
+  const stats = st.stats || st.statistics || {};
+  const normStats = {};
+  for (const k of Object.keys(stats)) normStats[k] = stats[k];
+  if (normStats.matched == null && normStats.qualified != null) normStats.matched = normStats.qualified;
+  if (normStats.tried == null && normStats.attempts != null) normStats.tried = normStats.attempts;
+  return {
+    running,
+    paused: !!st.paused || st.state === "waiting" || st.status === "waiting" || !!st.prompt,
+    phase: st.phase || st.message || "",
+    /* 用时直接用轮询返回的 elapsed_sec（VPS 在停止/结束后会定格），前端不本地累计、不自增 */
+    elapsed: st.elapsed_sec != null ? st.elapsed_sec : (st.elapsed != null ? st.elapsed : 0),
+    stats: normStats,
+    /* 槽位信息在 runs/current 里的位置不固定：顶层 slots / slot_info / slot，
+       或直接带 accounts 数组，都提取出来交给 applySlots 实时刷新顶部与账号区 */
+    slots: st.slots || st.slot_info || st.slotInfo || st.slot || st.proxy_slots || (Array.isArray(st.accounts) ? { accounts: st.accounts } : null),
+    prompt: st.prompt || st.pending_prompt || null,
+    logs: Array.isArray(st.logs) ? st.logs : [],
+    seq: st.seq != null ? st.seq : (st.last_seq != null ? st.last_seq : (st.next_seq != null ? st.next_seq : null)),
+  };
+}
+function renderStatus(st) {
+  const p = $("#pill");
+  const pillCls = "pill" + (st.prompt ? " pause" : st.running ? " run" : "");
+  if (p.className !== pillCls) p.className = pillCls;
+  const pillTx = st.prompt ? "等待确认" : st.running ? "运行中" : (st.elapsed ? "已停止" : "待机");
+  const pillSpan = p.querySelector("span");
+  if (pillSpan.textContent !== pillTx) pillSpan.textContent = pillTx;
+  const s = deriveStats(st.stats || {});
+  const tried = s.tried || 0;
+  const metricsHtml = STAT_DEF.map(d => `<div class="m ${d[2] || ""}"><span>${d[1]}</span><b>${s[d[0]] || 0}</b></div>`).join("");
+  if (renderStatus._m !== metricsHtml) { renderStatus._m = metricsHtml; $("#metrics").innerHTML = metricsHtml; }
+  const timeHtml = `<span>用时<b>${fmtT(st.elapsed)}</b></span>` + (st.elapsed > 30 && tried ? `<span>速度<b>${(tried / (st.elapsed / 60)).toFixed(1)}/分</b></span>` : "");
+  if (renderStatus._t !== timeHtml) { renderStatus._t = timeHtml; $("#timeMeta").innerHTML = timeHtml; }
+  const phaseTx = st.running ? st.phase : "";
+  if ($("#phase").textContent !== phaseTx) $("#phase").textContent = phaseTx;
+  const go = $("#btnGo");
+  if (st.running) { go.textContent = "停止筛选（保留结果）"; go.classList.add("stop"); }
+  else { go.textContent = "开始筛选"; go.classList.remove("stop"); }
+  S.running = st.running;
+  renderPrompt(st.prompt, st.slots);
+}
+function promptIsMulti(pr, slots) {
+  if (pr && (pr.multi != null)) return !!pr.multi;
+  if (pr && pr.slots_total != null) return pr.slots_total > 1;
+  if (slots) { const t = slots.total != null ? slots.total : (slots.accounts ? slots.accounts.reduce((a, x) => a + (x.total || 0), 0) : 0); if (t) return t > 1; }
+  const total = S.accounts.reduce((a, x) => a + (+x.total || 0), 0);
+  return total > 1;
+}
+function renderPrompt(pr, slots) {
+  const box = $("#promptBox");
+  if (!pr) { if (box.innerHTML) box.innerHTML = ""; box._k = ""; return; }
+  const k = JSON.stringify(pr);
+  if (box._k === k) return;
+  box._k = k;
+  const multi = promptIsMulti(pr, slots);
+  const title = pr.title || "槽位已满";
+  const msg = pr.message || pr.text || (multi ? "所有账号的代理槽位都满了。保留刚筛到的这个并停止，或放弃它继续跑。" : "代理槽位已满。保留刚筛到的这个并停止，或放弃它继续跑。");
+  box.innerHTML = `<div class="prompt"><div class="star">★</div><div class="pt"><b>${esc(title)}</b><div>${esc(msg)}</div></div>
+    <div class="prompt-acts">
+      <button class="btn primary" data-a="keep">${multi ? "全部保留，停止" : "使用，停止"}</button>
+      <button class="btn" data-a="drop">${multi ? "放弃最新这个，继续跑" : "放弃，继续跑"}</button>
+    </div></div>`;
+  box.querySelectorAll("button").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try { await api("/agent/runs/current/answer", { body: { decision: b.dataset.a } }); box.innerHTML = ""; box._k = ""; toast(b.dataset.a === "keep" ? "已保留，筛选结束" : "已放弃，继续筛选"); }
+    catch (e) { reportApiError(e); b.disabled = false; }
+    /* 放弃最新这个会让服务端删掉那条结果，保留则运行结束：两种情况都立即刷新结果卡 */
+    S._seenPrompt = "";
+    loadResults();
+    pollOnce();
+  });
+}
+
+/* ---------------------------------------------------------------- 日志 */
+/* 日志时间：VPS 返回的时间字段名和格式不统一（time / ts / timestamp / created_at…，
+   值可能是 "14:03:22"、ISO 字符串或 epoch 秒/毫秒），这里统一解析成 HH:MM:SS 本地时间；
+   文本自带的时间前缀（[14:03:22] … 或 14:03:22 …）也提取到时间列，不当成标签显示；
+   服务端完全没给时间时，用本页收到该批日志的时刻兜底，保证每行都显示时间。 */
+function fmtClock(d) { return [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, "0")).join(":"); }
+function parseLogTime(v) {
+  if (v == null || v === "") return "";
+  if (typeof v === "number" && isFinite(v)) {
+    const ms = v >= 1e12 ? v : v >= 1e9 ? v * 1000 : null;
+    if (ms == null) return "";
+    const d = new Date(ms);
+    return isNaN(d.getTime()) ? "" : fmtClock(d);
+  }
+  const s = String(v).trim();
+  if (!s) return "";
+  if (/^\d{10,13}$/.test(s)) return parseLogTime(+s);
+  let m = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+  if (m) return [m[1], m[2], m[3] || "00"].map(x2 => String(x2).padStart(2, "0")).join(":");
+  if (/\d{4}-\d{2}-\d{2}/.test(s) || /T\d{2}:\d{2}/.test(s)) {
+    const d = new Date(s.replace(" ", "T"));
+    if (!isNaN(d.getTime())) return fmtClock(d);
+    m = s.match(/(\d{1,2}):(\d{2}):(\d{2})/);
+    if (m) return [m[1], m[2], m[3]].map(x2 => String(x2).padStart(2, "0")).join(":");
+  }
+  return /^\d/.test(s) && s.length <= 8 ? s : "";
+}
+function pickLogTime(l) {
+  const keys = ["time", "t", "ts", "timestamp", "datetime", "date_time", "created_at", "created", "at", "when", "ts_ms", "time_ms", "epoch"];
+  for (const k of keys) { const r = parseLogTime(l[k]); if (r) return r; }
+  return "";
+}
+function shortUuid(full) {
+  const s = String(full);
+  if (s.length <= 13) return s;
+  return s.slice(0, 8) + "…" + s.slice(-4);
+}
+function decorateLogHtml(escapedText) {
+  /* 先处理 IP，再处理长 ID：UUID 用等宽短显，点开看完整；普通长十六进制串同样处理 */
+  let h = escapedText.replace(/\b(\d{1,3}(?:\.\d{1,3}){3})\b/g, '<span class="lip">$1</span>');
+  h = h.replace(/\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b/g, full => {
+    const short = shortUuid(full);
+    return '<span class="uuid" data-full="' + full + '" data-short="' + short + '" title="点击查看完整 ID" role="button" tabindex="0">' + short + '</span>';
+  });
+  h = h.replace(/(<span class="uuid"[^>]*>.*?<\/span>)|\b[0-9a-fA-F]{28,}\b/g, (m0, keep) => {
+    if (keep) return keep;
+    const short = shortUuid(m0);
+    return '<span class="uuid" data-full="' + m0 + '" data-short="' + short + '" title="点击查看完整 ID" role="button" tabindex="0">' + short + '</span>';
+  });
+  return h;
+}
+function fmtLog(l) {
+  let x = String(l.text != null ? l.text : (l.x != null ? l.x : (l.msg != null ? l.msg : (l.message || ""))));
+  const sub = /^\s{2,}/.test(x);
+  x = x.trim();
+  let star = false, tag = "", mark = "";
+  let time = l.time || "";
+  if (x.startsWith("★")) { star = true; x = x.replace(/^★\s*/, ""); }
+  const m = x.match(/^\[([^\]]{1,24})\]\s*/);
+  if (m) {
+    const asTime = m[1].indexOf(":") >= 0 ? parseLogTime(m[1]) : "";
+    if (asTime) { if (!time) time = asTime; x = x.slice(m[0].length); }
+    else { tag = m[1]; x = x.slice(m[0].length); }
+  }
+  if (!time) {
+    const pm = x.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s+/);
+    if (pm) { time = parseLogTime(pm[1]); x = x.slice(pm[0].length); }
+  }
+  if (/\s*✓$/.test(x)) { mark = "ok"; x = x.replace(/\s*✓$/, ""); }
+  else if (/\s*✗$/.test(x)) { mark = "bad"; x = x.replace(/\s*✗$/, ""); }
+  x = x.replace(/\s*(\.\.\.|…)$/, "");
+  /* 淘汰行：主行只留结论，原因按 ； 分条放到副行，内容一字不改、只是分行显示 */
+  let mainText = x, reasons = null;
+  if (/^淘汰/.test(x)) {
+    const ci = x.search(/[：:]/);
+    if (ci >= 0) {
+      const rest = x.slice(ci + 1).trim();
+      const parts = rest ? rest.split(/\s*[；;]\s*/).map(s => s.trim()).filter(Boolean) : [];
+      if (parts.length >= 2) { mainText = x.slice(0, ci); reasons = parts; }
+      else if (parts.length === 1 && rest.length > 42) { mainText = x.slice(0, ci); reasons = parts; }
+    }
+  }
+  const prefix = (star ? '<span class="lstar">★</span>' : "") + (tag ? '<span class="ltag">' + esc(tag) + '</span>' : "");
+  const suffix = mark ? '<span class="lmk ' + mark + '">' + (mark === "ok" ? "通过" : "未通过") + '</span>' : "";
+  let msgHtml;
+  if (reasons) {
+    msgHtml = '<span class="log-main">' + prefix + decorateLogHtml(esc(mainText)) + suffix + '</span>' +
+      '<span class="log-reasons">' + reasons.map(r => '<span class="log-reason">' + decorateLogHtml(esc(r)) + '</span>').join("") + '</span>';
+  } else {
+    msgHtml = '<span class="log-main">' + prefix + decorateLogHtml(esc(mainText)) + suffix + '</span>';
+  }
+  return {
+    sub,
+    html: '<span class="tm">' + esc(time || l.fallbackTime || "") + '</span><span class="dot"></span><span class="msg">' + msgHtml + '</span>',
+  };
+}
+function normLog(l) {
+  if (typeof l === "string") return { lv: "info", text: l, time: "" };
+  const lv = String(l.level || l.lv || "info").toLowerCase();
+  return { lv: ["ok", "warn", "err", "error", "step", "dim", "info", "success", "warning"].includes(lv) ? (lv === "error" ? "err" : lv === "success" ? "ok" : lv === "warning" ? "warn" : lv) : "info", time: pickLogTime(l), text: l.text != null ? l.text : (l.x != null ? l.x : (l.msg != null ? l.msg : (l.message || ""))), seq: l.seq != null ? l.seq : (l.id != null ? l.id : null) };
+}
+function appendLogs(lines) {
+  if (!lines.length) return;
+  const body = $("#logBody");
+  const frag = document.createDocumentFragment();
+  const recvTime = fmtClock(new Date());
+  lines.forEach(raw => {
+    const l = normLog(raw);
+    if (l.seq != null && l.seq <= S.seq) return;
+    if (l.seq != null) S.seq = Math.max(S.seq, l.seq);
+    l.fallbackTime = recvTime;
+    const d = document.createElement("div");
+    const f = fmtLog(l);
+    d.className = "ln lv-" + l.lv + (f.sub ? " sub" : "");
+    d.innerHTML = f.html;
+    frag.appendChild(d);
+  });
+  body.appendChild(frag);
+  while (body.children.length > 2500) body.firstChild.remove();
+  $("#logCount").textContent = body.children.length + " 行";
+  if (S.autoScroll) body.scrollTop = body.scrollHeight;
+}
+$("#logFilters").querySelectorAll(".lf").forEach(b => {
+  b.onclick = () => {
+    $("#logFilters").querySelectorAll(".lf").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    $("#logs").setAttribute("data-filter", b.dataset.f);
+    if (S.autoScroll) $("#logBody").scrollTop = $("#logBody").scrollHeight;
+  };
+});
+/* 长 ID 短显：点一下展开完整，再点收起 */
+document.addEventListener("click", e => {
+  const u = e.target && e.target.closest ? e.target.closest(".uuid") : null;
+  if (!u) return;
+  const expanded = u.classList.toggle("expanded");
+  u.textContent = expanded ? (u.dataset.full || u.textContent) : (u.dataset.short || u.textContent);
+  u.title = expanded ? "点击收起" : "点击查看完整 ID";
+});
+document.addEventListener("keydown", e => {
+  if ((e.key === "Enter" || e.key === " ") && e.target && e.target.classList && e.target.classList.contains("uuid")) {
+    e.preventDefault();
+    e.target.click();
+  }
+});
+$("#btnClearLog").onclick = () => { $("#logBody").innerHTML = ""; $("#logCount").textContent = ""; };
+$("#btnFoldLog").onclick = () => { $("#logs").classList.add("collapsed"); $("#logs").classList.remove("expanded"); };
+$("#btnExpandLog").onclick = () => { const l = $("#logs"); l.classList.remove("collapsed"); l.classList.toggle("expanded"); };
+$("#swAutoScroll").onclick = () => { S.autoScroll = !S.autoScroll; $("#swAutoScroll").classList.toggle("on", S.autoScroll); if (S.autoScroll) $("#logBody").scrollTop = $("#logBody").scrollHeight; };
+
+/* ---------------------------------------------------------------- 结果 */
+function pl(cls, t) { return `<span class="pl ${cls}">${esc(t)}</span>`; }
+function kvr(k, v, mono) { return `<div class="kvr"><span class="k">${esc(k)}</span><span class="v${mono ? " mono" : ""}">${v}</span></div>`; }
+function riskCls(n) { return n == null || isNaN(n) ? "mid" : n <= 25 ? "ok" : n <= 50 ? "warn" : "bad"; }
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
+function fmtResultTime(v) {
+  if (v == null || v === "") return "";
+  if (typeof v === "number" || /^\d{10,13}$/.test(String(v))) {
+    const n = +v, ms = n >= 1e12 ? n : n * 1000;
+    const d = new Date(ms);
+    if (isNaN(d.getTime())) return "";
+    const p = x2 => String(x2).padStart(2, "0");
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate()) + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+  }
+  return String(v);
+}
+function normResult(r) {
+  const checksRaw = r.checks || r.detectors || r.sites || r.reports || [];
+  const checks = Array.isArray(checksRaw) ? checksRaw : Object.keys(checksRaw).map(k => Object.assign({ site: k }, checksRaw[k]));
+  /* VPS 结果行本身没有 native / hosting 列，从检测明细推导：IPPure 的 is_broadcast、ping0 的 is_native、ip-api 的 hosting */
+  const bySite = {};
+  checks.forEach(c => { if (c && c.site) bySite[c.site] = c; });
+  let native = r.native;
+  if (native == null && bySite.ippure && bySite.ippure.is_broadcast != null) native = !bySite.ippure.is_broadcast;
+  if (native == null && bySite.ping0 && bySite.ping0.is_native != null) native = !!bySite.ping0.is_native;
+  let hosting = r.hosting;
+  if (hosting == null && bySite.ipapi && bySite.ipapi.hosting != null) hosting = !!bySite.ipapi.hosting;
+  const cc = r.country || r.country_code || "";
+  const latRaw = r.latency_ms != null ? r.latency_ms : (r.latencyMs != null ? r.latencyMs : (r.latency != null ? r.latency : null));
+  const latInt = latRaw == null || latRaw === "" || !isFinite(+latRaw) ? null : Math.round(+latRaw);
+  return {
+    id: r.id != null ? r.id : (r.clientId != null ? r.clientId : r.client_id),
+    ip: r.ip || "", country: cc, countryName: r.country_name || r.countryName || CN_NAME[cc] || "",
+    region: r.region || r.state || "", city: r.city || "",
+    isp: r.isp || "", asn: r.asn || r.as || "", org: r.org || "",
+    score: r.score != null ? r.score : null,
+    latency: latInt,
+    providerId: r.provider_id || r.providerId || r.provider_client_id || "",
+    status: r.status || "active",
+    time: fmtResultTime(r.time || r.created_at || r.created || ""),
+    accountLabel: r.account_label || r.accountLabel || "",
+    tag: r.tag || r.type_label || "",
+    native, hosting, checks,
+  };
+}
+function checkScore(r) {
+  if (r.score != null) return Math.round(r.score);
+  const scores = [];
+  r.checks.forEach(c => {
+    (c.fields || []).forEach(f => { if (/分|风控/.test(f.k)) { const m = String(f.v).match(/\d+/); if (m) scores.push(+m[0]); } });
+    if (c.score != null) scores.push(c.score);
+    if (c.risk != null) scores.push(c.risk);
+  });
+  return scores.length ? Math.max(0, 100 - Math.max(...scores)) : null;
+}
+function cardHtml(r) {
+  const active = r.status === "active" || r.status === "kept" || r.status === "ok";
+  const s = checkScore(r);
+  const lv = s == null ? ["s0", "未评分"] : s >= 85 ? ["s1", "优秀"] : s >= 70 ? ["s2", "良好"] : s >= 50 ? ["s3", "一般"] : ["s4", "较差"];
+  const whereText = [r.countryName, r.city || r.region, r.isp].filter(Boolean).join(" · ");
+  const detailOpen = !!(S.detailOpen && S.detailOpen[String(r.id)]);
+  const head = `<div class="rp-box rp-head">
+    <div class="rp-top">
+      <div class="rp-ipcol"><div class="rp-ipline"><span class="rp-ip">${esc(r.ip)}</span><button class="cpy" title="复制 IP" data-copy="${esc(r.ip)}" data-what="IP">${ICON_COPY}</button>
+        <span class="rp-sep"></span><span class="rp-cc">${esc(r.country || "--")}</span></div><div class="rp-where" title="${esc(whereText)}">${esc(whereText)}</div></div>
+      <div class="rp-score">
+        <div class="gauge"><div class="gauge-bar">${s == null ? "" : `<span class="gauge-mk" style="left:${s}%"></span>`}</div>
+          <div class="gauge-tk"><span>0 高危</span><span>25</span><span>50</span><span>75</span><span>100 可信</span></div></div>
+        <div class="score-bd ${lv[0]}"><b>${s == null ? "—" : s}</b><span>${lv[1]}</span></div>
+      </div>
+    </div>
+    <div class="rp-bar">${active ? pl("ok", "● 可用") : pl("bad", "已放弃")}<span>${esc([r.tag, r.time, r.accountLabel].filter(Boolean).join(" · "))}</span>
+      <span class="rp-acts"><span class="imp"><button class="btn sm primary" data-imp-toggle>复制格式 ▾</button><span class="imp-menu">${S.formats.map(f => `<button class="imp-it" data-fmt="${esc(strOf(f.id))}">${esc(fmtName(f))}</button>`).join("")}</span></span>${active ? `<button class="btn sm danger" data-discard>放弃</button>` : ""}</span>
+    </div>
+    <div class="rp-more"><button class="rp-toggle" type="button" data-detail-toggle aria-expanded="${detailOpen ? "true" : "false"}"><span class="rp-toggle-tx">${detailOpen ? "收起详情" : "查看详情"}</span><span class="rp-chev" aria-hidden="true">▸</span></button></div>
+    </div>`;
+  const latCls = r.latency == null ? "mid" : r.latency <= 1500 ? "ok" : r.latency <= 3000 ? "warn" : "bad";
+  const attr = `<div class="rp-box rp-panel"><div class="rp-pt">IP 属性</div>
+    ${kvr("国家 / 地区", esc([r.countryName || r.country, r.region, r.city].filter(Boolean).join(" · ") || "—"))}
+    ${kvr("原生性", r.native == null ? pl("mid", "未检测") : r.native ? pl("ok", "原生 IP") : pl("warn", "广播 IP"))}
+    ${kvr("类型", r.hosting ? pl("bad", "机房") : pl("ok", "非机房"))}
+    ${kvr("延迟", r.latency == null ? "—" : `${Math.round(+r.latency)} ms ${pl(latCls, latCls === "ok" ? "快" : latCls === "warn" ? "一般" : latCls === "bad" ? "慢" : "")}`)}
+    ${kvr("令牌", '<span style="font-family:var(--mono)">****</span>')}
+  </div>`;
+  const asNum = (r.asn || "").split(" ")[0];
+  const asOwner = (r.asn || "").split(" ").slice(1).join(" ");
+  const asn = `<div class="rp-box rp-panel"><div class="rp-pt">ASN / 运营商</div>
+    ${kvr("ASN", esc(asNum || "—"))}
+    ${asOwner ? kvr("ASN 归属", esc(asOwner)) : ""}
+    ${kvr("运营商", esc(r.isp || "—"))}
+    ${r.org && r.org !== r.isp ? kvr("组织", esc(r.org)) : ""}
+    ${r.providerId ? kvr("提供商 ID", `<span style="font-family:var(--mono);font-size:11.5px">${esc(String(r.providerId).slice(0, 18))}…</span> <button class="cpy" title="复制提供商 ID" data-copy="${esc(r.providerId)}" data-what="提供商 ID">${ICON_COPY}</button>`) : ""}
+  </div>`;
+  const siteBox = c => {
+    const title = c.title || c.name || (S.sitesDef.find(x => x.id === c.site) || {}).n || c.site || "检测";
+    const stp = (c.error || c.status === "unknown" || c.status === "error") ? pl("mid", "未知") : c.pass === false ? pl("bad", "未通过") : pl("ok", "通过");
+    let rows = "";
+    if (c.error) rows = kvr("提示", `<span style="color:var(--warn);font-weight:500">${esc(c.error)}</span>`);
+    else if (Array.isArray(c.fields) && c.fields.length) rows = c.fields.map(f => {
+      const n = /分|风控/.test(f.k) ? parseInt(f.v) : NaN;
+      const isLat = /延迟|latency|delay|耗时/i.test(String(f.k || ""));
+      let v = esc(f.v);
+      if (isLat) { const fv = parseFloat(String(f.v)); if (isFinite(fv)) v = esc(Math.round(fv) + (/ms|毫秒/.test(String(f.v)) ? " ms" : "")); }
+      else if (!isNaN(n)) v = pl(riskCls(n), f.v);
+      else if (["是", "全部 No", "无"].includes(String(f.v))) v = pl("ok", f.v);
+      else if (String(f.v) === "否") v = pl("warn", f.v);
+      return kvr(f.k, v);
+    }).join("");
+    else {
+      /* VPS 的检测明细是扁平字段（fraud_score / is_residential / risk_yes …）：逐项翻成中文行，布尔显示是/否，数组合并显示 */
+      const KEY_CN = { fraud_score: "欺诈分", risk: "风险分", score: "评分", is_residential: "住宅 IP", is_broadcast: "广播 IP", is_native: "原生 IP", is_server: "机房", hosting: "机房", proxy: "被识别为代理", mobile: "移动网络", type: "IP 类型", ip_type: "IP 类型", native: "原生性", asn: "ASN", isp: "运营商", org: "组织", country_code: "国家", region: "州 / 省", city: "城市", ip: "检测 IP", risk_yes: "风险标记", blacklist_hits: "黑名单命中", latency: "延迟", latency_ms: "延迟", delay: "延迟" };
+      const skip = ["site", "title", "name", "pass", "error", "fields", "status", "raw"];
+      rows = Object.keys(c).filter(k => !skip.includes(k) && c[k] != null && c[k] !== "").map(k => {
+        const val = c[k];
+        let v;
+        if (Array.isArray(val)) v = val.length ? esc(val.join("、")) : pl("ok", "无");
+        else if (typeof val === "boolean") {
+          const goodTrue = ["is_residential", "is_native"].includes(k);
+          v = val ? pl(goodTrue ? "ok" : "warn", "是") : pl(goodTrue ? "warn" : "ok", "否");
+        }
+        else if (/score|risk/.test(k) && isFinite(+val)) v = pl(riskCls(+val), String(val));
+        else if (/latency|delay/.test(k) && isFinite(+val)) v = esc(Math.round(+val) + " ms");
+        else v = esc(val);
+        return kvr(KEY_CN[k] || k, v);
+      }).join("");
+    }
+    return `<div class="rp-box rp-panel"><div class="rp-pt">${esc(title)}<span class="st">${stp}</span></div>${rows}</div>`;
+  };
+  const sites = r.checks.length ? `<div class="rp-grid g3">${r.checks.map(siteBox).join("")}</div>` : "";
+  return head + `<div class="rp-details" data-detail-panel${detailOpen ? "" : " hidden"}><div class="rp-grid g2">${attr}${asn}</div>${sites}</div>`;
+}
+function bindCard(el, r) {
+  el.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.dataset.copy, b.dataset.what, b.classList.contains("btn") ? b : null));
+  const dtog = el.querySelector("[data-detail-toggle]");
+  if (dtog) dtog.onclick = e => {
+    e.stopPropagation();
+    const key = String(r.id);
+    const open = !(S.detailOpen && S.detailOpen[key]);
+    if (!S.detailOpen) S.detailOpen = {};
+    S.detailOpen[key] = open;
+    const panel = el.querySelector("[data-detail-panel]");
+    if (panel) { if (open) panel.removeAttribute("hidden"); else panel.setAttribute("hidden", ""); }
+    dtog.setAttribute("aria-expanded", open ? "true" : "false");
+    const tx = dtog.querySelector(".rp-toggle-tx");
+    if (tx) tx.textContent = open ? "收起详情" : "查看详情";
+  };
+  const tog = el.querySelector("[data-imp-toggle]");
+  if (tog) tog.onclick = e => {
+    e.stopPropagation();
+    const box = tog.parentElement, was = box.classList.contains("open");
+    document.querySelectorAll(".imp.open").forEach(x => x.classList.remove("open"));
+    if (!was) box.classList.add("open");
+  };
+  el.querySelectorAll("[data-fmt]").forEach(b => b.onclick = async e => {
+    e.stopPropagation();
+    b.closest(".imp").classList.remove("open");
+    try {
+      const txt = await fetchResultText(r.id, b.dataset.fmt);
+      await copyText(txt, b.textContent.trim());
+      toast("已复制（含完整令牌）：粘贴到客户端导入", 3000);
+    } catch (err) { reportApiError(err); }
+  });
+  const dis = el.querySelector("[data-discard]");
+  if (dis) dis.onclick = () => confirmBox("放弃该 IP？", `将从账号中删除代理 <b>${esc(r.ip)}</b> 并释放槽位。`, async () => {
+    try { await api("/agent/results/" + encodeURIComponent(r.id) + "/discard", { body: {} }); toast("已放弃"); loadResults(); loadOptions(true); }
+    catch (e) { reportApiError(e); }
+  });
+}
+document.addEventListener("click", () => document.querySelectorAll(".imp.open").forEach(x => x.classList.remove("open")));
+function renderResults(list) {
+  const box = $("#results");
+  $("#emptyNote").style.display = list.length ? "none" : "";
+  const ids = list.map(r => String(r.id));
+  [...box.children].forEach(c => { if (!ids.includes(c.dataset.id)) c.remove(); });
+  list.forEach((r, i) => {
+    const h = JSON.stringify(r);
+    let el = box.querySelector(`[data-id="${CSS.escape(String(r.id))}"]`);
+    if (!el) { el = document.createElement("div"); el.className = "rp"; el.dataset.id = r.id; box.insertBefore(el, box.children[i] || null); }
+    if (S.cardHash[r.id] !== h) { S.cardHash[r.id] = h; el.className = "rp" + ((r.status === "active" || r.status === "kept" || r.status === "ok") ? "" : " discarded"); el.innerHTML = cardHtml(r); bindCard(el, r); }
+  });
+}
+async function loadResults() {
+  if (!S.token || loadResults._busy) return;
+  loadResults._busy = true;
+  try {
+    const j = await api("/agent/results");
+    const arr = Array.isArray(j) ? j : (j.results || j.items || j.data || j.list || []);
+    S.results = arr.map(normResult).filter(r => r.id != null);
+    renderResults(S.results);
+  } catch (e) { if (e.kind === "auth" || e.kind === "cors") reportApiError(e, true); }
+  loadResults._busy = false;
+}
+/* 从 VPS 返回里提取可复制的纯文本：字符串原样；对象依次找 text/content/data/result/value/output
+   或以格式 id 为键的字段；配置类格式（sing-box / Clash 覆写）直接返回对象时序列化为 JSON 文本。
+   提取不到就返回 null，由调用方报错，绝不复制 [object Object] 或 undefined。 */
+function extractText(raw, format) {
+  if (raw == null) return null;
+  if (typeof raw === "string") {
+    const t = raw.trim();
+    if (t.startsWith("{") || t.startsWith("[")) { try { const v = extractText(JSON.parse(t), format); if (v != null && v !== "") return v; } catch (e) {} }
+    return raw;
+  }
+  if (Array.isArray(raw)) { for (const x of raw) { const v = extractText(x, format); if (v != null && v !== "") return v; } return null; }
+  if (typeof raw === "object") {
+    const keys = ["text", "content", "data", "result", "value", "output", "body"];
+    for (const k of keys) { if (raw[k] != null) { const v = extractText(raw[k], format); if (v != null && v !== "") return v; } }
+    if (format && raw[format] != null) { const v = extractText(raw[format], format); if (v != null && v !== "") return v; }
+    return JSON.stringify(raw, null, 2);
+  }
+  return String(raw);
+}
+async function fetchResultText(id, format) {
+  const raw = await api("/agent/results/" + encodeURIComponent(id) + "?format=" + encodeURIComponent(format));
+  const out = extractText(raw, format);
+  if (out == null || out === "") throw new Error("该格式没有返回可复制的文本");
+  return out;
+}
+
+/* ---------------------------------------------------------------- 轮询（运行中每 3 秒自动刷新状态与增量日志） */
+let pollBusy = false;
+async function pollOnce() {
+  if (pollBusy || !S.token) return;
+  pollBusy = true;
+  try {
+    const j = await api("/agent/runs/current?since=" + S.seq);
+    const st = normStatus(j);
+    if (st) {
+      if (st.seq != null) S.seq = Math.max(S.seq, st.seq);
+      appendLogs(st.logs);
+      renderStatus(st);
+      if (st.slots) renderSlotNote(st.slots);
+      /* 结果必须随筛随显：合格数一变、或槽位满等待确认的提示一出现，就立刻拉一次
+         GET /agent/results 渲染卡片——不能等筛选结束（等待确认时运行还没结束，
+         用户要看着 IP 详情才能决定保留还是放弃）。拉取失败或还没落库时，
+         只要统计说已有合格结果而卡片还是空的，下一轮轮询继续重试。 */
+      const matched = st.stats && st.stats.matched != null ? +st.stats.matched : null;
+      let needResults = false;
+      if (matched != null && matched !== S._seenMatched) { S._seenMatched = matched; if (matched > 0) needResults = true; }
+      if (st.prompt) {
+        const pk = JSON.stringify(st.prompt);
+        if (pk !== S._seenPrompt) { S._seenPrompt = pk; needResults = true; }
+        if (matched > 0 && !S.results.length) needResults = true;
+      } else S._seenPrompt = "";
+      if (matched > 0 && !S.results.length) needResults = true;
+      if (needResults) loadResults();
+      if (S.wasRunning && !st.running) onRunFinished();
+      S.wasRunning = st.running;
+    }
+  } catch (e) { if (e.kind === "auth" || e.kind === "cors") reportApiError(e, true); }
+  pollBusy = false;
+}
+function renderSlotNote(slots) {
+  /* 轮询带回的实时槽位：逐账号明细或汇总都处理，并标记为 live，
+     之后 options 的全 0 槽位不会再把它覆盖回 0/0 */
+  applySlots(slots, true);
+}
+function onRunFinished() {
+  loadResults();
+  loadOptions(true);
+  if (S.pendingOut) { S.pendingOut = false; produceOutput(); }
+}
+setInterval(() => { if (!document.hidden) pollOnce(); }, 3000);
+
+/* ---------------------------------------------------------------- 扫描输出（自然语言订单的成品） */
+async function produceOutput() {
+  const act = S.results.filter(r => r.status === "active" || r.status === "kept" || r.status === "ok");
+  const newest = act[0] || S.results[0];
+  const fmt = S.nlFormat;
+  const box = $("#outBox");
+  if (!newest) { toast("本轮没有筛到合格结果", 3500); return; }
+  try {
+    if (!fmt || fmt === "clash") {
+      const txt = await fetchResultText(newest.id, "clash");
+      let sub = "";
+      try { const subs = await loadSubscription(); if (subs.length) sub = "\n\n订阅链接：\n" + subs.map(x => x.url).join("\n"); } catch (e) {}
+      showOutput("Clash 节点" + (sub ? " + 订阅链接" : ""), txt + sub);
+    } else if (fmt === "subscription") {
+      const subs = await loadSubscription();
+      showOutput("订阅链接", subs.length ? subs.map(x => (x.label ? x.label + "：" : "") + x.url).join("\n") : "VPS 未返回订阅链接");
+    } else {
+      showOutput(fmtLabel(fmt), await fetchResultText(newest.id, fmt));
+    }
+  } catch (e) { reportApiError(e); }
+}
+function showOutput(label, text) {
+  $("#outFmt").textContent = label;
+  $("#outText").textContent = text;
+  $("#outBox").classList.add("show");
+}
+$("#btnCopyOut").onclick = e => copyText($("#outText").textContent, "扫描结果", e.currentTarget);
+$("#btnCloseOut").onclick = () => $("#outBox").classList.remove("show");
+
+/* ---------------------------------------------------------------- 我的代理 / 订阅 */
+function openModal(id) { $("#mask").classList.add("show"); $(id).classList.add("show"); }
+function closeAll() { document.querySelectorAll(".modal.show,.drawer.show,.mask.show").forEach(e => e.classList.remove("show")); }
+document.querySelectorAll("[data-close]").forEach(b => b.onclick = closeAll);
+$("#mask").onclick = closeAll;
+let cfFn = null;
+function confirmBox(title, html, fn) { $("#cfTitle").textContent = title; $("#cfBody").innerHTML = html; cfFn = fn; openModal("#mdConfirm"); }
+$("#cfOk").onclick = async () => { closeAll(); if (cfFn) { const f = cfFn; cfFn = null; await f(); } };
+
+async function loadSubscription() {
+  const j = await api("/agent/subscription");
+  const arr = Array.isArray(j) ? j : (j.links || j.subscriptions || (j.url ? [{ url: j.url, label: j.label || "订阅" }] : []));
+  return arr.map(x => typeof x === "string" ? { url: x, label: "" } : { url: x.url || x.link || "", label: x.label || x.name || "" }).filter(x => x.url);
+}
+async function renderMine() {
+  const body = $("#mineBody");
+  if (!S.token) { body.innerHTML = '<div class="note">先在设置里填 Agent 令牌。</div>'; return; }
+  body.innerHTML = '<div class="note"><span class="spin" style="vertical-align:-2px;margin-right:5px"></span>正在读取…</div>';
+  let subs = [], proxies = [], err = null;
+  try { subs = await loadSubscription(); } catch (e) { err = e; }
+  try {
+    const j = await api("/agent/proxies");
+    proxies = Array.isArray(j) ? j : (j.proxies || j.items || []);
+  } catch (e) { err = err || e; }
+  if (err && !proxies.length && !subs.length) { body.innerHTML = '<div class="note warn">' + esc(err.message) + "</div>"; return; }
+  const subHtml = subs.length ? `<div class="px"><div class="a" style="font-family:inherit;font-size:13px">订阅链接</div>
+    ${subs.map(x => `<div class="sub-item"><span class="u">${esc(x.label ? x.label + " · " : "")}${esc(x.url)}</span><button class="btn sm" data-sub="${esc(x.url)}">复制</button></div>`).join("")}
+    <div class="b">手机客户端不开 Tailscale 也能用这个地址更新订阅。</div></div>` : "";
+  const pxHtml = proxies.length ? proxies.map(p => {
+    const id = p.id != null ? p.id : (p.clientId != null ? p.clientId : p.client_id);
+    const exit = p.exit || p.known || null;
+    return `<div class="px"><div class="a">${esc(p.host || p.address || "")}${p.port ? ":" + esc(p.port) : ""}</div>
+      <div class="b">${esc([p.account_label || p.accountLabel || "", p.created ? "创建于 " + p.created : "", p.provider_id ? "提供商 " + p.provider_id : ""].filter(Boolean).join(" · "))}</div>
+      ${exit ? `<div class="r">当前出口：<b>${esc(exit.ip || "")}</b> · ${esc(exit.isp || "")} · ${esc([exit.country, exit.region, exit.city].filter(Boolean).join(" "))}</div>` : '<div class="r" style="color:var(--tx3)">点「重新检测出口」查看当前 IP</div>'}
+      <div class="r" data-exit-for="${esc(id)}"></div>
+      <div class="acts"><button class="btn sm" data-retest="${esc(id)}">重新检测出口</button></div></div>`;
+  }).join("") : '<div class="note">暂无代理。先在左侧开始一次筛选。</div>';
+  body.innerHTML = subHtml + pxHtml;
+  body.querySelectorAll("[data-sub]").forEach(b => b.onclick = () => copyText(b.dataset.sub, "订阅链接", b));
+  body.querySelectorAll("[data-retest]").forEach(b => b.onclick = async () => {
+    b.disabled = true; const old = b.textContent; b.innerHTML = '<span class="spin"></span> 检测中';
+    try {
+      const j = await api("/agent/proxies/" + encodeURIComponent(b.dataset.retest) + "/retest", { body: {} });
+      const ex = (j && (j.exit || j.result || j)) || {};
+      const slot = body.querySelector(`[data-exit-for="${CSS.escape(b.dataset.retest)}"]`);
+      if (slot) slot.innerHTML = ex.ip ? `出口：<b>${esc(ex.ip)}</b> · ${esc(ex.isp || "")} · ${esc([ex.country, ex.region, ex.city].filter(Boolean).join(" "))}` : esc((j && j.message) || "检测完成");
+      toast("检测完成");
+    } catch (e) { reportApiError(e); }
+    b.disabled = false; b.textContent = old;
+  });
+}
+$("#btnMine").onclick = () => { $("#drawer").classList.add("show"); $("#mask").classList.add("show"); renderMine(); };
+$("#btnRefreshMine").onclick = renderMine;
+
+/* ---------------------------------------------------------------- 设置 */
+function openSettings() {
+  $("#stBase").value = S.base;
+  $("#stToken").value = S.token;
+  $("#stOrigin").value = window.location.origin;
+  $("#stTestResult").style.display = "none";
+  openModal("#mdSettings");
+}
+$("#btnCopyOrigin").onclick = e => copyText($("#stOrigin").value, "本页 origin", e.currentTarget);
+$("#btnSettings").onclick = openSettings;
+$("#btnAaOk").onclick = submitAddAcct;
+$("#aaCode").addEventListener("keydown", e => { if (e.key === "Enter") submitAddAcct(); });
+$("#btnClearToken").onclick = () => { $("#stToken").value = ""; toast("已清空输入框，点保存后生效"); };
+$("#btnSaveSt").onclick = () => {
+  const base = $("#stBase").value.trim().replace(/\/+$/, "") || DEFAULT_BASE;
+  S.base = base; S.token = $("#stToken").value.trim();
+  try { localStorage.setItem("urfilter_base", S.base); localStorage.setItem("urfilter_token", S.token); } catch (e) {}
+  S.seq = 0; S.connected = false;
+  closeAll(); toast("设置已保存");
+  loadOptions();
+};
+$("#btnTestConn").onclick = async () => {
+  const box = $("#stTestResult");
+  const base = $("#stBase").value.trim().replace(/\/+$/, "") || DEFAULT_BASE;
+  const token = $("#stToken").value.trim();
+  box.style.display = ""; box.className = "note"; box.innerHTML = '<span class="spin" style="vertical-align:-2px;margin-right:5px"></span>正在连接…';
+  const oldBase = S.base, oldToken = S.token;
+  S.base = base; S.token = token;
+  try { await api("/agent/options"); box.className = "note"; box.style.borderColor = "var(--ok-border)"; box.style.background = "var(--ok-bg)"; box.textContent = "连接成功，令牌有效。点「保存」后生效。"; }
+  catch (e) { box.className = "note warn"; box.textContent = e.message; }
+  S.base = oldBase; S.token = oldToken;
+};
+
+/* ---------------------------------------------------------------- 一句话下单：本地关键词解析（输入不离开浏览器） */
+const EN_NAME = { US:"United States", JP:"Japan", HK:"Hong Kong", TW:"Taiwan", SG:"Singapore", KR:"South Korea", GB:"United Kingdom", DE:"Germany", FR:"France", CA:"Canada", AU:"Australia", NL:"Netherlands", SE:"Sweden", PH:"Philippines", VN:"Vietnam", ES:"Spain", IT:"Italy", BR:"Brazil", IN:"India", MY:"Malaysia", TH:"Thailand", ID:"Indonesia", MX:"Mexico" };
+const STATE_ALIASES = [
+  ["California", "加州|加利福尼亚"], ["Texas", "德州|得州|德克萨斯"], ["New York", "纽约"], ["Florida", "佛罗里达|佛州"], ["Washington", "华盛顿"], ["Virginia", "弗吉尼亚"], ["Illinois", "伊利诺伊|芝加哥"], ["Georgia", "佐治亚"], ["Arizona", "亚利桑那"], ["Nevada", "内华达|拉斯维加斯"], ["Colorado", "科罗拉多"], ["Oregon", "俄勒冈"], ["New Jersey", "新泽西"], ["Pennsylvania", "宾州|宾夕法尼亚"], ["Ohio", "俄亥俄"], ["Michigan", "密歇根"], ["North Carolina", "北卡"], ["South Carolina", "南卡"], ["Tennessee", "田纳西"], ["Minnesota", "明尼苏达"], ["Massachusetts", "马萨诸塞|波士顿"], ["Maryland", "马里兰"], ["Hawaii", "夏威夷"], ["Utah", "犹他"], ["Kansas", "堪萨斯"], ["Kentucky", "肯塔基"], ["Louisiana", "路易斯安那"], ["Alabama", "阿拉巴马"], ["Arkansas", "阿肯色"], ["Mississippi", "密西西比"], ["Missouri", "密苏里"], ["Indiana", "印第安纳"], ["Wisconsin", "威斯康星"], ["Connecticut", "康涅狄格"], ["Delaware", "特拉华"], ["Rhode Island", "罗德岛"], ["Vermont", "佛蒙特"], ["New Hampshire", "新罕布什尔"], ["New Mexico", "新墨西哥"], ["Nebraska", "内布拉斯加"], ["Idaho", "爱达荷"], ["Iowa", "爱荷华|衣阿华"], ["District of Columbia", "华盛顿特区|哥伦比亚特区"],
+];
+const FORMAT_ALIASES = [
+  ["clashparty", /clash\s*party|覆写/i], ["clash", /clash/i], ["v2rayn", /v2ray/i], ["singbox", /sing[-\s]?box/i],
+  ["surge", /surge/i], ["loon", /loon/i], ["qx", /quantumult|\bqx\b/i], ["xray", /xray/i], ["curl", /curl/i],
+  ["subscription", /订阅/], ["http", /http\s*链接|链接格式/i], ["hostport", /地址.?端口|账号密码格式|冒号格式/],
+];
+const SITE_ALIASES = [["ippure", /ippure/i], ["scamalytics", /scamalytics/i], ["ping0", /ping0/i], ["proxycheck", /proxycheck/i]];
+function parseOrder(text) {
+  const t = " " + String(text || "") + " ";
+  const low = t.toLowerCase();
+  const p = { issues: [], questions: [] };
+  /* 国家：中文名 / 英文名 / 代码 */
+  const countryHits = [];
+  for (const code of Object.keys(CN_NAME)) {
+    const names = [CN_NAME[code], EN_NAME[code]].filter(Boolean);
+    let hit = names.some(n => t.includes(n));
+    /* 英文代码只认大写独立词，且不能紧贴 &（避免 AT&T 被误判成奥地利 AT） */
+    if (!hit && code.length === 2 && new RegExp("(?<![A-Za-z&])" + code + "(?![A-Za-z&])").test(text)) hit = true;
+    if (hit) countryHits.push(code);
+  }
+  /* 台湾/香港等与「中国」类词的误报剔除不在表内，无需处理 */
+  if (countryHits.length === 1) p.country = countryHits[0];
+  else if (countryHits.length > 1) { p.countryChoices = countryHits; p.questions.push("听到了多个国家：" + countryHits.map(c => CN_NAME[c]).join("、") + "，用哪个？点下面选一个。"); }
+  else p.questions.push("没听出要哪个国家。在句子里带上国家名（如「美国」），或点左侧第 2 步手动选好后直接点「开始筛选」。");
+  /* 州 / 省：先查当前国家已加载的州省列表，再查内置别名 */
+  if (p.country) {
+    const regs = (S.regionsByCountry[p.country] || []).map(x => x.region);
+    const hitReg = regs.find(r => r && t.includes(r));
+    if (hitReg) p.region = hitReg;
+    else if (p.country === "US") {
+      for (const [en, alias] of STATE_ALIASES) {
+        if (t.includes(en) || alias.split("|").some(a => t.includes(a))) { p.region = en; break; }
+      }
+    }
+  }
+  /* 运营商：在目标国家的列表里按名称/匹配词找；找不到国家时全库找并反推国家 */
+  p.isps = [];
+  const searchCountries = p.country ? [p.country] : Object.keys(ISP_DB);
+  for (const cc of searchCountries) {
+    (ISP_DB[cc] || []).forEach((x, i) => {
+      const keys = [x.n, ...(x.m || "").split("|").map(s => s.replace(/\\/g, "").replace(/\b/g, ""))].filter(Boolean);
+      const short = x.n.split(/[\s(/]/)[0];
+      if (short) keys.push(short);
+      const hit = keys.some(k => k.length >= 2 && low.includes(k.toLowerCase()));
+      if (hit && !p.isps.some(y => y.country === cc && y.idx === i)) p.isps.push({ country: cc, idx: i, name: x.n });
+    });
+  }
+  if (!p.country && p.isps.length) {
+    const cs = [...new Set(p.isps.map(x => x.country))];
+    if (cs.length === 1) { p.country = cs[0]; p.questions = p.questions.filter(q => !q.startsWith("没听出")); }
+  }
+  if (p.country) p.isps = p.isps.filter(x => x.country === p.country);
+  /* 检测网站 */
+  p.detectors = SITE_ALIASES.filter(([, re]) => re.test(t)).map(([id]) => id);
+  /* 质量条件 */
+  p.crit = {};
+  if (/原生/.test(t)) p.crit.reqNative = true;
+  if (/广播/.test(t) && !/原生/.test(t)) p.crit.reqNative = false;
+  if (/家宽|住宅|家庭宽带/.test(t)) p.crit.reqResidential = true;
+  if (/非机房|不要机房|排除机房/.test(t)) p.crit.reqResidential = true;
+  if (/黑名单/.test(t)) p.crit.reqNoBlacklist = true;
+  if (/代理标记|不被识别|不要被识别/.test(t)) p.crit.reqNotProxy = true;
+  const fm = t.match(/纯净度\s*(?:≤|<=|＜|<)?\s*(\d+)\s*(?:以内|以下|之内)?/) || t.match(/欺诈分\s*(?:≤|<=)?\s*(\d+)/) || t.match(/风险分\s*(?:≤|<=)?\s*(\d+)/);
+  if (fm) {
+    const n = +fm[1];
+    p.fraudMax = [60, 40, 25, 15].find(v => v <= n) || 15;
+    if (n < 15) p.issues.push("纯净度最低只能到 15，已按 15 理解。");
+    else if (![15, 25, 40, 60].includes(n)) p.issues.push("纯净度只能取 15 / 25 / 40 / 60，已按 ≤" + p.fraudMax + " 理解。");
+  } else if (/极度纯净|非常纯净/.test(t)) p.fraudMax = 15;
+  else if (/纯净/.test(t)) p.fraudMax = 25;
+  const lm = t.match(/延迟\s*(?:≤|<=)?\s*(\d+(?:\.\d+)?)\s*(秒|s)/i) || t.match(/(\d+(?:\.\d+)?)\s*秒\s*(?:内|以内|以下)/);
+  if (lm) p.latencyMs = Math.round(parseFloat(lm[1]) * 1000);
+  else { const mm = t.match(/延迟\s*(?:≤|<=)?\s*(\d+)\s*(?:ms|毫秒)/i); if (mm) p.latencyMs = +mm[1]; }
+  if (p.latencyMs != null) {
+    if (p.latencyMs < 300) { p.latencyMs = 300; p.issues.push("延迟下限 300ms，已按 300ms 理解。"); }
+    if (p.latencyMs > 10000) { p.latencyMs = 10000; p.issues.push("延迟上限最高 10000ms，已按 10000ms 理解。"); }
+  }
+  /* 运行方式 */
+  if (/随机/.test(t)) p.mode = "random";
+  else if (/固定/.test(t)) p.mode = "fixed";
+  /* 输出格式 */
+  for (const [id, re] of FORMAT_ALIASES) { if (re.test(t)) { p.format = id; break; } }
+  p.ok = !!p.country && !p.countryChoices;
+  return p;
+}
+function fmtLabel(id) { if (id === "subscription") return "订阅链接"; return strOf((S.formats.find(f => f.id === id) || {}).label) || id; }
+function renderParse() {
+  const view = $("#parseView"), chips = $("#parseChips"), ask = $("#parseAsk");
+  const p = S.nl;
+  if (!p || !$("#nlInput").value.trim()) { view.classList.remove("show"); S.nlFormat = null; return; }
+  view.classList.add("show");
+  const parts = [];
+  const chip = (k, v, cls) => `<span class="pchip ${cls || ""}"><span class="pk">${esc(k)}</span><b>${esc(v)}</b></span>`;
+  if (p.country) parts.push(chip("国家", (CN_NAME[p.country] || p.country) + (p.region ? " · " + p.region : "")));
+  if (p.isps && p.isps.length) parts.push(chip("运营商", p.isps.map(x => x.name).join(" + ")));
+  if (p.detectors && p.detectors.length) parts.push(chip("检测网站", p.detectors.map(id => (S.sitesDef.find(s => s.id === id) || {}).n || id).join(" + ")));
+  const crit = [];
+  if (p.crit) { if (p.crit.reqResidential) crit.push("家宽"); if (p.crit.reqNative) crit.push("原生"); if (p.crit.reqNoBlacklist) crit.push("黑名单干净"); if (p.crit.reqNotProxy) crit.push("不被识别为代理"); }
+  if (p.fraudMax != null) crit.push("纯净度 ≤" + p.fraudMax);
+  if (p.latencyMs != null) crit.push("延迟 ≤" + (p.latencyMs % 1000 === 0 ? (p.latencyMs / 1000) + " 秒" : p.latencyMs + " ms"));
+  if (crit.length) parts.push(chip("质量", crit.join(" · ")));
+  if (p.mode) parts.push(chip("方式", p.mode === "fixed" ? "固定运营商" : "随机分配"));
+  parts.push(chip("输出", p.format ? fmtLabel(p.format) : "Clash 节点 + 订阅链接", "fmt"));
+  chips.innerHTML = parts.join("") || '<span class="pchip"><b>还没解析出条件，继续输入…</b></span>';
+  const qs = [...(p.questions || []), ...(p.issues || [])];
+  if (qs.length) {
+    ask.classList.add("show");
+    ask.innerHTML = qs.map(esc).join("<br>") + (p.countryChoices ? `<span class="opts">${p.countryChoices.map(c => `<button data-cc="${c}">${esc(CN_NAME[c] || c)}</button>`).join("")}</span>` : "");
+    ask.querySelectorAll("[data-cc]").forEach(b => b.onclick = () => {
+      const p2 = S.nl; p2.country = b.dataset.cc; p2.countryChoices = null;
+      p2.questions = p2.questions.filter(q => !q.startsWith("听到了多个国家"));
+      p2.isps = (p2.isps || []).filter(x => x.country === p2.country);
+      p2.ok = true;
+      renderParse();
+    });
+  } else { ask.classList.remove("show"); ask.innerHTML = ""; }
+  S.nlFormat = p.format || null;
+}
+let nlTimer = null;
+$("#nlInput").addEventListener("input", () => { clearTimeout(nlTimer); nlTimer = setTimeout(() => { S.nl = parseOrder($("#nlInput").value); renderParse(); }, 180); });
+$("#nlInput").addEventListener("keydown", e => { if (e.key === "Enter") $("#btnScan").click(); });
+function applyParsed(p) {
+  const countryChanged = p.country && p.country !== S.country;
+  S.country = p.country; S.region = p.region || "";
+  if (countryChanged) { const ci = $("#ispCustom"); if (ci) ci.value = ""; }
+  S.isps = new Set((p.isps || []).map(x => x.idx));
+  if (p.detectors && p.detectors.length) p.detectors.forEach(id => S.sites.add(id));
+  if (p.crit) { if (p.crit.reqResidential) S.crit.reqResidential = true; if (p.crit.reqNative != null) S.crit.reqNative = p.crit.reqNative; if (p.crit.reqNoBlacklist) S.crit.reqNoBlacklist = true; if (p.crit.reqNotProxy) S.crit.reqNotProxy = true; }
+  if (p.fraudMax != null) S.risk = p.fraudMax;
+  if (p.latencyMs != null) S.lat = [1500, 2500, 4000].find(v => v >= p.latencyMs) || 0;
+  if (p.mode) S.mode = p.mode;
+  renderCountries(); renderIsps(); renderSites(); renderCrit(); renderSegs(); updateSummaries();
+  if (p.latencyMs != null) { /* 细分延迟不落在分段按钮上时，直接改 collectConfig 的取值 */ }
+  S.nlLatencyMs = p.latencyMs != null ? p.latencyMs : null;
+}
+$("#btnScan").onclick = async () => {
+  const input = $("#nlInput");
+  const text = input.value.trim();
+  if (!text) { toast("先写一句话，比如：美国 AT&T，原生，纯净度 25 以内"); input.focus(); return; }
+  const p = S.nl && S.nl.raw === text ? S.nl : parseOrder(text);
+  p.raw = text; S.nl = p; renderParse();
+  if (!p.ok) { toast("先把上面的问题确认好再开始", 3000); return; }
+  applyParsed(p);
+  const cfg = collectConfig(S.nlLatencyMs != null ? { latencyMaxMs: S.nlLatencyMs } : null);
+  S.pendingOut = true;
+  /* 发送即清空输入框和解析预览；保留 nlFormat 供本轮出结果时生成输出，失败时恢复原文以便修改重发 */
+  const keepFormat = S.nlFormat;
+  clearTimeout(nlTimer);
+  input.value = "";
+  S.nl = null;
+  S.nlLatencyMs = null;
+  $("#parseView").classList.remove("show");
+  $("#parseChips").innerHTML = "";
+  const askEl = $("#parseAsk"); askEl.classList.remove("show"); askEl.innerHTML = "";
+  S.nlFormat = keepFormat;
+  const ok = await startRun(cfg);
+  if (!ok) {
+    S.pendingOut = false;
+    /* 仅当用户在请求期间没有输入新内容时才恢复，避免覆盖新输入 */
+    if (!input.value.trim()) {
+      input.value = text;
+      p.raw = text; S.nl = p;
+      renderParse();
+    }
+  }
+};
+
+/* ---------------------------------------------------------------- 初始化 */
+defaultIsps();
+renderSegs();
+renderAccounts(); renderCountries(); renderIsps(); renderSites(); renderCrit(); updateSummaries();
+if (S.token) loadOptions();
+else {
+  setConn("", "未填令牌");
+  showBanner("warn", '还没填 Agent 令牌。先在 VPS 上生成令牌，再到 <span class="link" id="bnSettings3">设置</span> 里填入。');
+  const s = $("#bnSettings3"); if (s) s.onclick = openSettings;
+}
+</script>
+</body>
+</html>

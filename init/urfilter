@@ -1,0 +1,43 @@
+#!/sbin/openrc-run
+# URFilter 服务脚本（Alpine Linux / OpenRC）。
+# 安装位置：/etc/init.d/urfilter
+#   rc-update add urfilter default   # 开机自启
+#   rc-service urfilter start|stop|restart|status
+# 日志：/var/log/urfilter.log（OpenRC 输出，应用标准输出重定向到这里，
+# 含首次启动的一次性设置链接）与 /var/lib/urfilter/urfilter.log（应用轮转日志）
+
+name="urfilter"
+description="URFilter 住宅 IP 自动筛选工具"
+
+supervisor=supervise-daemon
+
+command="/opt/urfilter/venv/bin/python"
+command_args="-m app.main --server --data-dir /var/lib/urfilter"
+command_user="urfilter:urfilter"
+directory="/opt/urfilter"
+output_log="/var/log/urfilter.log"
+error_log="/var/log/urfilter.log"
+
+# supervise-daemon：崩溃自动重启（5 秒后重试，不限次数）。
+supervise_daemon_args="--respawn-delay 5 --respawn-max 0"
+
+# /etc/conf.d/urfilter 里的环境变量（安装脚本写入）：
+#   URFILTER_PUBLIC_URL=https://<机器名>.<tailnet>.ts.net
+#   URFILTER_DATA_DIR=/var/lib/urfilter
+# Agent 接口与推送的配置在数据目录的 urfilter.conf 里（见 README “Agent 接口”
+# 一节）；环境变量优先于它（同名环境变量也可写在这里）。
+export URFILTER_PUBLIC_URL
+export URFILTER_DATA_DIR
+
+depend() {
+    need net
+    need tailscale
+    after tailscale
+}
+
+start_pre() {
+    checkpath -d -m 0750 -o urfilter:urfilter /var/lib/urfilter
+    # 日志文件属主 urfilter:urfilter、0640：服务能写，其他用户读不到
+    # 里面的一次性设置链接。
+    checkpath -f -m 0640 -o urfilter:urfilter /var/log/urfilter.log
+}

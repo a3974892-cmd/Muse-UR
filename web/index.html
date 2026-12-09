@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>URfilter · 住宅 IP 筛选</title>
+<link rel="stylesheet" href="/static/style.css">
+<script>window.URF_TOKEN = "__URF_TOKEN__"; window.URF_SERVER_MODE = __URF_SERVER_MODE__;</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>URfilter</h1>
+    <span class="subtitle">住宅 IP 自动筛选</span>
+    <span id="runBadge" class="badge idle">未运行</span>
+  </div>
+  <div class="top-actions">
+    <button id="themeToggle" class="btn ghost" type="button" title="切换深色 / 浅色">深色</button>
+    <button id="exitBtn" class="btn ghost danger" type="button">退出</button>
+  </div>
+</header>
+
+<div id="toast" class="toast" hidden></div>
+
+<div id="serverBanner" class="server-banner" hidden>服务器模式 · 延迟为 VPS 到家宽出口的延迟</div>
+
+<main class="layout">
+  <!-- 左侧：分步骤配置 -->
+  <aside class="config">
+    <details class="step" open>
+      <summary><span class="step-no">1</span>账号</summary>
+      <div class="step-body">
+        <div class="field">
+          <label>添加方式</label>
+          <div class="seg" id="accountModeSeg">
+            <label><input type="radio" name="accountMode" value="code" checked>授权码</label>
+            <label><input type="radio" name="accountMode" value="key">API Key</label>
+          </div>
+        </div>
+        <div class="field" id="codeField">
+          <label for="authCode">授权码</label>
+          <input id="authCode" type="text" placeholder="粘贴 URnetwork 授权码" autocomplete="off">
+        </div>
+        <div class="field" id="keyField" hidden>
+          <label for="apiKey">API Key</label>
+          <input id="apiKey" type="password" placeholder="粘贴 API Key" autocomplete="off">
+          <label for="apiKeyName">备注名称（可选）</label>
+          <input id="apiKeyName" type="text" placeholder="例如：主账号" autocomplete="off">
+        </div>
+        <button id="addAccountBtn" class="btn primary block" type="button">添加账号</button>
+        <p class="hint" id="slotsHint">槽位：-- / --</p>
+        <ul id="accountList" class="account-list"></ul>
+        <p class="empty-note" id="accountEmpty">暂无账号，请先添加。</p>
+      </div>
+    </details>
+
+    <details class="step" open>
+      <summary><span class="step-no">2</span>国家与运营商</summary>
+      <div class="step-body">
+        <div class="field">
+          <label for="countrySelect">国家 / 地区</label>
+          <select id="countrySelect"><option value="">加载中…</option></select>
+          <p class="hint" id="countryHint"></p>
+        </div>
+        <div class="field">
+          <label for="regionSelect">州 / 省（可选）</label>
+          <select id="regionSelect"><option value="">不限</option></select>
+          <input id="regionInput" type="text" placeholder="例如：California" autocomplete="off" hidden>
+          <p class="hint" id="regionHint"></p>
+        </div>
+        <div class="field">
+          <label>运营商（可多选）</label>
+          <div id="ispList" class="check-list"><p class="hint">请先选择国家。</p></div>
+          <div class="inline-add">
+            <input id="ispKeyword" type="text" placeholder="自定义关键词，如 Comcast" autocomplete="off">
+            <button id="addIspBtn" class="btn" type="button">添加</button>
+          </div>
+          <label class="check-row"><input type="checkbox" id="ispAny" checked>不限运营商</label>
+        </div>
+      </div>
+    </details>
+
+    <details class="step" open>
+      <summary><span class="step-no">3</span>检测与质量</summary>
+      <div class="step-body">
+        <div class="field">
+          <label>检测网站（可多选）</label>
+          <div id="detectorList" class="check-list"><p class="hint">加载中…</p></div>
+          <p class="hint" id="detectorNote"></p>
+        </div>
+        <div class="field">
+          <label>质量条件</label>
+          <label class="check-row"><input type="checkbox" id="reqResidential" checked>家宽（住宅 IP）</label>
+          <label class="check-row"><input type="checkbox" id="reqNative" checked>原生 IP</label>
+          <label class="check-row"><input type="checkbox" id="reqClean" checked>黑名单干净</label>
+          <label class="check-row"><input type="checkbox" id="reqNotProxy" checked>不被识别为代理</label>
+          <p class="hint warn" id="qualityNote" hidden></p>
+        </div>
+        <div class="field row2">
+          <div>
+            <label for="fraudMax">纯净度上限</label>
+            <select id="fraudMax">
+              <option value="15">欺诈分 ≤ 15</option>
+              <option value="25" selected>欺诈分 ≤ 25</option>
+              <option value="40">欺诈分 ≤ 40</option>
+              <option value="60">欺诈分 ≤ 60</option>
+              <option value="">不限</option>
+            </select>
+          </div>
+          <div>
+            <label for="latencyMax">延迟上限（毫秒）</label>
+            <input id="latencyMax" type="number" min="0" step="50" value="1500" placeholder="例如：1500">
+          </div>
+        </div>
+        <p class="hint" id="latencyNote"></p>
+      </div>
+    </details>
+
+    <details class="step" open>
+      <summary><span class="step-no">4</span>运行方式</summary>
+      <div class="step-body">
+        <div class="field">
+          <label>运营商分配</label>
+          <div class="seg">
+            <label><input type="radio" name="runMode" value="fixed" checked>固定运营商</label>
+            <label><input type="radio" name="runMode" value="random">随机分配</label>
+          </div>
+        </div>
+        <div class="field row2">
+          <div>
+            <label for="maxAttempts">最多尝试次数</label>
+            <input id="maxAttempts" type="number" min="1" step="1" value="20">
+          </div>
+          <div>
+            <label for="confirmWait">确认等待（秒）</label>
+            <input id="confirmWait" type="number" min="0" step="1" value="20">
+          </div>
+        </div>
+        <p class="hint" id="confirmHint">固定运营商：默认等待 20 秒。</p>
+        <label class="check-row"><input type="checkbox" id="skipUsed" checked>跳过已用过的 IP</label>
+        <div class="run-actions">
+          <button id="startBtn" class="btn primary block" type="button">开始筛选</button>
+          <button id="stopBtn" class="btn block" type="button" disabled>停止</button>
+        </div>
+      </div>
+    </details>
+
+    <details class="step">
+      <summary><span class="step-no">5</span>我的代理</summary>
+      <div class="step-body">
+        <ul id="proxyList" class="proxy-list"></ul>
+        <p class="empty-note" id="proxyEmpty">暂无代理。</p>
+      </div>
+    </details>
+
+    <details class="step">
+      <summary><span class="step-no">6</span>订阅管理</summary>
+      <div class="step-body">
+        <div class="field row2">
+          <div>
+            <label for="subName">订阅名称</label>
+            <input id="subName" type="text" placeholder="例如：默认订阅" autocomplete="off">
+          </div>
+          <div>
+            <label for="subFormat">格式</label>
+            <select id="subFormat">
+              <option value="yaml">Clash / Mihomo YAML</option>
+              <option value="base64">Base64 URI 列表（小火箭等）</option>
+            </select>
+          </div>
+        </div>
+        <button id="createSubBtn" class="btn primary block" type="button">新建订阅</button>
+        <ul id="subList" class="account-list"></ul>
+        <p class="empty-note" id="subEmpty">暂无订阅。</p>
+        <p class="hint">订阅地址存在数据库里，重启后仍有效，客户端点“更新”会重新拉取最新合格结果。作废后该地址立即失效。</p>
+      </div>
+    </details>
+
+    <details class="step" id="securityStep" hidden>
+      <summary><span class="step-no">7</span>安全</summary>
+      <div class="step-body">
+        <div class="field">
+          <label for="curPassword">当前密码</label>
+          <input id="curPassword" type="password" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="newPassword">新密码（至少 8 位）</label>
+          <input id="newPassword" type="password" autocomplete="off">
+        </div>
+        <button id="changePwBtn" class="btn block" type="button">修改密码</button>
+        <button id="logoutBtn" class="btn block" type="button">登出</button>
+        <p class="hint">修改密码后，其他已登录的会话会立即失效。</p>
+      </div>
+    </details>
+  </aside>
+
+  <!-- 右侧：状态 + 结果 + 日志 -->
+  <section class="main">
+    <div class="stats" id="stats">
+      <div class="stat"><span class="stat-v" id="statAttempts">0</span><span class="stat-k">尝试数</span></div>
+      <div class="stat"><span class="stat-v" id="statQualified">0</span><span class="stat-k">已合格</span></div>
+      <div class="stat"><span class="stat-v" id="statRejected">0</span><span class="stat-k">已淘汰</span></div>
+      <div class="stat"><span class="stat-v" id="statElapsed">00:00</span><span class="stat-k">已用时间</span></div>
+      <div class="stat"><span class="stat-v" id="statSlots">0 / 0</span><span class="stat-k">槽位占用</span></div>
+      <div class="stat" id="memStat" hidden><span class="stat-v" id="statMemory">—</span><span class="stat-k">内存占用</span></div>
+    </div>
+
+    <div id="promptBar" class="prompt-bar" hidden>
+      <div class="prompt-text">
+        <strong id="promptTitle">槽位已满</strong>
+        <p id="promptMsg"></p>
+      </div>
+      <div class="prompt-actions">
+        <button id="promptKeepBtn" class="btn primary" type="button">使用，停止</button>
+        <button id="promptDropBtn" class="btn" type="button">放弃，继续跑</button>
+        <button id="promptStopBtn" class="btn ghost" type="button">停止并保留结果</button>
+      </div>
+    </div>
+
+    <section class="panel results-panel">
+      <div class="panel-head">
+        <h2>筛选结果 <span id="resultCount" class="count">0</span></h2>
+        <div class="panel-head-actions">
+          <button id="copySubBtn" class="btn sm" type="button">复制订阅链接</button>
+          <button id="regenSubBtn" class="btn sm ghost" type="button">重新生成订阅</button>
+        </div>
+      </div>
+      <p class="hint" id="subNote">订阅地址存在数据库里，重启后仍有效。</p>
+      <div id="results" class="results">
+        <p class="empty-line">暂无合格结果，开始筛选后符合条件的 IP 会出现在这里。</p>
+      </div>
+    </section>
+
+    <section class="panel logs-panel">
+      <div class="panel-head">
+        <h2>运行日志</h2>
+        <div class="log-tools">
+          <div class="seg sm" id="logFilter">
+            <button type="button" data-level="all" class="active">全部</button>
+            <button type="button" data-level="info">信息</button>
+            <button type="button" data-level="success">成功</button>
+            <button type="button" data-level="warn">警告</button>
+            <button type="button" data-level="error">错误</button>
+          </div>
+          <button id="collapseLogBtn" class="btn sm ghost" type="button">折叠</button>
+          <button id="clearLogBtn" class="btn sm ghost" type="button">清空</button>
+        </div>
+      </div>
+      <div id="logBox" class="log-box" tabindex="0"></div>
+    </section>
+  </section>
+</main>
+
+<script src="/static/quality.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

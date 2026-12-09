@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · URfilter</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #f4f5f7; color: #1a1d21;
+    font: 15px/1.55 -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  .card { width: min(92vw, 360px); background: #fff; border: 1px solid #e2e4e8; border-radius: 10px;
+    padding: 28px 24px; box-shadow: 0 1px 4px rgba(16, 24, 40, 0.08); }
+  h1 { margin: 0; font-size: 20px; }
+  p { color: #6b7280; font-size: 13.5px; margin: 6px 0 0; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 18px 0 5px; }
+  input { width: 100%; min-height: 44px; border: 1px solid #e2e4e8; border-radius: 6px; padding: 8px 10px; font: inherit; }
+  input:focus { outline: 2px solid #2563eb; outline-offset: 1px; }
+  button { width: 100%; min-height: 44px; margin-top: 18px; border: 0; border-radius: 6px;
+    background: #2563eb; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .err { color: #dc2626; font-size: 13px; margin: 10px 0 0; }
+  .err[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>URfilter</h1>
+  <p>请输入登录密码。连续输错 5 次会锁定 15 分钟。</p>
+  <form id="loginForm">
+    <label for="password">登录密码</label>
+    <input id="password" type="password" autocomplete="current-password" autofocus>
+    <button id="loginBtn" type="submit">登录</button>
+    <p id="err" class="err" hidden></p>
+  </form>
+</main>
+<script>
+"use strict";
+var pw = document.getElementById("password");
+var btn = document.getElementById("loginBtn");
+var err = document.getElementById("err");
+async function doLogin() {
+  var value = pw.value;
+  if (!value) { err.textContent = "请先输入密码。"; err.hidden = false; return; }
+  btn.disabled = true;
+  try {
+    var res = await fetch("/api/login", { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: value }) });
+    if (res.ok) { location.href = "/"; return; }
+    var msg = "登录失败（" + res.status + "）";
+    try { var body = await res.json(); if (body && body.detail) msg = body.detail; } catch (e) { /* 忽略 */ }
+    err.textContent = msg;
+    err.hidden = false;
+  } catch (e) {
+    err.textContent = "请求失败，请检查网络后重试。";
+    err.hidden = false;
+  }
+  btn.disabled = false;
+}
+/* form 提交：手机键盘的“前往”键和回车键都能登录。 */
+document.getElementById("loginForm").addEventListener("submit", function (ev) {
+  ev.preventDefault();
+  doLogin();
+});
+</script>
+</body>
+</html>

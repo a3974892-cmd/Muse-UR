@@ -1,0 +1,9 @@
+# 脚本和服务文件必须是 LF 换行，CRLF 在 VPS 上会直接报错
+*.sh            text eol=lf
+init/*          text eol=lf
+*.py            text eol=lf
+*.html          text eol=lf
+*.md            text eol=lf
+*.bat           text eol=crlf
+*.woff2         binary
+*.webp          binary

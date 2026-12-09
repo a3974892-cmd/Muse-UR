@@ -1,0 +1,23 @@
+# 运行时数据与构建产物（不进仓库）
+data/
+dist/
+build/
+*.db
+*.db-journal
+*.log
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+# 测试录制的样本响应（可能含真实数据，先脱敏再保存到 data/，不提交）
+tests/fixtures/
+# 密钥、导出结果（含代理 token），绝不能提交
+master.key
+fernet.key
+secrets.enc
+urfilter.conf
+*.yaml.export
+*urfilter-export*
+.env
