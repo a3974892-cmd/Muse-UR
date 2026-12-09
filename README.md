@@ -13,7 +13,7 @@
 | 需要 | 说明 |
 |---|---|
 | 一台 VPS | 海外机房（香港、日本、新加坡、美国都行），内存 ≥ 512 MB，硬盘剩余 ≥ 300 MB。系统支持 **Debian 11+ / Ubuntu 22.04+ / Alpine 3.19+** |
-| 一个 Tailscale 账号 | 免费，打开 https://login.tailscale.com 用 Google / GitHub / Microsoft 账号登录就算注册好了 |
+| 一个 Tailscale 账号 | 免费。打开 https://login.tailscale.com/start 用 Google / GitHub / Microsoft 账号登录，**把引导问题点完、看到管理后台的设备列表页**，再去执行安装命令 |
 | 一个 URnetwork 账号 | https://ur.io 注册，免费版就能用 |
 
 中国大陆的 VPS 不推荐：连 URnetwork 不稳定，用域名还要备案。
@@ -64,6 +64,16 @@ sh -c "$(wget -qO- https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/i
 
 > 想给设备换个名字（会出现在网址里，别用真名或手机号）：在命令前加 `TS_HOSTNAME=myvps `，例如 `TS_HOSTNAME=myvps sh -c "$(curl ...)"`。
 
+**不想打开登录链接？用授权密钥**
+
+在 Tailscale 后台 **Settings → Keys**，点 **Generate auth key**（不是下面的 Generate access token），**Ephemeral 不要勾**，生成后在弹窗里复制完整密钥（`tskey-auth-` 开头，60 多个字符）。然后：
+
+```sh
+TAILSCALE_AUTHKEY=这里粘贴完整密钥 sh -c "$(curl -fsSL https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/install.sh)"
+```
+
+装完后回到 Settings → Keys 把这个密钥 Revoke 掉（已登录的 VPS 不受影响）。
+
 ---
 
 ## 使用
@@ -79,6 +89,43 @@ sh -c "$(wget -qO- https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/i
 
 ---
 
+## 放进 Muse 空间（可选）
+
+手机页面也可以放进 [Muse](https://muse.ai) 的空间里用，界面完全一样。VPS 照常按上面装好，Muse 只负责显示页面，筛选还是在你的 VPS 上跑。
+
+**1. 让 Muse 建空间**，把这段发给它：
+
+```
+请用这个仓库的手机页面创建一个空间，原样使用，不要修改代码：
+https://github.com/a3974892-cmd/Muse-UR/tree/main/web-app
+
+需要的文件（保持目录结构，字体用相对路径 assets/）：
+https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/web-app/index.html
+https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/web-app/icon.webp
+https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/web-app/assets/n.woff2
+https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/web-app/assets/m.woff2
+https://raw.githubusercontent.com/a3974892-cmd/Muse-UR/main/web-app/assets/FONT-LICENSE-OFL.txt
+
+建好后告诉我空间页面的地址（origin），形如 https://xxxx.metaaivm.com。
+```
+
+**2. 在 VPS 上允许这个空间调用接口**（把地址换成 Muse 给你的）：
+
+```sh
+urfilter allow-origin https://xxxx.metaaivm.com
+```
+
+**3. 在空间里打开「设置」**，填两项后保存：
+
+- VPS 地址：`https://<你的设备名>.<tailnet>.ts.net:8443`（就是手机页面地址去掉 `/app/`）
+- 令牌：和手机页面用的是同一个
+
+右上角显示「已连接 VPS」就好了。页面以后有更新，让 Muse 按第 1 步的地址重新下载替换即可。
+
+> 空间页面的代码由 Muse 平台托管，令牌存在你手机浏览器里。介意的话就直接用 VPS 上的手机页面，功能一样。
+
+---
+
 ## 关于多账号
 
 URnetwork 官方表示**可以用工具扫描，但不建议使用太多账号**。所以本工具默认最多 3 个账号，添加第 2 个时会提示。免费账号每个只有 1 个代理槽位、每分钟最多建 5 个代理，工具会自动控速。
@@ -89,27 +136,17 @@ URnetwork 官方表示**可以用工具扫描，但不建议使用太多账号**
 
 ## 更新、管理、卸载
 
-**更新**：再执行一次安装命令。账号、密码、令牌都会保留。
+安装后 VPS 上有一个 `urfilter` 命令（用 root 执行）：
 
-**常用命令**（Debian / Ubuntu；Alpine 把 `systemctl xxx urfilter` 换成 `rc-service urfilter xxx`）：
-
-```sh
-systemctl status urfilter          # 看运行状态
-systemctl restart urfilter         # 重启
-journalctl -u urfilter -n 50       # 看日志（Alpine：tail -n 50 /var/log/urfilter.log）
-```
-
-**忘记令牌 / 令牌泄露**：重新生成，旧令牌立即失效：
-
-```sh
-su urfilter -s /bin/sh -c 'cd /opt/urfilter && URFILTER_DATA_DIR=/var/lib/urfilter venv/bin/python -m app.main --create-agent-token'
-```
-
-**忘记管理密码**：
-
-```sh
-su urfilter -s /bin/sh -c 'cd /opt/urfilter && URFILTER_DATA_DIR=/var/lib/urfilter venv/bin/python -m app.main --set-password --force'
-```
+| 命令 | 作用 |
+|---|---|
+| `urfilter status` | 看运行状态和对外开放情况 |
+| `urfilter logs` | 看最近的日志 |
+| `urfilter restart` | 重启 |
+| `urfilter token` | 忘记令牌或令牌泄露：重新生成，旧令牌立即失效 |
+| `urfilter password` | 忘记管理密码：重设 |
+| `urfilter update` | 更新到最新版，账号、密码、令牌都会保留 |
+| `urfilter allow-origin <地址>` | 允许别的网页（如 Muse 空间）调用接口，见下一节 |
 
 **配置文件** `/var/lib/urfilter/urfilter.conf`（改完重启服务）：
 
@@ -123,7 +160,7 @@ su urfilter -s /bin/sh -c 'cd /opt/urfilter && URFILTER_DATA_DIR=/var/lib/urfilt
 ```sh
 systemctl disable --now urfilter; rm -f /etc/systemd/system/urfilter.service   # Alpine：rc-update del urfilter; rc-service urfilter stop; rm /etc/init.d/urfilter
 tailscale funnel --https=8443 off; tailscale serve --https=443 off
-rm -rf /opt/urfilter /var/lib/urfilter
+rm -rf /opt/urfilter /var/lib/urfilter /usr/local/bin/urfilter
 ```
 
 **备份**：`/var/lib/urfilter/` 里的 `master.key` 和 `urfilter.db`。这两个放在一起就能解密出你的 URnetwork API Key，别上传网盘、别发给别人。
@@ -134,6 +171,8 @@ rm -rf /opt/urfilter /var/lib/urfilter
 
 | 现象 | 处理 |
 |---|---|
+| 打开登录链接报 `While you were logged into tailnet "A", you attempted to log into tailnet "B", which does not exist` | 浏览器里登录着另一个 Tailscale 账号，或者新账号还没走完注册。这个链接已经作废：先在 VPS 上执行 `tailscale logout`；关掉所有无痕窗口，新开一个，用新账号打开 https://login.tailscale.com/start 走完注册；再重新执行安装命令，只在这个窗口里打开新链接。或者改用上面的授权密钥 |
+| `invalid key: unable to validate API key` | 用错了密钥：要 **Generate auth key** 生成的 `tskey-auth-` 开头的完整密钥；`tskey-api-` 开头的是 API 令牌，不能用；Keys 列表里显示的短 ID 也不是密钥 |
 | 手机页面打不开 | 地址要带 `:8443/app/`。VPS 上执行 `tailscale funnel status`，应该看到 `:8443 (Funnel on)` |
 | 管理网页显示「意外终止了连接」 | 正常：管理网页只对 Tailscale 内网开放，访问的设备要装 Tailscale 并登录同一个账号 |
 | 管理网页 `DNS_PROBE_FINISHED_NXDOMAIN` | Tailscale App 里打开 Use Tailscale DNS；Chrome「使用安全 DNS」别指定第三方 |

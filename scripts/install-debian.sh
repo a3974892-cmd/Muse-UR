@@ -77,6 +77,9 @@ echo "Python：$(python3 -V 2>&1)"
 if ! command -v tailscale >/dev/null 2>&1; then
     echo "安装 Tailscale（官方脚本 https://tailscale.com/install.sh）…"
     curl -fsSL https://tailscale.com/install.sh | sh
+    echo ""
+    echo "（上面 Tailscale 提示的 “tailscale up” 不用手动执行，本脚本稍后会自动处理。）"
+    echo ""
 fi
 systemctl enable --now tailscaled >/dev/null 2>&1 || true
 # 等 tailscaled 就绪（最多 10 秒），否则紧接着的 tailscale up 会报连不上后台服务。
@@ -116,6 +119,7 @@ chmod -R a+rX "$INSTALL_DIR/venv"
 
 # -- 7. systemd 服务 --
 cp "$INSTALL_DIR/init/urfilter.service" /etc/systemd/system/urfilter.service
+install -m 0755 "$INSTALL_DIR/scripts/urfilter-cli.sh" /usr/local/bin/urfilter
 [ -f "$DEFAULTS_FILE" ] || printf '# URFilter 环境变量（安装脚本生成）\n' > "$DEFAULTS_FILE"
 systemctl daemon-reload
 systemctl enable urfilter >/dev/null 2>&1
@@ -128,14 +132,28 @@ echo "systemd 服务已安装（开机自启）。"
 TS_UP_ARGS="--hostname=$TS_HOSTNAME --netfilter-mode=off --accept-dns=false"
 if ! tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; then
     if [ -n "${TAILSCALE_AUTHKEY:-}" ]; then
-        echo "用 TAILSCALE_AUTHKEY 登录 Tailscale…"
+        # 去掉粘贴时带进来的空白，以及重复的前缀（tskey-auth-tskey-auth-...）
+        TS_KEY=$(printf '%s' "$TAILSCALE_AUTHKEY" | tr -d ' \r\n\t' | sed 's/^\(tskey-auth-\)\{2,\}/tskey-auth-/')
+        case "$TS_KEY" in
+            tskey-api-*)
+                echo "错误：这是 API 访问令牌（tskey-api-），不是授权密钥。"
+                echo "请在 Tailscale 后台 Settings → Keys 点「Generate auth key」，用 tskey-auth- 开头的那个。"
+                exit 1 ;;
+            tskey-auth-*) ;;
+            *)
+                echo "错误：授权密钥格式不对，应该以 tskey-auth- 开头，长度 60 个字符以上。"
+                exit 1 ;;
+        esac
+        echo "用授权密钥登录 Tailscale…"
         # shellcheck disable=SC2086
-        tailscale up $TS_UP_ARGS --authkey="$TAILSCALE_AUTHKEY"
+        tailscale up $TS_UP_ARGS --authkey="$TS_KEY"
     else
         echo ""
         echo "== 登录 Tailscale =="
         echo "下面会出现一个 https://login.tailscale.com/... 的链接："
         echo "用手机或电脑打开它，登录你的 Tailscale 账号并确认。确认后这里会自动继续。"
+        echo "这个链接别发到公开场合：谁用它登录，这台 VPS 就会加入谁的 Tailscale。"
+        echo "（会先出现一行 “Warning: netfilter=off” 的英文提示，是本脚本故意设置的，正常。）"
         echo ""
         # shellcheck disable=SC2086
         tailscale up $TS_UP_ARGS
@@ -243,5 +261,5 @@ su "$APP_USER" -s /bin/sh -c "cd '$INSTALL_DIR' && URFILTER_DATA_DIR='$DATA_DIR'
 echo "第一步：手机开 Tailscale，打开管理网页，用上面设的密码登录，添加 URnetwork 账号。"
 echo "第二步：手机打开手机页面，在设置里填上面的令牌，就可以开始筛选了。"
 echo ""
-echo "服务管理：systemctl status|restart|stop urfilter    日志：journalctl -u urfilter -f"
-echo "忘记令牌：su $APP_USER -s /bin/sh -c 'cd $INSTALL_DIR && URFILTER_DATA_DIR=$DATA_DIR venv/bin/python -m app.main --create-agent-token'"
+echo "以后管理用 urfilter 命令：urfilter status（状态）、urfilter token（重新生成令牌）、"
+echo "urfilter update（更新）。直接输入 urfilter 查看全部命令。"

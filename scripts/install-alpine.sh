@@ -112,6 +112,9 @@ echo "依赖安装完成。"
 # -- 8. OpenRC 服务 + 日志文件 --
 cp "$INSTALL_DIR/init/urfilter" /etc/init.d/urfilter
 chmod +x /etc/init.d/urfilter
+mkdir -p /usr/local/bin
+cp "$INSTALL_DIR/scripts/urfilter-cli.sh" /usr/local/bin/urfilter
+chmod 0755 /usr/local/bin/urfilter
 if [ ! -f /etc/conf.d/urfilter ]; then
     printf '# URFilter 配置（安装脚本生成）\nURFILTER_DATA_DIR=%s\n' "$DATA_DIR" > /etc/conf.d/urfilter
 fi
@@ -135,16 +138,30 @@ rc-service tailscale start >/dev/null 2>&1 || rc-service tailscale restart >/dev
 i=0; while [ $i -lt 10 ] && ! tailscale status >/dev/null 2>&1 && ! tailscale status 2>&1 | grep -qi "logged out\|NeedsLogin"; do sleep 1; i=$((i+1)); done
 if ! tailscale status --json 2>/dev/null | grep -q '"BackendState": *"Running"'; then
     if [ -n "${TAILSCALE_AUTHKEY:-}" ]; then
-        echo "用 TAILSCALE_AUTHKEY 登录 Tailscale…"
+        # 去掉粘贴时带进来的空白，以及重复的前缀（tskey-auth-tskey-auth-...）
+        TS_KEY=$(printf '%s' "$TAILSCALE_AUTHKEY" | tr -d ' \r\n\t' | sed 's/^\(tskey-auth-\)\{2,\}/tskey-auth-/')
+        case "$TS_KEY" in
+            tskey-api-*)
+                echo "错误：这是 API 访问令牌（tskey-api-），不是授权密钥。"
+                echo "请在 Tailscale 后台 Settings → Keys 点「Generate auth key」，用 tskey-auth- 开头的那个。"
+                exit 1 ;;
+            tskey-auth-*) ;;
+            *)
+                echo "错误：授权密钥格式不对，应该以 tskey-auth- 开头，长度 60 个字符以上。"
+                exit 1 ;;
+        esac
+        echo "用授权密钥登录 Tailscale…"
         # --netfilter-mode=off --accept-dns=false：见 README。阿里云 Workbench
         # 和内网 DNS 在 100.64.0.0/10，Tailscale 默认防火墙会丢弃这些流量，
         # 导致 SSH 断开；不接管 DNS，避免内网域名解析被改道。
-        tailscale up --hostname="${TS_HOSTNAME:-urfilter}" --netfilter-mode=off --accept-dns=false --authkey="$TAILSCALE_AUTHKEY"
+        tailscale up --hostname="${TS_HOSTNAME:-urfilter}" --netfilter-mode=off --accept-dns=false --authkey="$TS_KEY"
     else
         echo ""
         echo "== 登录 Tailscale =="
         echo "下面会出现一个 https://login.tailscale.com/... 的链接："
         echo "用手机或电脑打开它，登录你的 Tailscale 账号并确认。确认后这里会自动继续。"
+        echo "这个链接别发到公开场合：谁用它登录，这台 VPS 就会加入谁的 Tailscale。"
+        echo "（会先出现一行 “Warning: netfilter=off” 的英文提示，是本脚本故意设置的，正常。）"
         echo ""
         # --netfilter-mode=off --accept-dns=false 不能省：部分云厂商（如阿里云）的
         # 远程连接和内网 DNS 在 100.64.0.0/10，缺了它 SSH 可能断开。
@@ -277,6 +294,5 @@ su "$APP_USER" -s /bin/sh -c "cd '$INSTALL_DIR' && URFILTER_DATA_DIR='$DATA_DIR'
 echo "第一步：手机开 Tailscale，打开管理网页，用上面设的密码登录，添加 URnetwork 账号。"
 echo "第二步：手机打开手机页面，在设置里填上面的令牌，就可以开始筛选了。"
 echo ""
-echo "服务管理：rc-service urfilter start|stop|restart|status"
-echo "服务日志：/var/log/urfilter.log，应用日志：$DATA_DIR/urfilter.log"
-echo "忘记令牌：su $APP_USER -s /bin/sh -c 'cd $INSTALL_DIR && URFILTER_DATA_DIR=$DATA_DIR venv/bin/python -m app.main --create-agent-token'"
+echo "以后管理用 urfilter 命令：urfilter status（状态）、urfilter token（重新生成令牌）、"
+echo "urfilter update（更新）。直接输入 urfilter 查看全部命令。"

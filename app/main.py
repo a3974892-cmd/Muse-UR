@@ -146,6 +146,9 @@ def main(argv=None) -> int:
                              "数据库只存哈希；生成后旧令牌立即失效。完成后退出。")
     parser.add_argument("--revoke-agent-token", action="store_true",
                         help="作废全部 Agent 令牌（旧令牌立即失效），打印作废数量后退出。")
+    parser.add_argument("--allow-origin", default=None, metavar="ORIGIN",
+                        help="允许某个网页（如 Muse 空间 https://xxx.metaaivm.com）跨域调用 /agent/："
+                             "写入数据目录的 urfilter.conf，需要重启服务生效。")
     parser.add_argument("--ensure-agent-token", action="store_true",
                         help="安装脚本用：还没有可用令牌时生成一个并显示；已有令牌时不动它"
                              "（重复安装不会让手机上的令牌失效）。完成后退出。")
@@ -182,6 +185,17 @@ def main(argv=None) -> int:
               "丢失后只能重新生成）：")
         print(token)
         print("在手机页面的设置里填这个令牌；旧令牌（如果有）已立即失效。")
+        return 0
+
+    if args.allow_origin:
+        try:
+            origins = config.add_cors_origin(args.allow_origin)
+        except ValueError as exc:
+            print(f"错误：{exc}")
+            return 2
+        print("已允许以下网页调用接口（重启服务后生效）：")
+        for o in origins:
+            print("  " + o)
         return 0
 
     if args.ensure_agent_token:

@@ -8,6 +8,7 @@
 """
 import json
 import os
+import re
 import secrets
 import subprocess
 import sys
@@ -132,6 +133,49 @@ def load_server_config():
                 MAX_ACCOUNTS = max(1, min(int(value), MAX_ACCOUNTS_HARD_LIMIT))
             except ValueError:
                 pass
+
+
+_ORIGIN_RE = re.compile(r"^https://[A-Za-z0-9.-]+(:[0-9]{1,5})?$")
+
+
+def normalize_origin(value: str) -> str:
+    """把用户粘贴的地址整理成 origin：去掉空白、路径和结尾斜杠；只接受 https。"""
+    v = (value or "").strip()
+    if re.search(r"\s", v):
+        raise ValueError("地址里有空格或换行，请重新复制")
+    m = re.match(r"^(https://[^/?#]+)", v)
+    if m:
+        v = m.group(1)
+    v = v.rstrip("/").lower()
+    if not _ORIGIN_RE.match(v):
+        raise ValueError("地址格式不对：要以 https:// 开头，例如 https://xxxx.metaaivm.com")
+    return v
+
+
+def add_cors_origin(value: str) -> list:
+    """把 origin 加进数据目录的 urfilter.conf（AGENT_CORS_ORIGINS，逗号分隔，去重）。
+    返回写入后的全部 origin。其他配置行原样保留。"""
+    origin = normalize_origin(value)
+    ensure_data_dir()
+    path = DATA_DIR / AGENT_CONFIG_FILENAME
+    lines = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    current = []
+    kept = []
+    for line in lines:
+        s = line.strip()
+        if s.startswith("AGENT_CORS_ORIGINS="):
+            current += [o.strip() for o in s.partition("=")[2].strip().strip('"').strip("'").split(",") if o.strip()]
+            continue
+        kept.append(line)
+    if origin not in current:
+        current.append(origin)
+    kept.append("AGENT_CORS_ORIGINS=" + ",".join(current))
+    path.write_text("\n".join(kept) + "\n", encoding="utf-8")
+    try:
+        path.chmod(0o640)
+    except OSError:
+        pass
+    return current
 
 
 def agent_cors_origins():

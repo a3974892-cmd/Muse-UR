@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light dark" id="metaScheme" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#151a26" media="(prefers-color-scheme: dark)" />
+<script>
+/* 页面跟随手机系统切换深浅色（见下方 prefers-color-scheme 样式），但只声明当前实际在用的
+   那一种：有些 App 内嵌浏览器（如 Muse）看到 "light dark" 会把自己的顶栏按深色处理，
+   浅色页面上方就出现一条灰色。系统切换深浅色时自动更新。 */
+(function () {
+  var m = document.getElementById("metaScheme");
+  var q = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  function sync() { if (m) m.setAttribute("content", q && q.matches ? "dark" : "light"); }
+  sync();
+  if (q) { if (q.addEventListener) q.addEventListener("change", sync); else if (q.addListener) q.addListener(sync); }
+})();
+</script>
 <link rel="icon" href="data:," />
 <title>UR家宽优选</title>
 <style>
