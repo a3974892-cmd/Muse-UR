@@ -759,7 +759,7 @@ select.inp option { background: var(--surface); color: var(--tx); }
       <input class="inp" id="stOrigin" readonly autocomplete="off" spellcheck="false">
       <button class="btn" id="btnCopyOrigin">复制</button>
     </div>
-    <p class="hint">页面由 VPS 的 /app/ 提供时不需要这一项。只有把页面放在别的域名时，才需要把这个地址填进 VPS 的 <b>AGENT_CORS_ORIGINS</b> 并重启服务。</p>
+    <p class="hint">页面由 VPS 的 /app/ 提供时不需要这一项。页面在别处（比如 Muse 空间）时，第一次使用前在 VPS 上执行一次 <b>urfilter allow-origin 本页地址</b>（点上面的「复制」拿到地址）。</p>
     <div class="note" id="stTestResult" style="display:none;margin-top:12px"></div>
   </div>
   <div class="mf"><button class="btn" id="btnTestConn">测试连接</button><span class="grow"></span><button class="btn" data-close>取消</button><button class="btn primary" id="btnSaveSt">保存</button></div>
@@ -985,7 +985,15 @@ async function api(path, opts) {
       body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
     });
   } catch (e) {
-    throw new ApiError("cors", S.base ? "连不上 VPS：请检查设置里的 VPS 地址；如果页面不在 VPS 的 /app/ 下，还要把本页地址（origin）填进 VPS 的 AGENT_CORS_ORIGINS 并重启服务" : "还没设置 VPS 地址：请在设置里填写 https://<主机名>.ts.net:8443");
+    if (!S.base) throw new ApiError("cors", "还没设置 VPS 地址：请在设置里填写 https://<主机名>.ts.net:8443");
+    let sameOrigin = false;
+    try { sameOrigin = new URL(S.base).origin === location.origin; } catch (e2) {}
+    /* 页面不在 VPS 的 /app/ 下（比如 Muse 空间）：最常见的原因是 VPS 还没允许这个网页，
+       直接给出填好本页地址的命令，用户复制到 VPS 执行即可。 */
+    throw new ApiError("cors", sameOrigin
+      ? "连不上 VPS：请检查网络，或在 VPS 上执行 urfilter status 看服务是否在运行"
+      : "连不上 VPS。如果是第一次在这个网页里使用，请在 VPS 上执行：\nurfilter allow-origin " + location.origin +
+        "\n执行后再点「测试连接」。还连不上，再检查上面的 VPS 地址是否正确（结尾是 :8443，不带 /app/）。");
   }
   if (r.status === 401) throw new ApiError("auth", "令牌无效，请检查设置里的 Agent 令牌", 401);
   const ct = r.headers.get("content-type") || "";
@@ -1002,7 +1010,7 @@ async function api(path, opts) {
 function reportApiError(e, silent) {
   if (e instanceof ApiError && (e.kind === "auth" || e.kind === "cors")) {
     setConn("bad", e.kind === "auth" ? "令牌无效" : "连接失败");
-    showBanner("err", esc(e.message) + (e.kind === "auth" ? ' <span class="link" id="bnSettings">去设置</span>' : ''));
+    showBanner("err", esc(e.message).replace(/\n/g, "<br>") + (e.kind === "auth" ? ' <span class="link" id="bnSettings">去设置</span>' : ''));
     const s1 = $("#bnSettings"); if (s1) s1.onclick = openSettings;
   }
   if (!silent) toast(e.message || String(e), 4200);
@@ -2305,7 +2313,7 @@ $("#btnTestConn").onclick = async () => {
   const oldBase = S.base, oldToken = S.token;
   S.base = base; S.token = token;
   try { await api("/agent/options"); box.className = "note"; box.style.borderColor = "var(--ok-border)"; box.style.background = "var(--ok-bg)"; box.textContent = "连接成功，令牌有效。点「保存」后生效。"; }
-  catch (e) { box.className = "note warn"; box.textContent = e.message; }
+  catch (e) { box.className = "note warn"; box.style.whiteSpace = "pre-line"; box.style.wordBreak = "break-all"; box.textContent = e.message; }
   S.base = oldBase; S.token = oldToken;
 };
 
